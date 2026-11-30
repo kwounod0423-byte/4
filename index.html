@@ -383,11 +383,13 @@
     border-color: var(--gold);
     box-shadow: 0 0 0 2px rgba(246, 196, 69, 0.28);
   }
-  .tray-btn.omit-warn {
-    border-color: #d94c4c;
-    background: #3d2121;
+  .tray-ico {
+    width: 32px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .tray-ico { font-size: 18px; line-height: 1.1; }
   .tray-lbl { font-size: 10.5px; font-weight: 800; color: #f7ead7; text-align: center; line-height: 1.15; }
   .tray-sub { font-size: 9px; color: #c7b09c; font-weight: 700; }
 
@@ -802,67 +804,67 @@
   /* =========================================================================
      1. CONSTANTS: 46 RECIPES (6 STYLES), 48 FURNITURE (8 THEMES), 16 SLOTS
      ========================================================================= */
-  const SAVE_KEY = 'iron_roll_v8';
+  const SAVE_KEY = 'iron_roll_v9_stable';
 
   // 6 Cooking Styles: eggroll, stirfry, okonomiyaki, steak, friedrice, noodle
   const RECIPES = [
     // --- EGGROLLS (8) ---
-    { id: 'egg_roe', name: '명란 치즈 계란말이', style: 'eggroll', price: 12500, unlockCost: 0, mainIco: '🥚', mainLabel: '계란물', top1Label: '명란젓', top1Ico: '🩷', top1Color: '#ff6b7b', top2Label: '모짜렐라치즈', top2Ico: '🧀', top2Color: '#fff2a6', sauceLabel: '마요·데리야끼', sauceColor: '#fff3cc', omitRole: 'top2', omitName: '치즈' },
-    { id: 'egg_truffle', name: '트러플 크림 계란말이', style: 'eggroll', price: 16500, unlockCost: 26000, mainIco: '🥚', mainLabel: '생크림계란물', top1Label: '트러플페이스트', top1Ico: '🍄', top1Color: '#4a3525', top2Label: '파마산치즈', top2Ico: '🧀', top2Color: '#ffe066', sauceLabel: '트러플오일', sauceColor: '#8c6239', omitRole: 'top2', omitName: '치즈' },
-    { id: 'egg_bacon', name: '매콤 청양 베이컨 계란말이', style: 'eggroll', price: 13500, unlockCost: 16000, mainIco: '🥚', mainLabel: '계란물', top1Label: '베이컨칩', top1Ico: '🥓', top1Color: '#d9483b', top2Label: '청양고추', top2Ico: '🌶️', top2Color: '#2f9e44', sauceLabel: '스리라차마요', sauceColor: '#ff7b54', omitRole: 'top2', omitName: '청양고추' },
-    { id: 'egg_spam', name: '스팸 모짜렐라 계란말이', style: 'eggroll', price: 14000, unlockCost: 18000, mainIco: '🥚', mainLabel: '계란물', top1Label: '다진스팸', top1Ico: '🍖', top1Color: '#e87a7a', top2Label: '모짜렐라', top2Ico: '🧀', top2Color: '#fff3bf', sauceLabel: '케첩·마요', sauceColor: '#e63946', omitRole: 'sauce', omitName: '소스' },
-    { id: 'egg_tuna', name: '대파 참치마요 계란말이', style: 'eggroll', price: 13000, unlockCost: 15000, mainIco: '🥚', mainLabel: '계란물', top1Label: '참치마요', top1Ico: '🐟', top1Color: '#e9c89b', top2Label: '송송대파', top2Ico: '🌿', top2Color: '#40916c', sauceLabel: '데리야끼소스', sauceColor: '#4a2511', omitRole: 'top2', omitName: '대파' },
-    { id: 'egg_roe_leaf', name: '날치알 깻잎 계란말이', style: 'eggroll', price: 14500, unlockCost: 20000, mainIco: '🥚', mainLabel: '계란물', top1Label: '톡톡날치알', top1Ico: '🟠', top1Color: '#ff922b', top2Label: '채썬깻잎', top2Ico: '🍃', top2Color: '#2b8a3e', sauceLabel: '연유마요', sauceColor: '#fff8d6', omitRole: 'top2', omitName: '깻잎' },
-    { id: 'egg_eel', name: '장어 타마고야끼', style: 'eggroll', price: 18500, unlockCost: 34000, mainIco: '🥚', mainLabel: '다시계란물', top1Label: '민물장어구이', top1Ico: '🐟', top1Color: '#6b3a1e', top2Label: '생강채', top2Ico: '🫚', top2Color: '#f4d35e', sauceLabel: '장어타레소스', sauceColor: '#3b1d0e', omitRole: 'top2', omitName: '생강' },
-    { id: 'egg_ricotta', name: '시금치 리코타 계란말이', style: 'eggroll', price: 15000, unlockCost: 22000, mainIco: '🥚', mainLabel: '계란물', top1Label: '리코타치즈', top1Ico: '🧀', top1Color: '#f8f9fa', top2Label: '베이비시금치', top2Ico: '🥬', top2Color: '#37b24d', sauceLabel: '발사믹글레이즈', sauceColor: '#2b1b17', omitRole: 'sauce', omitName: '소스' },
+    { id: 'egg_roe', name: '명란 치즈 계란말이', style: 'eggroll', price: 12500, unlockCost: 0, mainIco: '🥚', mainLabel: '계란물', top1Label: '명란젓', top1Ico: '🩷', top1Kind: 'roe', top1Color: '#ff6b7b', top2Label: '모짜렐라치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff2a6', sauceLabel: '마요·데리야끼', sauceColor: '#fff3cc', omitRole: 'top2', omitName: '치즈' },
+    { id: 'egg_truffle', name: '트러플 크림 계란말이', style: 'eggroll', price: 16500, unlockCost: 26000, mainIco: '🥚', mainLabel: '생크림계란물', top1Label: '트러플슬라이스', top1Ico: '🍄', top1Kind: 'truffle', top1Color: '#4a3525', top2Label: '파마산치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#ffe066', sauceLabel: '트러플오일', sauceColor: '#8c6239', omitRole: 'top2', omitName: '치즈' },
+    { id: 'egg_bacon', name: '매콤 청양 베이컨 계란말이', style: 'eggroll', price: 13500, unlockCost: 16000, mainIco: '🥚', mainLabel: '계란물', top1Label: '베이컨칩', top1Ico: '🥓', top1Kind: 'pork', top1Color: '#d9483b', top2Label: '청양고추', top2Ico: '🌶️', top2Kind: 'chili', top2Color: '#2f9e44', sauceLabel: '스리라차마요', sauceColor: '#ff7b54', omitRole: 'top2', omitName: '청양고추' },
+    { id: 'egg_spam', name: '스팸 모짜렐라 계란말이', style: 'eggroll', price: 14000, unlockCost: 18000, mainIco: '🥚', mainLabel: '계란물', top1Label: '다진스팸', top1Ico: '🍖', top1Kind: 'pork', top1Color: '#e87a7a', top2Label: '모짜렐라', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff3bf', sauceLabel: '케첩·마요', sauceColor: '#e63946', omitRole: 'sauce', omitName: '소스' },
+    { id: 'egg_tuna', name: '대파 참치마요 계란말이', style: 'eggroll', price: 13000, unlockCost: 15000, mainIco: '🥚', mainLabel: '계란물', top1Label: '참치마요', top1Ico: '🐟', top1Kind: 'roe', top1Color: '#e9c89b', top2Label: '송송대파', top2Ico: '🌿', top2Kind: 'scallion', top2Color: '#40916c', sauceLabel: '데리야끼소스', sauceColor: '#4a2511', omitRole: 'top2', omitName: '대파' },
+    { id: 'egg_roe_leaf', name: '날치알 깻잎 계란말이', style: 'eggroll', price: 14500, unlockCost: 20000, mainIco: '🥚', mainLabel: '계란물', top1Label: '톡톡날치알', top1Ico: '🟠', top1Kind: 'roe', top1Color: '#ff922b', top2Label: '채썬깻잎', top2Ico: '🍃', top2Kind: 'cabbage', top2Color: '#2b8a3e', sauceLabel: '연유마요', sauceColor: '#fff8d6', omitRole: 'top2', omitName: '깻잎' },
+    { id: 'egg_eel', name: '장어 타마고야끼', style: 'eggroll', price: 18500, unlockCost: 34000, mainIco: '🥚', mainLabel: '다시계란물', top1Label: '민물장어구이', top1Ico: '🐟', top1Kind: 'steak', top1Color: '#6b3a1e', top2Label: '생강채', top2Ico: '🫚', top2Kind: 'sprout', top2Color: '#f4d35e', sauceLabel: '장어타레소스', sauceColor: '#3b1d0e', omitRole: 'top2', omitName: '생강' },
+    { id: 'egg_ricotta', name: '시금치 리코타 계란말이', style: 'eggroll', price: 15000, unlockCost: 22000, mainIco: '🥚', mainLabel: '계란물', top1Label: '리코타치즈', top1Ico: '🧀', top1Kind: 'cheese', top1Color: '#f8f9fa', top2Label: '베이비시금치', top2Ico: '🥬', top2Kind: 'cabbage', top2Color: '#37b24d', sauceLabel: '발사믹글레이즈', sauceColor: '#2b1b17', omitRole: 'sauce', omitName: '소스' },
 
     // --- STIR-FRIES (10) ---
     { id: 'pork_kimchi', name: '삼겹살 김치 철판볶음', style: 'stirfry', price: 14500, unlockCost: 0, mainIco: '🥓', mainLabel: '생삼겹살', mainKind: 'pork', subLabel: '묵은지김치', subIco: '🥬', subKind: 'kimchi', sauceLabel: '고추장양념', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '김치' },
-    { id: 'daepae_sprout', name: '대패삼겹 숙주 철판볶음', style: 'stirfry', price: 15000, unlockCost: 17000, mainIco: '🥓', mainLabel: '대패삼겹', mainKind: 'pork', subLabel: '아삭숙주', subIco: '🌱', subKind: 'veg', sauceLabel: '간장마늘소스', sauceColor: '#4a2c16', omitRole: 'sub', omitName: '숙주' },
-    { id: 'jukkumi_pork', name: '매콤 주꾸미 삼겹 철판', style: 'stirfry', price: 17500, unlockCost: 27000, mainIco: '🐙', mainLabel: '주꾸미·삼겹', mainKind: 'octopus', subLabel: '콩나물·깻잎', subIco: '🥬', subKind: 'veg', sauceLabel: '불맛양념', sauceColor: '#d92626', omitRole: 'sub', omitName: '콩나물' },
-    { id: 'dakgalbi', name: '춘천 닭갈비 철판볶음', style: 'stirfry', price: 15500, unlockCost: 21000, mainIco: '🍗', mainLabel: '양념닭다리', mainKind: 'chicken', subLabel: '양배추·떡', subIco: '🥬', subKind: 'veg', sauceLabel: '춘천고추장', sauceColor: '#e03131', omitRole: 'sub', omitName: '양배추' },
-    { id: 'nakgopsae', name: '낙지 대창 철판볶음(낙곱새)', style: 'stirfry', price: 21000, unlockCost: 39000, mainIco: '🐙', mainLabel: '낙지·대창·새우', mainKind: 'octopus', subLabel: '대파·당면', subIco: '🌿', subKind: 'veg', sauceLabel: '비법다대기', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '대파' },
-    { id: 'chadol_chive', name: '차돌박이 부추 철판볶음', style: 'stirfry', price: 18500, unlockCost: 31000, mainIco: '🥩', mainLabel: '한우차돌박이', mainKind: 'beef', subLabel: '향긋부추', subIco: '🌿', subKind: 'veg', sauceLabel: '유자폰즈', sauceColor: '#5c3a21', omitRole: 'sub', omitName: '부추' },
+    { id: 'daepae_sprout', name: '대패삼겹 숙주 철판볶음', style: 'stirfry', price: 15000, unlockCost: 17000, mainIco: '🥓', mainLabel: '대패삼겹', mainKind: 'pork', subLabel: '아삭숙주', subIco: '🌱', subKind: 'sprout', sauceLabel: '간장마늘소스', sauceColor: '#4a2c16', omitRole: 'sub', omitName: '숙주' },
+    { id: 'jukkumi_pork', name: '매콤 주꾸미 삼겹 철판', style: 'stirfry', price: 17500, unlockCost: 27000, mainIco: '🐙', mainLabel: '주꾸미·삼겹', mainKind: 'squid', subLabel: '콩나물·깻잎', subIco: '🥬', subKind: 'sprout', sauceLabel: '불맛양념', sauceColor: '#d92626', omitRole: 'sub', omitName: '콩나물' },
+    { id: 'dakgalbi', name: '춘천 닭갈비 철판볶음', style: 'stirfry', price: 15500, unlockCost: 21000, mainIco: '🍗', mainLabel: '양념닭다리', mainKind: 'chicken', subLabel: '양배추·떡', subIco: '🥬', subKind: 'cabbage', sauceLabel: '춘천고추장', sauceColor: '#e03131', omitRole: 'sub', omitName: '양배추' },
+    { id: 'nakgopsae', name: '낙지 대창 철판볶음(낙곱새)', style: 'stirfry', price: 21000, unlockCost: 39000, mainIco: '🐙', mainLabel: '낙지·대창·새우', mainKind: 'squid', subLabel: '대파·당면', subIco: '🌿', subKind: 'scallion', sauceLabel: '비법다대기', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '대파' },
+    { id: 'chadol_chive', name: '차돌박이 부추 철판볶음', style: 'stirfry', price: 18500, unlockCost: 31000, mainIco: '🥩', mainLabel: '한우차돌박이', mainKind: 'beef', subLabel: '향긋부추', subIco: '🌿', subKind: 'scallion', sauceLabel: '유자폰즈', sauceColor: '#5c3a21', omitRole: 'sub', omitName: '부추' },
     { id: 'jeyuk_garlic', name: '제육 마늘 철판볶음', style: 'stirfry', price: 14500, unlockCost: 16000, mainIco: '🥩', mainLabel: '앞다리제육', mainKind: 'pork', subLabel: '통마늘·양파', subIco: '🧄', subKind: 'garlic', sauceLabel: '고추장소스', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '마늘' },
-    { id: 'osam_bulgogi', name: '오징어 삼겹 불맛볶음', style: 'stirfry', price: 16500, unlockCost: 24000, mainIco: '🦑', mainLabel: '오징어·삼겹', mainKind: 'octopus', subLabel: '양배추·당근', subIco: '🥬', subKind: 'veg', sauceLabel: '불향고추장', sauceColor: '#d9381e', omitRole: 'sub', omitName: '야채' },
-    { id: 'mala_xiangguo', name: '마라 샹궈 철판볶음', style: 'stirfry', price: 19000, unlockCost: 35000, mainIco: '🥩', mainLabel: '우삼겹·어묵', mainKind: 'beef', subLabel: '청경채·연근', subIco: '🥬', subKind: 'veg', sauceLabel: '얼얼마라소스', sauceColor: '#9b1c1c', omitRole: 'sauce', omitName: '마라소스' },
-    { id: 'spicy_galbi', name: '매운 돼지갈비 철판볶음', style: 'stirfry', price: 18000, unlockCost: 30000, mainIco: '🍖', mainLabel: '돼지갈비살', mainKind: 'pork', subLabel: '대파·떡사리', subIco: '🌿', subKind: 'veg', sauceLabel: '매콤갈비양념', sauceColor: '#a61e1e', omitRole: 'sub', omitName: '대파' },
+    { id: 'osam_bulgogi', name: '오징어 삼겹 불맛볶음', style: 'stirfry', price: 16500, unlockCost: 24000, mainIco: '🦑', mainLabel: '오징어·삼겹', mainKind: 'squid', subLabel: '양배추·당근', subIco: '🥬', subKind: 'cabbage', sauceLabel: '불향고추장', sauceColor: '#d9381e', omitRole: 'sub', omitName: '야채' },
+    { id: 'mala_xiangguo', name: '마라 샹궈 철판볶음', style: 'stirfry', price: 19000, unlockCost: 35000, mainIco: '🥩', mainLabel: '우삼겹·어묵', mainKind: 'beef', subLabel: '청경채·버섯', subIco: '🥬', subKind: 'mushroom', sauceLabel: '얼얼마라소스', sauceColor: '#9b1c1c', omitRole: 'sauce', omitName: '마라소스' },
+    { id: 'spicy_galbi', name: '매운 돼지갈비 철판볶음', style: 'stirfry', price: 18000, unlockCost: 30000, mainIco: '🍖', mainLabel: '돼지갈비살', mainKind: 'galbi', subLabel: '대파·떡사리', subIco: '🌿', subKind: 'scallion', sauceLabel: '매콤갈비양념', sauceColor: '#a61e1e', omitRole: 'sub', omitName: '대파' },
 
     // --- OKONOMIYAKI / PANCAKES (7) ---
-    { id: 'seafood_okonomi', name: '해물 오코노미야끼', style: 'okonomiyaki', price: 15500, unlockCost: 0, mainIco: '🥞', mainLabel: '양배추반죽', baseColor: '#f2e0b6', top1Label: '새우·오징어', top1Ico: '🦐', top1Color: '#ff7b6b', top2Label: '베이컨', top2Ico: '🥓', top2Color: '#c94c4c', sauceLabel: '오코노미·마요', sauceColor: '#4e2612', omitRole: 'sauce', omitName: '소스' },
-    { id: 'dongnae_pajeon', name: '해물 동래파전', style: 'okonomiyaki', price: 16000, unlockCost: 22000, mainIco: '🌿', mainLabel: '쪽파반죽', baseColor: '#e8d8a2', top1Label: '홍합·새우', top1Ico: '🦐', top1Color: '#ff6b6b', top2Label: '계란고명', top2Ico: '🥚', top2Color: '#ffd43b', sauceLabel: '양념간장', sauceColor: '#2e180c', omitRole: 'sauce', omitName: '양념간장' },
-    { id: 'hiroshima_okonomi', name: '히로시마풍 야끼소바 오코노미', style: 'okonomiyaki', price: 17500, unlockCost: 29000, mainIco: '🥞', mainLabel: '크레페반죽', baseColor: '#f3d9a4', top1Label: '볶음면·삼겹', top1Ico: '🍜', top1Color: '#e09f3e', top2Label: '양배추·파', top2Ico: '🥬', top2Color: '#74c69d', sauceLabel: '오타후쿠소스', sauceColor: '#3d1f0d', omitRole: 'top2', omitName: '파' },
-    { id: 'kimchi_cheese_jeon', name: '김치 치즈 철판전', style: 'okonomiyaki', price: 13500, unlockCost: 15000, mainIco: '🥞', mainLabel: '김치반죽', baseColor: '#f08a6c', top1Label: '송송김치', top1Ico: '🥬', top1Color: '#d93829', top2Label: '모짜렐라치즈', top2Ico: '🧀', top2Color: '#fff3bf', sauceLabel: '초간장', sauceColor: '#3b2110', omitRole: 'top2', omitName: '치즈' },
-    { id: 'potato_bacon_jeon', name: '베이컨 감자채 철판전', style: 'okonomiyaki', price: 14000, unlockCost: 18000, mainIco: '🥔', mainLabel: '감자채반죽', baseColor: '#f5e1a4', top1Label: '스모크베이컨', top1Ico: '🥓', top1Color: '#d9480f', top2Label: '체다치즈', top2Ico: '🧀', top2Color: '#fcc419', sauceLabel: '사워크림', sauceColor: '#f8f9fa', omitRole: 'top2', omitName: '치즈' },
-    { id: 'mentaiko_monja', name: '명란 모찌 몬자야끼', style: 'okonomiyaki', price: 16500, unlockCost: 26000, mainIco: '🥞', mainLabel: '다시몬자반죽', baseColor: '#ecd9b0', top1Label: '명란젓', top1Ico: '🩷', top1Color: '#ff6b7b', top2Label: '쫄깃모찌떡', top2Ico: '🍡', top2Color: '#ffffff', sauceLabel: '우스터소스', sauceColor: '#422312', omitRole: 'top2', omitName: '떡' },
-    { id: 'shrimp_chive_jeon', name: '새우 부추 철판전', style: 'okonomiyaki', price: 14500, unlockCost: 19000, mainIco: '🦐', mainLabel: '부추반죽', baseColor: '#cfe1b9', top1Label: '통새우', top1Ico: '🦐', top1Color: '#ff7b6b', top2Label: '청양고추', top2Ico: '🌶️', top2Color: '#2f9e44', sauceLabel: '양념간장', sauceColor: '#2b180a', omitRole: 'top2', omitName: '고추' },
+    { id: 'seafood_okonomi', name: '해물 오코노미야끼', style: 'okonomiyaki', price: 15500, unlockCost: 0, mainIco: '🥞', mainLabel: '양배추반죽', baseColor: '#f2e0b6', top1Label: '새우·오징어', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff7b6b', top2Label: '베이컨', top2Ico: '🥓', top2Kind: 'pork', top2Color: '#c94c4c', sauceLabel: '오코노미·마요', sauceColor: '#4e2612', omitRole: 'sauce', omitName: '소스' },
+    { id: 'dongnae_pajeon', name: '해물 동래파전', style: 'okonomiyaki', price: 16000, unlockCost: 22000, mainIco: '🌿', mainLabel: '쪽파반죽', baseColor: '#e8d8a2', top1Label: '홍합·새우', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff6b6b', top2Label: '오징어채', top2Ico: '🦑', top2Kind: 'squid', top2Color: '#f8f9fa', sauceLabel: '양념간장', sauceColor: '#2e180c', omitRole: 'sauce', omitName: '양념간장' },
+    { id: 'hiroshima_okonomi', name: '히로시마풍 야끼소바 오코노미', style: 'okonomiyaki', price: 17500, unlockCost: 29000, mainIco: '🥞', mainLabel: '크레페반죽', baseColor: '#f3d9a4', top1Label: '볶음면·삼겹', top1Ico: '🍜', top1Kind: 'noodle', top1Color: '#e09f3e', top2Label: '양배추·파', top2Ico: '🥬', top2Kind: 'scallion', top2Color: '#74c69d', sauceLabel: '오타후쿠소스', sauceColor: '#3d1f0d', omitRole: 'top2', omitName: '파' },
+    { id: 'kimchi_cheese_jeon', name: '김치 치즈 철판전', style: 'okonomiyaki', price: 13500, unlockCost: 15000, mainIco: '🥞', mainLabel: '김치반죽', baseColor: '#f08a6c', top1Label: '송송김치', top1Ico: '🥬', top1Kind: 'kimchi', top1Color: '#d93829', top2Label: '모짜렐라치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff3bf', sauceLabel: '초간장', sauceColor: '#3b2110', omitRole: 'top2', omitName: '치즈' },
+    { id: 'potato_bacon_jeon', name: '베이컨 감자채 철판전', style: 'okonomiyaki', price: 14000, unlockCost: 18000, mainIco: '🥔', mainLabel: '감자채반죽', baseColor: '#f5e1a4', top1Label: '스모크베이컨', top1Ico: '🥓', top1Kind: 'pork', top1Color: '#d9480f', top2Label: '체다치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fcc419', sauceLabel: '사워크림', sauceColor: '#f8f9fa', omitRole: 'top2', omitName: '치즈' },
+    { id: 'mentaiko_monja', name: '명란 모찌 몬자야끼', style: 'okonomiyaki', price: 16500, unlockCost: 26000, mainIco: '🥞', mainLabel: '다시몬자반죽', baseColor: '#ecd9b0', top1Label: '명란젓', top1Ico: '🩷', top1Kind: 'roe', top1Color: '#ff6b7b', top2Label: '쫄깃치즈떡', top2Ico: '🍡', top2Kind: 'cheese', top2Color: '#ffffff', sauceLabel: '우스터소스', sauceColor: '#422312', omitRole: 'top2', omitName: '떡' },
+    { id: 'shrimp_chive_jeon', name: '새우 부추 철판전', style: 'okonomiyaki', price: 14500, unlockCost: 19000, mainIco: '🦐', mainLabel: '부추반죽', baseColor: '#cfe1b9', top1Label: '통새우', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff7b6b', top2Label: '청양고추', top2Ico: '🌶️', top2Kind: 'chili', top2Color: '#2f9e44', sauceLabel: '양념간장', sauceColor: '#2b180a', omitRole: 'top2', omitName: '고추' },
 
     // --- STEAKS / GRILLS (8) ---
-    { id: 'garlic_steak', name: '갈릭 버터 큐브 스테이크', style: 'steak', price: 21000, unlockCost: 25000, mainIco: '🥩', mainLabel: '큐브스테이크', mainKind: 'steak', subLabel: '편마늘', subIco: '🧄', subKind: 'garlic', sauceLabel: '스테이크소스', sauceColor: '#3d2214', omitRole: 'sub', omitName: '마늘' },
-    { id: 'la_galbi', name: 'LA갈비 철판구이', style: 'steak', price: 23500, unlockCost: 42000, mainIco: '🥩', mainLabel: 'LA꽃갈비', mainKind: 'steak', subLabel: '구운양파·마늘', subIco: '🧅', subKind: 'garlic', sauceLabel: '과일갈비양념', sauceColor: '#5c2c16', omitRole: 'sub', omitName: '양파' },
-    { id: 'abalone_butter', name: '완도 전복 내장 버터구이', style: 'steak', price: 25000, unlockCost: 48000, mainIco: '🐚', mainLabel: '활전복', mainKind: 'seafood', subLabel: '통마늘·버터', subIco: '🧄', subKind: 'garlic', sauceLabel: '게우소스', sauceColor: '#6b705c', omitRole: 'sub', omitName: '마늘' },
-    { id: 'hanwoo_truffle', name: '한우 안심 트러플 스테이크', style: 'steak', price: 28000, unlockCost: 58000, mainIco: '🥩', mainLabel: '1++한우안심', mainKind: 'steak', subLabel: '로즈마리·마늘', subIco: '🌿', subKind: 'veg', sauceLabel: '트러플레드와인', sauceColor: '#3b1518', omitRole: 'sauce', omitName: '소스' },
-    { id: 'smoked_duck', name: '훈제 오리 부추 철판구이', style: 'steak', price: 18500, unlockCost: 28000, mainIco: '🍗', mainLabel: '훈제오리슬라이스', mainKind: 'pork', subLabel: '부추·양파', subIco: '🌿', subKind: 'veg', sauceLabel: '허니머스타드', sauceColor: '#f4c430', omitRole: 'sauce', omitName: '머스타드' },
-    { id: 'lamb_herb', name: '양갈비 허브 철판스테이크', style: 'steak', price: 26000, unlockCost: 52000, mainIco: '🍖', mainLabel: '양갈비프렌치랙', mainKind: 'steak', subLabel: '허브·방울토마토', subIco: '🌿', subKind: 'veg', sauceLabel: '민트쯔란소스', sauceColor: '#5c4028', omitRole: 'sub', omitName: '허브' },
-    { id: 'scallop_butter', name: '버터 관자 아스파라거스 구이', style: 'steak', price: 22000, unlockCost: 38000, mainIco: '🦪', mainLabel: '키조개관자', mainKind: 'seafood', subLabel: '아스파라거스', subIco: '🥦', subKind: 'veg', sauceLabel: '레몬버터소스', sauceColor: '#ffe066', omitRole: 'sub', omitName: '아스파라거스' },
+    { id: 'garlic_steak', name: '갈릭 버터 큐브 스테이크', style: 'steak', price: 21000, unlockCost: 0, mainIco: '🥩', mainLabel: '큐브스테이크', mainKind: 'steak', subLabel: '편마늘', subIco: '🧄', subKind: 'garlic', sauceLabel: '스테이크소스', sauceColor: '#3d2214', omitRole: 'sub', omitName: '마늘' },
+    { id: 'la_galbi', name: 'LA갈비 철판구이', style: 'steak', price: 23500, unlockCost: 42000, mainIco: '🥩', mainLabel: 'LA꽃갈비', mainKind: 'galbi', subLabel: '구운양파·마늘', subIco: '🧅', subKind: 'garlic', sauceLabel: '과일갈비양념', sauceColor: '#5c2c16', omitRole: 'sub', omitName: '양파' },
+    { id: 'abalone_butter', name: '완도 전복 내장 버터구이', style: 'steak', price: 25000, unlockCost: 48000, mainIco: '🐚', mainLabel: '활전복', mainKind: 'abalone', subLabel: '통마늘·버터', subIco: '🧄', subKind: 'garlic', sauceLabel: '게우소스', sauceColor: '#6b705c', omitRole: 'sub', omitName: '마늘' },
+    { id: 'hanwoo_truffle', name: '한우 안심 트러플 스테이크', style: 'steak', price: 28000, unlockCost: 58000, mainIco: '🥩', mainLabel: '1++한우안심', mainKind: 'steak', subLabel: '트러플·버섯', subIco: '🍄', subKind: 'truffle', sauceLabel: '트러플레드와인', sauceColor: '#3b1518', omitRole: 'sauce', omitName: '소스' },
+    { id: 'smoked_duck', name: '훈제 오리 부추 철판구이', style: 'steak', price: 18500, unlockCost: 28000, mainIco: '🍗', mainLabel: '훈제오리슬라이스', mainKind: 'pork', subLabel: '부추·양파', subIco: '🌿', subKind: 'scallion', sauceLabel: '허니머스타드', sauceColor: '#f4c430', omitRole: 'sauce', omitName: '머스타드' },
+    { id: 'lamb_herb', name: '양갈비 허브 철판스테이크', style: 'steak', price: 26000, unlockCost: 52000, mainIco: '🍖', mainLabel: '양갈비프렌치랙', mainKind: 'galbi', subLabel: '버섯·허브', subIco: '🍄', subKind: 'mushroom', sauceLabel: '민트쯔란소스', sauceColor: '#5c4028', omitRole: 'sub', omitName: '허브' },
+    { id: 'scallop_butter', name: '버터 관자 아스파라거스 구이', style: 'steak', price: 22000, unlockCost: 38000, mainIco: '🦪', mainLabel: '키조개관자', mainKind: 'abalone', subLabel: '아스파라거스', subIco: '🥦', subKind: 'scallion', sauceLabel: '레몬버터소스', sauceColor: '#ffe066', omitRole: 'sub', omitName: '아스파라거스' },
     { id: 'tomahawk_mini', name: '토마호크 미니 철판구이', style: 'steak', price: 29500, unlockCost: 64000, mainIco: '🥩', mainLabel: '미니토마호크', mainKind: 'steak', subLabel: '구운통마늘', subIco: '🧄', subKind: 'garlic', sauceLabel: '블랙페퍼소스', sauceColor: '#2b1e1a', omitRole: 'sub', omitName: '마늘' },
 
     // --- FRIED RICE (6) ---
-    { id: 'buldak_rice', name: '매콤 불닭 치즈 철판볶음밥', style: 'friedrice', price: 14000, unlockCost: 16000, mainIco: '🌶️', mainLabel: '매콤불닭', mainKind: 'chicken', riceColor: '#e05334', topLabel: '모짜렐라치즈', topIco: '🧀', topColor: '#fff3b0', omitRole: 'top', omitName: '치즈' },
-    { id: 'kkakdugi_rice', name: '깍두기 차돌 철판볶음밥', style: 'friedrice', price: 16500, unlockCost: 26000, mainIco: '🥩', mainLabel: '차돌·깍두기', mainKind: 'beef', riceColor: '#d95d39', topLabel: '김가루·쪽파', topIco: '🌿', topColor: '#2f5233', omitRole: 'top', omitName: '쪽파' },
-    { id: 'garlic_shrimp_rice', name: '갈릭 새우 버터 볶음밥', style: 'friedrice', price: 15500, unlockCost: 23000, mainIco: '🦐', mainLabel: '통새우·마늘', mainKind: 'seafood', riceColor: '#f2cc7e', topLabel: '마늘칩·파슬리', topIco: '🧄', topColor: '#ffe599', omitRole: 'top', omitName: '마늘칩' },
-    { id: 'mentaiko_rice', name: '명란 버터 누룽지 볶음밥', style: 'friedrice', price: 15000, unlockCost: 21000, mainIco: '🩷', mainLabel: '명란·버터', mainKind: 'seafood', riceColor: '#f4b886', topLabel: '계란노른자·김', topIco: '🥚', topColor: '#ffb703', omitRole: 'top', omitName: '김가루' },
-    { id: 'daechang_kimchi_rice', name: '한우 대창 김치 볶음밥', style: 'friedrice', price: 19500, unlockCost: 36000, mainIco: '🥩', mainLabel: '한우대창·김치', mainKind: 'kimchi', riceColor: '#d64527', topLabel: '눈꽃치즈', topIco: '🧀', topColor: '#fff8d6', omitRole: 'top', omitName: '치즈' },
-    { id: 'kimchi_pork_rice', name: '묵은지 삼겹 철판볶음밥', style: 'friedrice', price: 14500, unlockCost: 18000, mainIco: '🥓', mainLabel: '삼겹·묵은지', mainKind: 'pork', riceColor: '#db5432', topLabel: '모짜렐라치즈', topIco: '🧀', topColor: '#fff3bf', omitRole: 'top', omitName: '치즈' },
+    { id: 'buldak_rice', name: '매콤 불닭 치즈 철판볶음밥', style: 'friedrice', price: 14000, unlockCost: 0, mainIco: '🌶️', mainLabel: '매콤불닭', mainKind: 'chicken', riceColor: '#e05334', topLabel: '모짜렐라치즈', topIco: '🧀', topKind: 'cheese', topColor: '#fff3b0', omitRole: 'top', omitName: '치즈' },
+    { id: 'kkakdugi_rice', name: '깍두기 차돌 철판볶음밥', style: 'friedrice', price: 16500, unlockCost: 26000, mainIco: '🥩', mainLabel: '차돌·깍두기', mainKind: 'beef', riceColor: '#d95d39', topLabel: '김가루·쪽파', topIco: '🌿', topKind: 'scallion', topColor: '#2f5233', omitRole: 'top', omitName: '쪽파' },
+    { id: 'garlic_shrimp_rice', name: '갈릭 새우 버터 볶음밥', style: 'friedrice', price: 15500, unlockCost: 23000, mainIco: '🦐', mainLabel: '통새우·마늘', mainKind: 'shrimp', riceColor: '#f2cc7e', topLabel: '마늘칩·파슬리', topIco: '🧄', topKind: 'garlic', topColor: '#ffe599', omitRole: 'top', omitName: '마늘칩' },
+    { id: 'mentaiko_rice', name: '명란 버터 누룽지 볶음밥', style: 'friedrice', price: 15000, unlockCost: 21000, mainIco: '🩷', mainLabel: '명란·버터', mainKind: 'roe', riceColor: '#f4b886', topLabel: '쪽파·김가루', topIco: '🌿', topKind: 'scallion', topColor: '#40916c', omitRole: 'top', omitName: '김가루' },
+    { id: 'daechang_kimchi_rice', name: '한우 대창 김치 볶음밥', style: 'friedrice', price: 19500, unlockCost: 36000, mainIco: '🥩', mainLabel: '한우대창·김치', mainKind: 'kimchi', riceColor: '#d64527', topLabel: '눈꽃치즈', topIco: '🧀', topKind: 'cheese', topColor: '#fff8d6', omitRole: 'top', omitName: '치즈' },
+    { id: 'kimchi_pork_rice', name: '묵은지 삼겹 철판볶음밥', style: 'friedrice', price: 14500, unlockCost: 18000, mainIco: '🥓', mainLabel: '삼겹·묵은지', mainKind: 'pork', riceColor: '#db5432', topLabel: '모짜렐라치즈', topIco: '🧀', topKind: 'cheese', topColor: '#fff3bf', omitRole: 'top', omitName: '치즈' },
 
     // --- NOODLES (7) ---
-    { id: 'truffle_yakisoba', name: '트러플 한우 야끼소바', style: 'noodle', price: 19500, unlockCost: 34000, mainIco: '🍜', mainLabel: '생중화면', noodleColor: '#e8c468', subLabel: '한우·숙주', subIco: '🥩', subKind: 'beef', sauceLabel: '트러플야끼소스', sauceColor: '#3b2010', omitRole: 'sub', omitName: '숙주' },
-    { id: 'pepper_beef_yaki', name: '흑후추 소고기 숙주 야끼소바', style: 'noodle', price: 16500, unlockCost: 25000, mainIco: '🍜', mainLabel: '야끼소바면', noodleColor: '#f0c85a', subLabel: '소고기·숙주', subIco: '🥩', subKind: 'beef', sauceLabel: '흑후추굴소스', sauceColor: '#261b16', omitRole: 'sub', omitName: '숙주' },
-    { id: 'seafood_udon', name: '해물 철판 볶음우동', style: 'noodle', price: 15000, unlockCost: 19000, mainIco: '🍜', mainLabel: '탱글우동면', noodleColor: '#f8f5eb', subLabel: '새우·오징어', subIco: '🦐', subKind: 'seafood', sauceLabel: '가쓰오간장', sauceColor: '#4f2c16', omitRole: 'sauce', omitName: '소스' },
-    { id: 'mentaiko_pasta', name: '명란 크림 철판 파스타', style: 'noodle', price: 16500, unlockCost: 24000, mainIco: '🍝', mainLabel: '스파게티면', noodleColor: '#f4d58d', subLabel: '명란·베이컨', subIco: '🩷', subKind: 'seafood', sauceLabel: '진한크림소스', sauceColor: '#fff3d6', omitRole: 'sauce', omitName: '크림소스' },
-    { id: 'rose_chadol_noodle', name: '매콤 로제 차돌 볶음면', style: 'noodle', price: 17500, unlockCost: 28000, mainIco: '🍜', mainLabel: '납작당면', noodleColor: '#f2e8cf', subLabel: '한우차돌', subIco: '🥩', subKind: 'beef', sauceLabel: '매콤로제소스', sauceColor: '#e07a5f', omitRole: 'sauce', omitName: '로제소스' },
-    { id: 'napolitan', name: '나폴리탄 철판 스파게티', style: 'noodle', price: 14000, unlockCost: 17000, mainIco: '🍝', mainLabel: '파스타면', noodleColor: '#f5cb5c', subLabel: '소시지·피망', subIco: '🌭', subKind: 'pork', sauceLabel: '옛날케첩소스', sauceColor: '#d62828', omitRole: 'sub', omitName: '피망' },
-    { id: 'pad_thai', name: '팟타이 철판 새우볶음면', style: 'noodle', price: 16000, unlockCost: 23000, mainIco: '🍜', mainLabel: '태국쌀국수', noodleColor: '#f7f3e8', subLabel: '새우·숙주', subIco: '🦐', subKind: 'seafood', sauceLabel: '타마린드소스', sauceColor: '#7f3f1d', omitRole: 'sub', omitName: '숙주' }
+    { id: 'truffle_yakisoba', name: '트러플 한우 야끼소바', style: 'noodle', price: 19500, unlockCost: 34000, mainIco: '🍜', mainLabel: '생중화면', mainKind: 'noodle', noodleColor: '#e8c468', subLabel: '한우·숙주', subIco: '🥩', subKind: 'beef', sauceLabel: '트러플야끼소스', sauceColor: '#3b2010', omitRole: 'sub', omitName: '숙주' },
+    { id: 'pepper_beef_yaki', name: '흑후추 소고기 숙주 야끼소바', style: 'noodle', price: 16500, unlockCost: 0, mainIco: '🍜', mainLabel: '야끼소바면', mainKind: 'noodle', noodleColor: '#f0c85a', subLabel: '소고기·숙주', subIco: '🌱', subKind: 'sprout', sauceLabel: '흑후추굴소스', sauceColor: '#261b16', omitRole: 'sub', omitName: '숙주' },
+    { id: 'seafood_udon', name: '해물 철판 볶음우동', style: 'noodle', price: 15000, unlockCost: 19000, mainIco: '🍜', mainLabel: '탱글우동면', mainKind: 'noodle', noodleColor: '#f8f5eb', subLabel: '새우·오징어', subIco: '🦐', subKind: 'shrimp', sauceLabel: '가쓰오간장', sauceColor: '#4f2c16', omitRole: 'sauce', omitName: '소스' },
+    { id: 'mentaiko_pasta', name: '명란 크림 철판 파스타', style: 'noodle', price: 16500, unlockCost: 24000, mainIco: '🍝', mainLabel: '스파게티면', mainKind: 'noodle', noodleColor: '#f4d58d', subLabel: '명란·베이컨', subIco: '🩷', subKind: 'roe', sauceLabel: '진한크림소스', sauceColor: '#fff3d6', omitRole: 'sauce', omitName: '크림소스' },
+    { id: 'rose_chadol_noodle', name: '매콤 로제 차돌 볶음면', style: 'noodle', price: 17500, unlockCost: 28000, mainIco: '🍜', mainLabel: '납작당면', mainKind: 'noodle', noodleColor: '#f2e8cf', subLabel: '한우차돌', subIco: '🥩', subKind: 'beef', sauceLabel: '매콤로제소스', sauceColor: '#e07a5f', omitRole: 'sauce', omitName: '로제소스' },
+    { id: 'napolitan', name: '나폴리탄 철판 스파게티', style: 'noodle', price: 14000, unlockCost: 17000, mainIco: '🍝', mainLabel: '파스타면', mainKind: 'noodle', noodleColor: '#f5cb5c', subLabel: '소시지·피망', subIco: '🌶️', subKind: 'chili', sauceLabel: '옛날케첩소스', sauceColor: '#d62828', omitRole: 'sub', omitName: '피망' },
+    { id: 'pad_thai', name: '팟타이 철판 새우볶음면', style: 'noodle', price: 16000, unlockCost: 23000, mainIco: '🍜', mainLabel: '태국쌀국수', mainKind: 'noodle', noodleColor: '#f7f3e8', subLabel: '새우·숙주', subIco: '🦐', subKind: 'shrimp', sauceLabel: '타마린드소스', sauceColor: '#7f3f1d', omitRole: 'sub', omitName: '숙주' }
   ];
 
   // 5 Lighting Mood Filters
@@ -1000,7 +1002,7 @@
     return {
       day: 1,
       gold: 30000,
-      unlockedRecipes: ['egg_roe', 'pork_kimchi', 'seafood_okonomi'],
+      unlockedRecipes: ['egg_roe', 'pork_kimchi', 'seafood_okonomi', 'garlic_steak', 'buldak_rice', 'pepper_beef_yaki'],
       ownedFurniture: ['cat_maneki', 'jp_lantern'],
       ownedMoods: ['sunset'],
       activeMood: 'sunset',
@@ -1371,13 +1373,53 @@
   }
 
   /* =========================================================================
-     7. SENSORY COOKING ENGINE (NO BARS, HIDDEN UNDERSIDE, FIXED MEAT/SMOKE)
+     7. SENSORY COOKING ENGINE (HIGH-DETAIL SVG ICONS + ANATOMICAL CANVAS)
      ========================================================================= */
   const canvas = document.getElementById('griddleCanvas');
   const ctx = canvas.getContext('2d');
   let cw = 360, ch = 260;
 
   let cook = null;
+
+  // Bespoke High-Detail Inline SVG Icons for the Bottom Ingredient/Tool Tray
+  function buildToolSVG(iconKind, accentColor) {
+    const c = accentColor || '#ff6b7b';
+    const svgs = {
+      oil: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M18 2 C18 2 9 12 9 18 A9 9 0 0 0 27 18 C27 12 18 2 18 2 Z" fill="#ffd43b" stroke="#996515" stroke-width="1.6"/><ellipse cx="14.5" cy="17" rx="2.5" ry="4" fill="#fff9db" opacity="0.85" transform="rotate(-15 14.5 17)"/></svg>`,
+      butter: `<svg viewBox="0 0 36 28" width="32" height="24"><ellipse cx="18" cy="21" rx="14" ry="5" fill="#ffd43b" opacity="0.55"/><polygon points="8,11 24,7 30,13 14,17" fill="#fff3bf" stroke="#b07d19" stroke-width="1.4"/><polygon points="8,11 14,17 14,23 8,17" fill="#ffe066" stroke="#b07d19" stroke-width="1.4"/><polygon points="14,17 30,13 30,19 14,23" fill="#fcc419" stroke="#b07d19" stroke-width="1.4"/></svg>`,
+      egg: `<svg viewBox="0 0 36 28" width="32" height="24"><ellipse cx="18" cy="16" rx="14" ry="9" fill="#ffe066" stroke="#c98a18" stroke-width="1.6"/><ellipse cx="16" cy="14" rx="7" ry="4.5" fill="#fab005"/><circle cx="14" cy="12.5" r="2" fill="#fff9db" opacity="0.8"/></svg>`,
+      batter: `<svg viewBox="0 0 36 28" width="32" height="24"><ellipse cx="18" cy="16" rx="14" ry="9" fill="#f3e0b5" stroke="#9c7a44" stroke-width="1.6"/><path d="M10 15 L15 13 M18 18 L24 15 M13 19 L19 17 M21 12 L25 14" stroke="#52b788" stroke-width="2" stroke-linecap="round"/></svg>`,
+      roe: `<svg viewBox="0 0 36 28" width="32" height="24"><ellipse cx="18" cy="15" rx="13" ry="8" fill="#ff6b7b" stroke="#a61e34" stroke-width="1.5"/><circle cx="12" cy="14" r="1.5" fill="#ffc9d0"/><circle cx="16" cy="12" r="1.5" fill="#ff9aa8"/><circle cx="20" cy="15" r="1.5" fill="#ffc9d0"/><circle cx="24" cy="13" r="1.5" fill="#ff9aa8"/><circle cx="15" cy="18" r="1.5" fill="#ff9aa8"/><circle cx="21" cy="18" r="1.5" fill="#ffc9d0"/></svg>`,
+      cheese: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M5 17 Q12 8 19 16 T31 12" fill="none" stroke="#fff3bf" stroke-width="4" stroke-linecap="round"/><path d="M7 21 Q15 12 22 19 T32 18" fill="none" stroke="#ffe066" stroke-width="3.5" stroke-linecap="round"/><path d="M8 12 Q16 6 24 12" fill="none" stroke="#ffd43b" stroke-width="3" stroke-linecap="round"/></svg>`,
+      pork: `<svg viewBox="0 0 36 28" width="32" height="24"><rect x="4" y="8" width="28" height="13" rx="4" fill="#e87a72" stroke="#6b2720" stroke-width="1.5"/><rect x="5" y="12" width="26" height="4.5" fill="#fff1ec"/><line x1="5" y1="9" x2="31" y2="9" stroke="#a63c32" stroke-width="1.5"/></svg>`,
+      kimchi: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M5 15 Q9 6 19 8 Q29 6 32 14 Q28 23 18 22 Q9 24 5 15 Z" fill="#d93829" stroke="#78170e" stroke-width="1.5"/><path d="M7 15 Q13 13 18 15 Q13 19 7 17 Z" fill="#ffe0cc"/><circle cx="22" cy="12" r="1.2" fill="#ffba08"/><circle cx="26" cy="16" r="1.2" fill="#800f2f"/><circle cx="19" cy="18" r="1.1" fill="#ffba08"/></svg>`,
+      steak: `<svg viewBox="0 0 36 28" width="32" height="24"><rect x="6" y="6" width="24" height="17" rx="5" fill="#b8322a" stroke="#4d1410" stroke-width="1.6"/><path d="M10 11 Q16 9 20 14 M15 18 Q21 15 26 19" stroke="#ffd8d4" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+      galbi: `<svg viewBox="0 0 36 28" width="32" height="24"><rect x="4" y="8" width="28" height="13" rx="4" fill="#7c2d12" stroke="#361206" stroke-width="1.6"/><circle cx="11" cy="14.5" r="3" fill="#fff8eb" stroke="#a67c52" stroke-width="1"/><circle cx="11" cy="14.5" r="1" fill="#d97757"/><circle cx="24" cy="14.5" r="3" fill="#fff8eb" stroke="#a67c52" stroke-width="1"/><circle cx="24" cy="14.5" r="1" fill="#d97757"/></svg>`,
+      beef: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M5 18 Q10 6 18 13 Q26 20 31 9 Q30 21 20 22 Q10 23 5 18 Z" fill="#c9362b" stroke="#591612" stroke-width="1.5"/><path d="M8 17 Q14 10 20 15 Q25 19 29 12" fill="none" stroke="#fff0eb" stroke-width="2.5"/></svg>`,
+      chicken: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M8 14 Q11 6 20 8 Q29 10 27 19 Q21 24 12 21 Q6 19 8 14 Z" fill="#d9480f" stroke="#661d06" stroke-width="1.5"/><circle cx="15" cy="13" r="1.2" fill="#fff9db"/><circle cx="21" cy="15" r="1.2" fill="#fff9db"/><circle cx="17" cy="18" r="1.1" fill="#fff9db"/></svg>`,
+      shrimp: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M25 8 C14 5 7 13 11 20 C14 24 22 23 25 19" fill="none" stroke="#ff7b54" stroke-width="6.5" stroke-linecap="round"/><path d="M12 12 L16 14 M11 17 L15 17 M15 21 L18 19" stroke="#fff3e6" stroke-width="1.5"/><polygon points="24,18 31,15 30,22" fill="#e63946"/></svg>`,
+      squid: `<svg viewBox="0 0 36 28" width="32" height="24"><rect x="7" y="7" width="22" height="15" rx="5" fill="#f8f9fa" stroke="#868e96" stroke-width="1.5"/><path d="M11 9 L21 19 M17 9 L27 19 M25 9 L15 19 M19 9 L9 19" stroke="#ced4da" stroke-width="1.2"/></svg>`,
+      abalone: `<svg viewBox="0 0 36 28" width="32" height="24"><ellipse cx="18" cy="15" rx="13" ry="9" fill="#e9d8a6" stroke="#6c584c" stroke-width="1.6"/><path d="M10 12 L22 18 M14 10 L26 16 M22 10 L10 16 M26 12 L14 18" stroke="#a98467" stroke-width="1.2"/></svg>`,
+      scallion: `<svg viewBox="0 0 36 28" width="32" height="24"><circle cx="13" cy="15" r="7" fill="#2b8a3e" stroke="#184e23" stroke-width="1.4"/><circle cx="13" cy="15" r="3.5" fill="#e9fac8"/><circle cx="24" cy="14" r="6" fill="#37b24d" stroke="#184e23" stroke-width="1.4"/><circle cx="24" cy="14" r="2.8" fill="#e9fac8"/></svg>`,
+      cabbage: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M7 18 Q13 8 22 10 Q30 12 28 20 Q18 23 7 18 Z" fill="#95d5b2" stroke="#2d6a4f" stroke-width="1.5"/><path d="M10 17 Q17 13 25 16" stroke="#d8f3dc" stroke-width="1.8" fill="none"/></svg>`,
+      sprout: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M9 21 Q14 12 22 11 M13 23 Q19 15 27 16" fill="none" stroke="#f8f9fa" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="10.5" r="3" fill="#ffd43b" stroke="#b07d19" stroke-width="1"/><circle cx="28" cy="16" r="2.8" fill="#ffd43b" stroke="#b07d19" stroke-width="1"/></svg>`,
+      garlic: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M18 5 C11 9 8 15 11 20 C14 24 22 24 25 20 C28 15 25 9 18 5 Z" fill="#fff9db" stroke="#bfa054" stroke-width="1.5"/><path d="M18 10 L18 19" stroke="#e6cc80" stroke-width="1.4"/></svg>`,
+      mushroom: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M8 15 C8 8 28 8 28 15 L22 15 L22 22 L14 22 L14 15 Z" fill="#e9dcc9" stroke="#6c584c" stroke-width="1.5"/><path d="M11 13 C13 10 23 10 25 13" fill="none" stroke="#a98467" stroke-width="2"/></svg>`,
+      truffle: `<svg viewBox="0 0 36 28" width="32" height="24"><ellipse cx="18" cy="15" rx="12" ry="9" fill="#3d2b1f" stroke="#1a110b" stroke-width="1.5"/><path d="M10 13 Q18 10 25 16 M12 18 Q19 14 24 12" stroke="#a98467" stroke-width="1.3" fill="none"/></svg>`,
+      chili: `<svg viewBox="0 0 36 28" width="32" height="24"><circle cx="13" cy="15" r="6.5" fill="#2f9e44" stroke="#184e23" stroke-width="1.5"/><circle cx="13" cy="15" r="3.5" fill="#d3f9d8"/><circle cx="12" cy="14" r="1" fill="#fff"/><circle cx="14.5" cy="16" r="1" fill="#fff"/><circle cx="24" cy="14" r="6" fill="#e03131" stroke="#78170e" stroke-width="1.5"/><circle cx="24" cy="14" r="3" fill="#ffe3e3"/></svg>`,
+      rice: `<svg viewBox="0 0 36 28" width="32" height="24"><ellipse cx="18" cy="16" rx="13" ry="8.5" fill="${c}" stroke="#7f2b14" stroke-width="1.4"/><ellipse cx="13" cy="14" rx="2.4" ry="1.3" fill="#fff9db" transform="rotate(-20 13 14)"/><ellipse cx="19" cy="12" rx="2.4" ry="1.3" fill="#fff9db" transform="rotate(15 19 12)"/><ellipse cx="23" cy="17" rx="2.4" ry="1.3" fill="#fff9db" transform="rotate(-10 23 17)"/><ellipse cx="15" cy="19" rx="2.4" ry="1.3" fill="#fff9db" transform="rotate(20 15 19)"/></svg>`,
+      noodle: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M5 11 Q11 6 18 11 T31 11" fill="none" stroke="#f4c430" stroke-width="3.2" stroke-linecap="round"/><path d="M5 16 Q11 11 18 16 T31 16" fill="none" stroke="#e09f3e" stroke-width="3.2" stroke-linecap="round"/><path d="M5 21 Q11 16 18 21 T31 21" fill="none" stroke="#f4c430" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+      sauce: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M6 19 L12 10 L18 19 L24 10 L30 19" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      roll: `<svg viewBox="0 0 36 28" width="32" height="24"><rect x="6" y="8" width="14" height="12" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/><line x1="20" y1="14" x2="31" y2="14" stroke="#8d5b4c" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+      stir: `<svg viewBox="0 0 36 28" width="32" height="24"><ellipse cx="12" cy="15" rx="7" ry="5" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/><line x1="19" y1="15" x2="31" y2="12" stroke="#8d5b4c" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+      flip: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M7 18 A11 11 0 0 1 28 11" fill="none" stroke="#ffd166" stroke-width="2.8" stroke-linecap="round"/><polygon points="28,7 31,14 24,13" fill="#ffd166"/></svg>`,
+      wok: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M18 4 C23 11 25 16 22 22 C19 25 14 24 13 20 C11 15 15 10 18 4 Z" fill="#ff922b" stroke="#c92a2a" stroke-width="1.4"/><path d="M18 11 C20 15 21 18 18 21 C16 19 16 15 18 11 Z" fill="#ffe066"/></svg>`,
+      lid: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M5 20 C5 10 31 10 31 20 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/><rect x="14" y="8" width="8" height="3.5" rx="1.5" fill="#1e293b"/></svg>`,
+      flambe: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M18 3 C24 11 26 17 22 23 C19 26 14 25 12 20 C10 15 14 10 18 3 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.4"/><path d="M18 10 C21 15 21 19 18 22 C15 19 16 14 18 10 Z" fill="#93c5fd"/></svg>`,
+      eggfinish: `<svg viewBox="0 0 36 28" width="32" height="24"><path d="M7 16 Q9 7 19 8 Q29 9 28 18 Q24 24 15 22 Q6 21 7 16 Z" fill="#fffdf5" stroke="#cbd5e1" stroke-width="1.4"/><circle cx="18" cy="15" r="5" fill="#ff9f1c"/><circle cx="16.5" cy="13.5" r="1.4" fill="#fff9db"/></svg>`
+    };
+    return svgs[iconKind] || svgs.roe;
+  }
 
   function createCookState(order) {
     return {
@@ -1419,62 +1461,62 @@
     const s = recipe.style;
     if (s === 'eggroll') {
       return [
-        { id: 'oil', ico: '🫙', lbl: '식용유', sub: '드래그' },
-        { id: 'batter', ico: '🥚', lbl: recipe.mainLabel, sub: '자유붓기' },
-        { id: 'top1', ico: recipe.top1Ico, lbl: recipe.top1Label, sub: '토핑' },
-        { id: 'top2', ico: recipe.top2Ico, lbl: recipe.top2Label, sub: '서브토핑' },
-        { id: 'roll', ico: '🍳', lbl: '말기 뒤집개', sub: '우→좌 3단' },
-        { id: 'sauce', ico: '🧴', lbl: recipe.sauceLabel, sub: '드래그' }
+        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
+        { id: 'batter', svg: buildToolSVG('egg'), lbl: recipe.mainLabel, sub: '자유붓기' },
+        { id: 'top1', svg: buildToolSVG(recipe.top1Kind || 'roe', recipe.top1Color), lbl: recipe.top1Label, sub: '토핑' },
+        { id: 'top2', svg: buildToolSVG(recipe.top2Kind || 'cheese', recipe.top2Color), lbl: recipe.top2Label, sub: '서브토핑' },
+        { id: 'roll', svg: buildToolSVG('roll'), lbl: '말기 뒤집개', sub: '우→좌 3단' },
+        { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '드래그' }
       ];
     }
     if (s === 'stirfry') {
       return [
-        { id: 'oil', ico: '🫙', lbl: '식용유', sub: '드래그' },
-        { id: 'main', ico: recipe.mainIco, lbl: recipe.mainLabel, sub: '주재료' },
-        { id: 'sub', ico: recipe.subIco, lbl: recipe.subLabel, sub: '부재료' },
-        { id: 'stir', ico: '🥄', lbl: '볶기 주걱', sub: '뒤집기/볶기' },
-        { id: 'lid', ico: '🍲', lbl: '뚜껑', sub: '덮기/열기' },
-        { id: 'sauce', ico: '🌶️', lbl: recipe.sauceLabel, sub: '양념' }
+        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
+        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'pork'), lbl: recipe.mainLabel, sub: '주재료' },
+        { id: 'sub', svg: buildToolSVG(recipe.subKind || 'kimchi'), lbl: recipe.subLabel, sub: '부재료' },
+        { id: 'stir', svg: buildToolSVG('stir'), lbl: '볶기 주걱', sub: '뒤집기/볶기' },
+        { id: 'lid', svg: buildToolSVG('lid'), lbl: '뚜껑', sub: '덮기/열기' },
+        { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '양념' }
       ];
     }
     if (s === 'okonomiyaki') {
       return [
-        { id: 'oil', ico: '🫙', lbl: '식용유', sub: '드래그' },
-        { id: 'batter', ico: recipe.mainIco, lbl: recipe.mainLabel, sub: '모양그리기' },
-        { id: 'top1', ico: recipe.top1Ico, lbl: recipe.top1Label, sub: '주토핑' },
-        { id: 'top2', ico: recipe.top2Ico, lbl: recipe.top2Label, sub: '서브토핑' },
-        { id: 'flip', ico: '🔄', lbl: '뒤집기 뒤집개', sub: '양면굽기' },
-        { id: 'sauce', ico: '🧴', lbl: recipe.sauceLabel, sub: '소스·가쓰오' }
+        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
+        { id: 'batter', svg: buildToolSVG('batter'), lbl: recipe.mainLabel, sub: '모양그리기' },
+        { id: 'top1', svg: buildToolSVG(recipe.top1Kind || 'shrimp', recipe.top1Color), lbl: recipe.top1Label, sub: '주토핑' },
+        { id: 'top2', svg: buildToolSVG(recipe.top2Kind || 'pork', recipe.top2Color), lbl: recipe.top2Label, sub: '서브토핑' },
+        { id: 'flip', svg: buildToolSVG('flip'), lbl: '뒤집기 뒤집개', sub: '양면굽기' },
+        { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '소스·가쓰오' }
       ];
     }
     if (s === 'steak') {
       return [
-        { id: 'oil', ico: '🧈', lbl: '버터·오일', sub: '드래그' },
-        { id: 'main', ico: recipe.mainIco, lbl: recipe.mainLabel, sub: '주재료' },
-        { id: 'sub', ico: recipe.subIco, lbl: recipe.subLabel, sub: '가니쉬' },
-        { id: 'flip', ico: '🥢', lbl: '뒤집기 집게', sub: '양면시어링' },
-        { id: 'flambe', ico: '🔥', lbl: '와인 플람베', sub: '푸른불꽃' },
-        { id: 'sauce', ico: '🍷', lbl: recipe.sauceLabel, sub: '소스' }
+        { id: 'oil', svg: buildToolSVG('butter'), lbl: '버터·오일', sub: '드래그' },
+        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'steak'), lbl: recipe.mainLabel, sub: '주재료' },
+        { id: 'sub', svg: buildToolSVG(recipe.subKind || 'garlic'), lbl: recipe.subLabel, sub: '가니쉬' },
+        { id: 'flip', svg: buildToolSVG('flip'), lbl: '뒤집기 집게', sub: '양면시어링' },
+        { id: 'flambe', svg: buildToolSVG('flambe'), lbl: '와인 플람베', sub: '푸른불꽃' },
+        { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '소스' }
       ];
     }
     if (s === 'friedrice') {
       return [
-        { id: 'oil', ico: '🫙', lbl: '식용유', sub: '드래그' },
-        { id: 'main', ico: recipe.mainIco, lbl: recipe.mainLabel, sub: '주재료' },
-        { id: 'rice', ico: '🍚', lbl: '공깃밥', sub: '드래그펴기' },
-        { id: 'stir', ico: '🥄', lbl: '볶기/펴기', sub: '누룽지' },
-        { id: 'top', ico: recipe.topIco, lbl: recipe.topLabel, sub: '토핑' },
-        { id: 'lid', ico: '🍲', lbl: '뚜껑', sub: '치즈녹이기' }
+        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
+        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'chicken'), lbl: recipe.mainLabel, sub: '주재료' },
+        { id: 'rice', svg: buildToolSVG('rice', recipe.riceColor), lbl: '공깃밥', sub: '드래그펴기' },
+        { id: 'stir', svg: buildToolSVG('stir'), lbl: '볶기/펴기', sub: '누룽지' },
+        { id: 'top', svg: buildToolSVG(recipe.topKind || 'cheese', recipe.topColor), lbl: recipe.topLabel, sub: '토핑' },
+        { id: 'lid', svg: buildToolSVG('lid'), lbl: '뚜껑', sub: '치즈녹이기' }
       ];
     }
     // noodle
     return [
-      { id: 'oil', ico: '🫙', lbl: '식용유', sub: '드래그' },
-      { id: 'main', ico: recipe.mainIco, lbl: recipe.mainLabel, sub: '면 투입' },
-      { id: 'sub', ico: recipe.subIco, lbl: recipe.subLabel, sub: '고명·야채' },
-      { id: 'wok', ico: '🔥', lbl: '웍질 뒤집기', sub: '공중코팅' },
-      { id: 'sauce', ico: '🧴', lbl: recipe.sauceLabel, sub: '특제소스' },
-      { id: 'eggfinish', ico: '🍳', lbl: '반숙란 올림', sub: '마무리' }
+      { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
+      { id: 'main', svg: buildToolSVG('noodle'), lbl: recipe.mainLabel, sub: '면 투입' },
+      { id: 'sub', svg: buildToolSVG(recipe.subKind || 'sprout'), lbl: recipe.subLabel, sub: '고명·야채' },
+      { id: 'wok', svg: buildToolSVG('wok'), lbl: '웍질 뒤집기', sub: '공중코팅' },
+      { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '특제소스' },
+      { id: 'eggfinish', svg: buildToolSVG('eggfinish'), lbl: '반숙란 올림', sub: '마무리' }
     ];
   }
 
@@ -1508,14 +1550,14 @@
     if (!cook) return;
     const tools = getTrayTools(cook.recipe);
     const grid = document.getElementById('tray-grid');
+    // IMPORTANT: Never disable, dim, lock, or mark omitted ingredients! Player must decide autonomously.
     grid.innerHTML = tools.map(t => {
       const active = cook.selectedTool === t.id;
-      const isOmit = cook.req.omitRole && cook.req.omitRole === t.id;
       const lidTag = (t.id === 'lid' && cook.lidOn) ? ' (덮힘)' : '';
-      return `<button class="tray-btn ${active ? 'active' : ''} ${isOmit ? 'omit-warn' : ''}" data-tool="${t.id}">
-        <span class="tray-ico">${t.ico}</span>
+      return `<button class="tray-btn ${active ? 'active' : ''}" data-tool="${t.id}">
+        <span class="tray-ico">${t.svg}</span>
         <span class="tray-lbl">${t.lbl}${lidTag}</span>
-        <span class="tray-sub">${isOmit ? '🚫 빼기요청' : t.sub}</span>
+        <span class="tray-sub">${t.sub}</span>
       </button>`;
     }).join('');
   }
@@ -1565,17 +1607,17 @@
     AudioFX.pop();
     renderTray();
     const hints = {
-      oil: '철판 위를 드래그해 황금 식용유를 고르게 코팅하세요!',
+      oil: '철판 위를 드래그해 황금 식용유/버터를 고르게 코팅하세요!',
       batter: '철판 위를 드래그해 원하는 모양으로 반죽/계란물을 부어주세요!',
       main: '철판 위를 터치/드래그해 주재료를 올려주세요!',
-      sub: cook.req.omitRole === 'sub' ? `⚠️ 손님이 ${cook.req.omitName}를 빼달라고 했어요!` : '부재료를 철판 위에 고르게 올려주세요!',
-      top1: cook.req.omitRole === 'top1' ? `⚠️ 손님이 ${cook.req.omitName}를 빼달라고 했어요!` : '토핑을 반죽 위에 고르게 뿌려주세요!',
-      top2: cook.req.omitRole === 'top2' ? `⚠️ 손님이 ${cook.req.omitName}를 빼달라고 했어요!` : '서브 토핑을 반죽 위에 고르게 뿌려주세요!',
-      top: cook.req.omitRole === 'top' ? `⚠️ 손님이 ${cook.req.omitName}를 빼달라고 했어요!` : '토핑을 볶음밥 위에 올려주세요!',
+      sub: '부재료를 철판 위에 고르게 올려주세요!',
+      top1: '토핑을 반죽 위에 고르게 뿌려주세요!',
+      top2: '서브 토핑을 반죽 위에 고르게 뿌려주세요!',
+      top: '토핑을 볶음밥 위에 올려주세요!',
       rice: '철판 위를 드래그해 공깃밥을 넓게 펴서 누룽지를 만드세요!',
       roll: '오른쪽 → 왼쪽으로 드래그해 계란말이를 왼쪽 구석에 3단으로 말아주세요!',
       stir: '철판 위를 드래그해 재료를 볶거나 탭해서 뒤집어주세요!',
-      sauce: cook.req.omitRole === 'sauce' ? `⚠️ 손님이 ${cook.req.omitName}를 빼달라고 했어요!` : '완성된 요리 위에 소스를 지그재그로 뿌려주세요!'
+      sauce: '완성된 요리 위에 소스를 지그재그로 뿌려주세요!'
     };
     setCookHint(hints[toolId] || '철판 위를 터치/드래그하세요!');
   }
@@ -1704,7 +1746,14 @@
 
     if (t === 'oil') {
       if (isDown || dist > 0.024) {
-        if (cook.oilBlobs.length < 65) cook.oilBlobs.push({ nx, ny, r: 0.055 + Math.random() * 0.025 });
+        if (cook.oilBlobs.length < 65) {
+          cook.oilBlobs.push({
+            nx, ny,
+            r: 0.055 + Math.random() * 0.025,
+            isButter: cook.recipe.style === 'steak',
+            melt: 0
+          });
+        }
         if (now - cook.lastSfx > 110) { AudioFX.pour(); cook.lastSfx = now; }
       }
     } else if (t === 'batter') {
@@ -1725,19 +1774,19 @@
             kind = cook.recipe.mainKind || (cook.recipe.style === 'noodle' ? 'noodle' : 'pork');
             color = cook.recipe.noodleColor || '#e88b7d';
           } else if (t === 'sub') {
-            kind = cook.recipe.subKind || 'veg';
+            kind = cook.recipe.subKind || 'cabbage';
             color = kind === 'kimchi' ? '#d93829' : kind === 'garlic' ? '#fff3c4' : '#52b788';
           } else if (t === 'rice') {
             kind = 'rice';
             color = cook.recipe.riceColor || '#e05334';
           } else if (t === 'top1') {
-            kind = cook.recipe.id === 'egg_roe' || cook.recipe.id === 'mentaiko_monja' ? 'mentaiko' : 'topping';
+            kind = cook.recipe.top1Kind || 'roe';
             color = cook.recipe.top1Color || '#ff6b7b';
           } else if (t === 'top2') {
-            kind = 'topping';
+            kind = cook.recipe.top2Kind || 'cheese';
             color = cook.recipe.top2Color || '#fff3b0';
           } else if (t === 'top') {
-            kind = 'topping';
+            kind = cook.recipe.topKind || 'cheese';
             color = cook.recipe.topColor || '#fff3b0';
           }
           cook.pieces.push({
@@ -1911,6 +1960,9 @@
     });
 
     if (cook.lidOn) cook.lidTime += dt;
+    cook.oilBlobs.forEach(o => {
+      if (o.isButter && o.melt < 1) o.melt = Math.min(1, o.melt + 0.16 * cook.heat * dt);
+    });
 
     const sizzleLv = activeCount > 0 ? (0.28 * cook.heat + (cook.oilBlobs.length > 0 ? 0.2 : 0)) : 0;
     AudioFX.setSizzle(sizzleLv, cook.lidOn);
@@ -1957,109 +2009,157 @@
       ctx.translate((Math.random() - 0.5) * m, (Math.random() - 0.5) * m);
     }
 
-    // Cast-iron griddle background
-    const bg = ctx.createRadialGradient(cw * 0.5, ch * 0.5, 20, cw * 0.5, ch * 0.5, cw * 0.65);
-    bg.addColorStop(0, '#36393f');
-    bg.addColorStop(0.7, '#24262b');
-    bg.addColorStop(1, '#16181b');
-    ctx.fillStyle = bg;
+    // 0. Dark Brushed Steel Teppan Surface & Burner Heat Glow
+    const bgGrad = ctx.createRadialGradient(cw * 0.5, ch * 0.5, 18, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.72);
+    bgGrad.addColorStop(0, '#30343a');
+    bgGrad.addColorStop(0.65, '#22262b');
+    bgGrad.addColorStop(1, '#14171b');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, cw, ch);
 
-    // Subtle heat glow
-    const glowMap = { 1: 'rgba(70,140,255,0.12)', 2: 'rgba(245,140,40,0.18)', 3: 'rgba(240,55,40,0.28)' };
-    const gr = ctx.createRadialGradient(cw * 0.5, ch * 0.5, 16, cw * 0.5, ch * 0.5, cw * 0.44);
-    gr.addColorStop(0, glowMap[cook.heat]);
-    gr.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = gr;
+    // Subtle heat glow under the griddle based on flame level (1~3)
+    const heatAlpha = cook.heat === 3 ? 0.22 : cook.heat === 2 ? 0.12 : 0.05;
+    const heatGrad = ctx.createRadialGradient(cw * 0.5, ch * 0.5, 10, cw * 0.5, ch * 0.5, cw * 0.42);
+    heatGrad.addColorStop(0, `rgba(255, 92, 36, ${heatAlpha})`);
+    heatGrad.addColorStop(1, 'rgba(255, 92, 36, 0)');
+    ctx.fillStyle = heatGrad;
     ctx.fillRect(0, 0, cw, ch);
 
-    // 1. Golden-yellow translucent cooking oil puddles + glossy specular + sizzle bubbles
+    // Subtle brushed steel horizontal grain lines
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+    ctx.lineWidth = 1;
+    for (let y = 12; y < ch; y += 16) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+    }
+
+    // 1. Golden-yellow translucent cooking oil puddles OR melting butter pats
     const tNow = performance.now() * 0.004;
     cook.oilBlobs.forEach((o, idx) => {
       const ox = o.nx * cw, oy = o.ny * ch, rx = o.r * cw, ry = o.r * ch * 0.85;
-      ctx.fillStyle = 'rgba(255, 206, 38, 0.52)';
-      ctx.beginPath();
-      ctx.ellipse(ox, oy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-      ctx.beginPath();
-      ctx.ellipse(ox - rx * 0.25, oy - ry * 0.25, rx * 0.35, ry * 0.16, -0.4, 0, Math.PI * 2);
-      ctx.fill();
-      if ((idx + Math.floor(tNow)) % 3 === 0) {
-        ctx.strokeStyle = 'rgba(255, 245, 190, 0.55)';
-        ctx.lineWidth = 1;
+      if (o.isButter) {
+        const m = o.melt || 0;
+        ctx.fillStyle = `rgba(255, 212, 59, ${0.32 + m * 0.28})`;
         ctx.beginPath();
-        ctx.arc(ox + Math.sin(tNow + idx) * 4, oy + Math.cos(tNow + idx) * 3, 2.2, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.ellipse(ox, oy, rx * (0.7 + m * 0.55), ry * (0.7 + m * 0.55), 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (m < 0.92) {
+          const sz = (1 - m * 0.75) * 14;
+          ctx.fillStyle = '#fff3bf';
+          ctx.strokeStyle = '#d4a017';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(ox - sz * 0.5, oy - sz * 0.5, sz, sz, 2.5); ctx.fill(); ctx.stroke();
+        }
+        // Herb specks in butter
+        ctx.fillStyle = '#2f9e44';
+        ctx.fillRect(ox - 4, oy + 2, 2, 2); ctx.fillRect(ox + 3, oy - 3, 2, 2);
+      } else {
+        ctx.fillStyle = 'rgba(255, 208, 40, 0.48)';
+        ctx.beginPath();
+        ctx.ellipse(ox, oy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.38)';
+        ctx.beginPath();
+        ctx.ellipse(ox - rx * 0.25, oy - ry * 0.25, rx * 0.36, ry * 0.16, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        if ((idx + Math.floor(tNow)) % 3 === 0) {
+          ctx.strokeStyle = 'rgba(255, 245, 190, 0.6)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(ox + Math.sin(tNow + idx) * 4, oy + Math.cos(tNow + idx) * 3, 2.2, 0, Math.PI * 2);
+          ctx.stroke();
+        }
       }
     });
 
-    // 2. Eggroll / Okonomiyaki Batter (Visible top face shows ONLY batterCookTop!)
+    // 2. Batter / Egg Roll Sheet (Freehand coordinates preserved; ONLY cookTop visible!)
     if (cook.batterStrokes.length > 0) {
-      const isEgg = cook.recipe.style === 'eggroll';
-      const rawRgb = isEgg ? [255, 224, 102] : [242, 224, 182];
-      const goldRgb = isEgg ? [232, 164, 42] : [196, 126, 48];
-      const burntRgb = [42, 26, 16];
-      const visibleCol = cookTint(rawRgb, goldRgb, burntRgb, cook.batterCookTop);
-
-      if (isEgg) {
-        const b = cook.eggRollBounds;
-        const rollW = Math.max(0.13, Math.min(0.20, (b.maxX - b.minX) * 0.3));
-        const cutX = cook.eggRolls === 0 ? 1.0 : b.minX + rollW + (b.maxX - (b.minX + rollW)) * (1 - cook.eggRolls / 3);
-        if (cook.eggRolls < 3) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(0, 0, cutX * cw, ch);
-          ctx.clip();
-          cook.batterStrokes.forEach(pt => {
-            ctx.fillStyle = visibleCol;
+      const style = cook.recipe.style;
+      const vis = cook.batterCookTop;
+      if (style === 'eggroll') {
+        const eggCol = cookTint([255, 226, 102], [228, 162, 48], [52, 28, 16], vis);
+        if (cook.eggRolls === 0) {
+          // Unrolled opaque creamy yellow egg sheet
+          ctx.fillStyle = eggCol;
+          cook.batterStrokes.forEach(b => {
             ctx.beginPath();
-            ctx.arc(pt.nx * cw, pt.ny * ch, pt.r * cw, 0, Math.PI * 2);
+            ctx.ellipse(b.nx * cw, b.ny * ch, b.r * cw, b.r * ch * 0.92, 0, 0, Math.PI * 2);
             ctx.fill();
           });
-          ctx.restore();
-        }
-        // Left-edge rolled egg cylinder
-        if (cook.eggRolls > 0) {
-          const prog = cook.eggRolls / 3;
-          const dw = rollW * cw * (0.52 + 0.48 * prog);
-          const dh = Math.max(60, (b.maxY - b.minY) * ch);
-          const dx = b.minX * cw;
-          const dy = b.minY * ch;
-          const outerCol = cookTint([246, 204, 72], [214, 138, 34], [38, 22, 12], cook.batterCookBottom);
-          ctx.fillStyle = 'rgba(0,0,0,0.4)';
-          ctx.beginPath(); ctx.roundRect(dx + 4, dy + 5, dw, dh, 14); ctx.fill();
-          ctx.fillStyle = outerCol;
-          ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 14); ctx.fill();
-          ctx.strokeStyle = 'rgba(110,60,12,0.55)'; ctx.lineWidth = 2; ctx.stroke();
-          // Cross-section spiral with pink mentaiko & melted cheese
-          if (cook.eggRolls >= 2) {
-            ctx.fillStyle = cook.recipe.top1Color || '#ff6b7b';
+          ctx.fillStyle = 'rgba(255, 252, 230, 0.32)';
+          cook.batterStrokes.forEach((b, i) => {
+            if (i % 4 === 0) {
+              ctx.beginPath();
+              ctx.ellipse(b.nx * cw - 4, b.ny * ch - 3, b.r * cw * 0.45, b.r * ch * 0.25, -0.3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        } else {
+          // Rolled 1~3 times toward the LEFT corner with visible spiral cross-section layers
+          const bd = cook.eggRollBounds;
+          const rollFrac = cook.eggRolls / 3;
+          const rx = bd.minX * cw;
+          const ry = bd.minY * ch;
+          const rh = Math.max(ch * 0.44, (bd.maxY - bd.minY) * ch);
+          const fullW = Math.max(cw * 0.46, (bd.maxX - bd.minX) * cw);
+          const rw = fullW * (1 - rollFrac * 0.62);
+
+          // Remaining flat tail on right if not yet 3 rolls
+          if (cook.eggRolls < 3) {
+            ctx.fillStyle = eggCol;
             ctx.beginPath();
-            ctx.ellipse(dx + dw * 0.5, dy + 6, dw * 0.28, 3.5, 0, 0, Math.PI * 2);
-            ctx.ellipse(dx + dw * 0.5, dy + dh - 6, dw * 0.28, 3.5, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = cook.recipe.top2Color || '#fff2a6';
-            ctx.beginPath();
-            ctx.ellipse(dx + dw * 0.5, dy + 6, dw * 0.14, 2, 0, 0, Math.PI * 2);
-            ctx.ellipse(dx + dw * 0.5, dy + dh - 6, dw * 0.14, 2, 0, 0, Math.PI * 2);
+            ctx.roundRect(rx + rw * 0.5, ry + 4, fullW - rw * 0.5, rh - 8, 10);
             ctx.fill();
           }
+
+          // Plump rolled egg log on the left corner
+          ctx.fillStyle = cookTint([252, 214, 82], [218, 142, 38], [48, 24, 14], Math.max(vis, cook.batterCookBottom * 0.7));
+          ctx.strokeStyle = 'rgba(130, 74, 18, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, rw, rh, 18);
+          ctx.fill();
+          ctx.stroke();
+
+          // Spiral cross-section layers visible at top & bottom ends
+          const hasTop1 = cook.pieces.some(p => p.role === 'top1');
+          const hasTop2 = cook.pieces.some(p => p.role === 'top2');
+          [ry + 10, ry + rh - 10].forEach(cy => {
+            ctx.fillStyle = '#fff3b0';
+            ctx.beginPath(); ctx.ellipse(rx + rw * 0.5, cy, rw * 0.36, 7, 0, 0, Math.PI * 2); ctx.fill();
+            if (hasTop1) {
+              ctx.fillStyle = cook.recipe.top1Color || '#ff6b7b';
+              ctx.beginPath(); ctx.ellipse(rx + rw * 0.5, cy, rw * 0.22, 4.2, 0, 0, Math.PI * 2); ctx.fill();
+            }
+            if (hasTop2) {
+              ctx.fillStyle = cook.recipe.top2Color || '#fff9db';
+              ctx.beginPath(); ctx.ellipse(rx + rw * 0.5 + 3, cy, rw * 0.12, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+            }
+          });
         }
       } else {
-        // Okonomiyaki: exact painted strokes preserved!
-        cook.batterStrokes.forEach(pt => {
-          ctx.fillStyle = visibleCol;
+        // Okonomiyaki / Korean Pancake freehand batter preserved on flip
+        const baseCol = cookTint([240, 222, 178], [186, 122, 54], [46, 26, 16], vis);
+        ctx.fillStyle = baseCol;
+        cook.batterStrokes.forEach(b => {
           ctx.beginPath();
-          ctx.arc(pt.nx * cw, pt.ny * ch, pt.r * cw, 0, Math.PI * 2);
+          ctx.ellipse(b.nx * cw, b.ny * ch, b.r * cw, b.r * ch * 0.94, 0, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = '#7bb661';
-          ctx.fillRect(pt.nx * cw - 5, pt.ny * ch - 2, 8, 2.5);
+        });
+        // Cabbage/veggie shreds embedded in batter
+        ctx.strokeStyle = vis > 95 ? 'rgba(65, 42, 22, 0.5)' : 'rgba(116, 198, 157, 0.55)';
+        ctx.lineWidth = 2;
+        cook.batterStrokes.forEach((b, i) => {
+          if (i % 3 === 0) {
+            ctx.beginPath();
+            ctx.moveTo(b.nx * cw - 5, b.ny * ch - 2);
+            ctx.lineTo(b.nx * cw + 5, b.ny * ch + 2);
+            ctx.stroke();
+          }
         });
       }
     }
 
-    // 3. Discrete Pieces (ONLY show cookTop on visible top face!)
+    // 3. Discrete Pieces (High-Detail Anatomical Canvas 2D Graphics; ONLY cookTop visible!)
     cook.pieces.forEach(p => {
       if (cook.recipe.style === 'eggroll' && cook.eggRolls >= 3 && (p.role === 'top1' || p.role === 'top2')) return;
       const px = p.nx * cw;
@@ -2073,60 +2173,168 @@
       ctx.scale(sc, sc);
 
       if (p.kind === 'pork') {
-        ctx.fillStyle = cookTint([242, 152, 142], [182, 98, 52], [40, 22, 16], vis);
-        ctx.beginPath(); ctx.roundRect(-18, -8, 36, 16, 4); ctx.fill();
-        ctx.fillStyle = cookTint([255, 232, 224], [224, 178, 114], [54, 34, 22], vis);
-        ctx.fillRect(-16, -2, 32, 4.5);
-        if (vis > 55) {
-          ctx.strokeStyle = 'rgba(40,18,10,0.6)'; ctx.lineWidth = 1.8;
-          ctx.beginPath(); ctx.moveTo(-10, -7); ctx.lineTo(-4, 7); ctx.moveTo(4, -7); ctx.lineTo(10, 7); ctx.stroke();
+        // 3-layer pork belly: pink lean + white fat stripe + rind edge + diagonal sear marks
+        ctx.fillStyle = cookTint([242, 148, 138], [176, 92, 48], [38, 20, 14], vis);
+        ctx.beginPath(); ctx.roundRect(-19, -8.5, 38, 17, 4.5); ctx.fill();
+        ctx.fillStyle = cookTint([255, 238, 230], [224, 178, 114], [54, 34, 22], vis);
+        ctx.fillRect(-17, -2.5, 34, 5);
+        ctx.strokeStyle = cookTint([194, 96, 86], [120, 54, 26], [28, 14, 10], vis);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(-17, -7.5); ctx.lineTo(17, -7.5); ctx.stroke();
+        if (vis > 52) {
+          ctx.strokeStyle = 'rgba(36,16,8,0.65)'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(-11, -7); ctx.lineTo(-4, 7); ctx.moveTo(4, -7); ctx.lineTo(11, 7); ctx.stroke();
         }
-      } else if (p.kind === 'steak' || p.kind === 'beef') {
-        ctx.fillStyle = cookTint([198, 58, 54], [118, 54, 36], [34, 18, 14], vis);
-        ctx.beginPath(); ctx.roundRect(-14, -11, 28, 22, 5); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,220,210,0.35)'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(-9, -4); ctx.lineTo(8, 3); ctx.stroke();
-        if (vis > 50) {
-          ctx.strokeStyle = 'rgba(32,12,8,0.65)'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(-8, -7); ctx.lineTo(8, 7); ctx.moveTo(8, -7); ctx.lineTo(-8, 7); ctx.stroke();
+      } else if (p.kind === 'steak') {
+        // Thick cube steak: raw marbling -> mahogany crust + diamond grill marks + juicy sheen
+        ctx.fillStyle = cookTint([196, 54, 48], [112, 48, 32], [32, 16, 12], vis);
+        ctx.beginPath(); ctx.roundRect(-15, -11.5, 30, 23, 5.5); ctx.fill();
+        if (vis < 55) {
+          ctx.strokeStyle = 'rgba(255,228,220,0.48)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(-10, -5); ctx.quadraticCurveTo(0, -1, 9, 4); ctx.moveTo(-6, 6); ctx.lineTo(7, -5); ctx.stroke();
+        } else {
+          ctx.strokeStyle = 'rgba(28,10,6,0.7)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-9, -8); ctx.lineTo(9, 8); ctx.moveTo(9, -8); ctx.lineTo(-9, 8); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.beginPath(); ctx.ellipse(-5, -4, 4, 2, -0.4, 0, Math.PI * 2); ctx.fill();
         }
-      } else if (p.kind === 'kimchi') {
-        // Hand-drawn napa cabbage slice polygon (pale stem + crinkled chili leaf)
-        ctx.fillStyle = cookTint([226, 54, 36], [174, 38, 22], [44, 18, 14], vis);
+      } else if (p.kind === 'galbi') {
+        // LA Galbi: soy-glazed rib strip + 2 white cross-section bone circles with marrow
+        ctx.fillStyle = cookTint([156, 58, 36], [92, 36, 18], [28, 14, 10], vis);
+        ctx.beginPath(); ctx.roundRect(-20, -8.5, 40, 17, 4.5); ctx.fill();
+        [-9, 8].forEach(bx => {
+          ctx.fillStyle = '#fff6e5'; ctx.beginPath(); ctx.arc(bx, 0, 3.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#c97a58'; ctx.beginPath(); ctx.arc(bx, 0, 1.5, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (p.kind === 'beef') {
+        // Chadolbagi / thin curled beef slice with crisp white fat band
+        ctx.fillStyle = cookTint([206, 64, 56], [126, 62, 38], [36, 18, 12], vis);
         ctx.beginPath();
-        ctx.moveTo(-14, -6); ctx.lineTo(-2, -10); ctx.lineTo(14, -4); ctx.lineTo(11, 8); ctx.lineTo(-4, 10); ctx.lineTo(-15, 5);
-        ctx.closePath(); ctx.fill();
-        ctx.fillStyle = cookTint([255, 224, 200], [220, 150, 110], [68, 42, 32], vis);
-        ctx.beginPath(); ctx.roundRect(-13, -3, 12, 6, 2); ctx.fill();
-      } else if (p.kind === 'mentaiko') {
-        ctx.fillStyle = '#ff6b7b';
-        ctx.beginPath(); ctx.ellipse(0, 0, 11, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.moveTo(-16, 4); ctx.quadraticCurveTo(-8, -10, 2, -3); ctx.quadraticCurveTo(11, 5, 17, -6);
+        ctx.quadraticCurveTo(15, 8, 2, 9); ctx.quadraticCurveTo(-10, 10, -16, 4); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = cookTint([255, 240, 232], [220, 182, 130], [60, 40, 28], vis);
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(-12, 3); ctx.quadraticCurveTo(-4, -5, 4, 1); ctx.quadraticCurveTo(10, 5, 14, -2); ctx.stroke();
+      } else if (p.kind === 'chicken') {
+        // Bite-sized glazed spicy chicken + white sesame seeds
+        ctx.fillStyle = cookTint([232, 92, 42], [176, 54, 22], [38, 16, 10], vis);
+        ctx.beginPath();
+        ctx.moveTo(-13, -3); ctx.quadraticCurveTo(-8, -11, 4, -9); ctx.quadraticCurveTo(14, -6, 12, 5);
+        ctx.quadraticCurveTo(5, 11, -8, 8); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fff9db';
+        ctx.fillRect(-4, -3, 2, 1.5); ctx.fillRect(3, 1, 2, 1.5); ctx.fillRect(-1, 4, 2, 1.5);
+      } else if (p.kind === 'kimchi') {
+        // Wavy napa cabbage leaf + pale veined stem + chili flake stippling
+        ctx.fillStyle = cookTint([224, 52, 34], [172, 36, 20], [42, 16, 12], vis);
+        ctx.beginPath();
+        ctx.moveTo(-15, -5); ctx.quadraticCurveTo(-8, -12, 2, -9); ctx.quadraticCurveTo(14, -10, 15, 0);
+        ctx.quadraticCurveTo(12, 10, 0, 9); ctx.quadraticCurveTo(-11, 11, -15, 3); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = cookTint([255, 228, 206], [222, 156, 112], [66, 42, 30], vis);
+        ctx.beginPath(); ctx.roundRect(-13, -3.5, 13, 7, 2.5); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-1, 0); ctx.stroke();
+        ctx.fillStyle = '#780000';
+        ctx.fillRect(4, -4, 2, 2); ctx.fillRect(8, 2, 2, 2); ctx.fillRect(2, 4, 1.8, 1.8);
+      } else if (p.kind === 'shrimp') {
+        // C-curved segmented shrimp + fan tail (raw translucent gray-pink -> cooked vibrant coral)
+        const bodyCol = cookTint([198, 186, 182], [255, 118, 72], [58, 28, 18], vis);
+        ctx.strokeStyle = bodyCol; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(0, 0, 8.5, 0.5, Math.PI * 1.65); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,245,235,0.65)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(-9, -2); ctx.lineTo(-5, -1); ctx.moveTo(-6, 6); ctx.lineTo(-3, 4); ctx.stroke();
+        ctx.fillStyle = '#e63946';
+        ctx.beginPath(); ctx.moveTo(6, 5); ctx.lineTo(13, 3); ctx.lineTo(11, 10); ctx.closePath(); ctx.fill();
+      } else if (p.kind === 'squid') {
+        // White squid body piece with crisp diamond cross-hatch scoring
+        ctx.fillStyle = cookTint([246, 246, 248], [228, 202, 172], [56, 36, 24], vis);
+        ctx.beginPath(); ctx.roundRect(-12, -8, 24, 16, 4); ctx.fill();
+        ctx.strokeStyle = 'rgba(134,142,150,0.6)'; ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(-8, -7); ctx.lineTo(4, 7); ctx.moveTo(0, -7); ctx.lineTo(10, 5);
+        ctx.moveTo(8, -7); ctx.lineTo(-4, 7); ctx.moveTo(0, -7); ctx.lineTo(-10, 5);
+        ctx.stroke();
+      } else if (p.kind === 'abalone') {
+        // Wavy abalone / seared scallop with cross-hatch scoring
+        ctx.fillStyle = cookTint([234, 218, 178], [198, 146, 72], [48, 28, 16], vis);
+        ctx.beginPath(); ctx.ellipse(0, 0, 13, 9, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(110,74,42,0.55)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(-7, -5); ctx.lineTo(7, 5); ctx.moveTo(7, -5); ctx.lineTo(-7, 5); ctx.stroke();
+      } else if (p.kind === 'roe') {
+        // Oval roe sac + dozens of coral-pink stippled granules + glossy highlight
+        ctx.fillStyle = p.color || '#ff6b7b';
+        ctx.beginPath(); ctx.ellipse(0, 0, 12, 6.5, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#c92a42';
-        ctx.fillRect(-5, -1, 2, 2); ctx.fillRect(2, 1, 2, 2); ctx.fillRect(0, -3, 2, 2);
+        [-6, -2, 2, 6, -4, 0, 4].forEach((gx, i) => ctx.fillRect(gx, (i % 2 === 0 ? -2 : 1.5), 1.8, 1.8));
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath(); ctx.ellipse(-4, -2.5, 3.5, 1.3, -0.2, 0, Math.PI * 2); ctx.fill();
+      } else if (p.kind === 'cheese') {
+        // Shredded mozzarella strands melting into glossy pool under heat/lid
+        const melt = Math.min(1, (vis + cook.lidTime * 18) / 65);
+        if (melt > 0.35) {
+          ctx.fillStyle = `rgba(255, 243, 176, ${0.45 + melt * 0.45})`;
+          ctx.beginPath(); ctx.ellipse(0, 0, 10 + melt * 5, 7 + melt * 4, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = p.color || '#fff3bf'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-10, -3); ctx.quadraticCurveTo(-2, -7, 8, -2);
+        ctx.moveTo(-8, 3); ctx.quadraticCurveTo(1, 7, 10, 2);
+        ctx.stroke();
+      } else if (p.kind === 'scallion') {
+        // Diagonal scallion rings with green outer skin & pale concentric core
+        ctx.fillStyle = '#2b8a3e'; ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e9fac8'; ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
+      } else if (p.kind === 'sprout') {
+        // Curved white bean sprout stem + yellow bean head
+        ctx.strokeStyle = '#f8f9fa'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-10, 4); ctx.quadraticCurveTo(0, -5, 9, -2); ctx.stroke();
+        ctx.fillStyle = '#ffd43b'; ctx.beginPath(); ctx.arc(10, -2, 3, 0, Math.PI * 2); ctx.fill();
       } else if (p.kind === 'garlic') {
-        ctx.fillStyle = cookTint([255, 248, 212], [220, 158, 52], [40, 24, 14], vis);
-        ctx.beginPath(); ctx.ellipse(0, 0, 8, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Teardrop ivory garlic slice + center germ -> golden garlic chip
+        ctx.fillStyle = cookTint([255, 249, 219], [218, 152, 48], [42, 24, 14], vis);
+        ctx.beginPath();
+        ctx.moveTo(0, -8); ctx.bezierCurveTo(8, -4, 8, 7, 0, 7); ctx.bezierCurveTo(-8, 7, -8, -4, 0, -8); ctx.fill();
+        ctx.strokeStyle = 'rgba(180,145,70,0.45)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(0, 4); ctx.stroke();
+      } else if (p.kind === 'mushroom' || p.kind === 'truffle') {
+        if (p.kind === 'truffle') {
+          ctx.fillStyle = '#3d2b1f'; ctx.beginPath(); ctx.ellipse(0, 0, 10, 7, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#a98467'; ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.moveTo(-6, -2); ctx.quadraticCurveTo(0, 2, 6, -3); ctx.stroke();
+        } else {
+          ctx.fillStyle = cookTint([233, 220, 201], [176, 134, 88], [46, 28, 18], vis);
+          ctx.beginPath(); ctx.arc(0, -2, 8, Math.PI, 0); ctx.lineTo(3, -2); ctx.lineTo(3, 7); ctx.lineTo(-3, 7); ctx.lineTo(-3, -2); ctx.closePath(); ctx.fill();
+        }
+      } else if (p.kind === 'chili') {
+        ctx.fillStyle = p.color || '#2f9e44'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e6fcf5'; ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillRect(-1.5, -1, 1.2, 1.2); ctx.fillRect(0.5, 0.5, 1.2, 1.2);
       } else if (p.kind === 'rice') {
-        ctx.fillStyle = cookTint([232, 92, 54], [192, 62, 30], [44, 18, 12], vis);
+        // Plump individual rice grains cluster + nurungji bottom sear
+        ctx.fillStyle = cookTint([232, 92, 54], [186, 58, 28], [42, 18, 12], vis);
         ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(255,248,230,0.45)';
-        ctx.fillRect(-5, -4, 4, 2); ctx.fillRect(3, 2, 4, 2);
+        ctx.fillStyle = 'rgba(255,248,225,0.65)';
+        [[-6,-4],[2,-6],[6,1],[-4,5],[3,6],[-1,-1]].forEach(([gx, gy]) => {
+          ctx.beginPath(); ctx.ellipse(gx, gy, 2.8, 1.4, gx * 0.2, 0, Math.PI * 2); ctx.fill();
+        });
       } else if (p.kind === 'noodle') {
+        // Tangled wavy elastic noodle bundle
         ctx.strokeStyle = cookTint([242, 206, 110], [156, 94, 42], [42, 24, 14], vis);
-        ctx.lineWidth = 4; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-15, -4); ctx.quadraticCurveTo(0, 7, 15, -4); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(-13, 5); ctx.quadraticCurveTo(0, -5, 13, 5); ctx.stroke();
+        ctx.lineWidth = 3.8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-15, -5); ctx.quadraticCurveTo(-5, 4, 5, -5); ctx.quadraticCurveTo(11, -9, 16, -2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-14, 4); ctx.quadraticCurveTo(-3, -4, 6, 5); ctx.quadraticCurveTo(12, 8, 15, 2); ctx.stroke();
       } else if (p.kind === 'eggfinish') {
         ctx.fillStyle = '#fffdf5';
         ctx.beginPath(); ctx.ellipse(0, 0, 20, 16, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ff9f1c';
         ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.beginPath(); ctx.ellipse(-3, -3, 2.5, 1.4, -0.5, 0, Math.PI * 2); ctx.fill();
       } else {
-        // Seafood / Chicken / Octopus / Veg / Topping
-        ctx.fillStyle = p.kind === 'chicken' || p.kind === 'octopus' || p.kind === 'seafood'
-          ? cookTint([240, 130, 110], [186, 86, 48], [42, 22, 16], vis)
-          : p.color;
-        ctx.beginPath(); ctx.ellipse(0, 0, 10, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Cabbage / leafy greens shreds
+        ctx.fillStyle = p.color || '#74c69d';
+        ctx.beginPath(); ctx.ellipse(0, 0, 11, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.stroke();
       }
       ctx.restore();
     });
@@ -2338,9 +2546,9 @@
         : cook.pieces.some(p => p.role === req.omitRole);
       if (violated) {
         finScore = 20;
-        finMsg = `🚫 손님이 "${req.omitName}"를 빼달라고 했는데 넣어버렸어요!`;
+        finMsg = `🚫 "${req.omitName}" 빼달라고 했는데 들어가버렸어요! (-30점)`;
       } else {
-        finMsg = `✅ 요청대로 "${req.omitName}"를 깔끔하게 뺐어요!`;
+        finMsg = `✅ 요청대로 "${req.omitName}"를 깔끔하게 뺐어요! (보너스)`;
       }
     } else if (style === 'steak' && !cook.flambeDone) {
       finScore = 62;
@@ -2558,6 +2766,7 @@
         <div class="item-card" id="tour-info" style="text-align:center;font-size:12px;color:#ffe6bd;">
           배치된 가구를 터치하면 가구 설명과 매력도를 확인할 수 있어요!
         </div>
+        <button class="hud-btn danger" data-action="reset-save" style="width:100%;padding:8px;">🔄 저장 데이터 초기화</button>
       `;
       renderShopSVG(document.getElementById('tour-svg'), { showSlots: false, clickable: true });
     }
@@ -2673,7 +2882,7 @@
   document.getElementById('btn-recipe-guide').addEventListener('click', () => {
     if (!cook) return;
     const r = cook.recipe;
-    const tools = getTrayTools(r).map(t => `${t.ico} <b>${t.lbl}</b> (${t.sub})`).join('<br/>');
+    const tools = getTrayTools(r).map(t => `• <b>${t.lbl}</b> (${t.sub})`).join('<br/>');
     document.getElementById('recipe-modal-title').textContent = `📖 ${r.name}`;
     document.getElementById('recipe-modal-body').innerHTML = `
       <div class="settle-row"><span>📌 손님 요청</span><span style="color:#b83d14;">${cook.req.label}</span></div>
@@ -2740,6 +2949,11 @@
         DECOR_SLOTS.forEach((sl, idx) => { state.placed[sl.id] = state.ownedFurniture[idx % state.ownedFurniture.length]; });
         saveState(); updateHUD(); renderMgmt();
         showToast('✨ 보유 가구를 16곳에 자동 배치했습니다!');
+      } else if (actBtn.dataset.action === 'reset-save') {
+        try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+        state = createDefaultState();
+        saveState(); updateHUD(); renderMgmt();
+        showToast('🔄 게임 데이터가 초기화되었습니다.');
       }
       return;
     }
