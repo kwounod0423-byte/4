@@ -647,6 +647,34 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-4px); }
   }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.55; }
+  }
+  @keyframes bubbleRise {
+    0% { transform: translateY(4px); opacity: 0.2; }
+    50% { opacity: 0.9; }
+    100% { transform: translateY(-8px); opacity: 0; }
+  }
+  @keyframes ambientFall {
+    0% { transform: translateY(-12px) translateX(0px); opacity: 0; }
+    15% { opacity: 0.85; }
+    85% { opacity: 0.85; }
+    100% { transform: translateY(520px) translateX(22px); opacity: 0; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  .anim-sway { transform-box: fill-box; transform-origin: top center; animation: sway 3.4s ease-in-out infinite; }
+  .anim-neon { animation: neonFlicker 4.5s infinite; }
+  .anim-bubble { animation: bubbleRise 2.4s ease-in infinite; }
+  .anim-fall { animation: ambientFall 7s linear infinite; }
+  .anim-twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.2s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -814,9 +842,9 @@
   'use strict';
 
   /* =========================================================================
-     1. CONSTANTS: 46 RECIPES (6 STYLES), 48 FURNITURE (8 THEMES), 16 SLOTS
+     1. CONSTANTS: 46 RECIPES (3,000원~120,000원), 70 FURNITURE (10 THEMES), 5 SPACE CUSTOMIZATIONS
      ========================================================================= */
-  const SAVE_KEY = 'iron_roll_v10_stable';
+  const SAVE_KEY = 'iron_roll_v12_stable';
 
   // Ingredient Cooking Speed Tiers (🐢느림 0.65x, 🔥보통 1.15x, ⚡빠름 2.05x)
   const SPEED_META = {
@@ -835,74 +863,123 @@
     return ['pork', 'galbi', 'beef'].includes(kind);
   }
 
-  // 6 Cooking Styles: eggroll, stirfry, okonomiyaki, steak, friedrice, noodle
+  // 46 Recipes across 6 Cooking Styles with dramatic 3,000원 ~ 120,000원 progression
   const RECIPES = [
     // --- EGGROLLS (8) ---
-    { id: 'egg_roe', name: '명란 치즈 계란말이', style: 'eggroll', price: 12500, unlockCost: 0, mainIco: '🥚', mainLabel: '계란물', top1Label: '명란젓', top1Ico: '🩷', top1Kind: 'roe', top1Color: '#ff6b7b', top2Label: '모짜렐라치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff2a6', sauceLabel: '마요·데리야끼', sauceColor: '#fff3cc', omitRole: 'top2', omitName: '치즈' },
-    { id: 'egg_truffle', name: '트러플 크림 계란말이', style: 'eggroll', price: 16500, unlockCost: 26000, mainIco: '🥚', mainLabel: '생크림계란물', top1Label: '트러플슬라이스', top1Ico: '🍄', top1Kind: 'truffle', top1Color: '#4a3525', top2Label: '파마산치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#ffe066', sauceLabel: '트러플오일', sauceColor: '#8c6239', omitRole: 'top2', omitName: '치즈' },
-    { id: 'egg_bacon', name: '매콤 청양 베이컨 계란말이', style: 'eggroll', price: 13500, unlockCost: 16000, mainIco: '🥚', mainLabel: '계란물', top1Label: '베이컨칩', top1Ico: '🥓', top1Kind: 'pork', top1Color: '#d9483b', top2Label: '청양고추', top2Ico: '🌶️', top2Kind: 'chili', top2Color: '#2f9e44', sauceLabel: '스리라차마요', sauceColor: '#ff7b54', omitRole: 'top2', omitName: '청양고추' },
-    { id: 'egg_spam', name: '스팸 모짜렐라 계란말이', style: 'eggroll', price: 14000, unlockCost: 18000, mainIco: '🥚', mainLabel: '계란물', top1Label: '다진스팸', top1Ico: '🍖', top1Kind: 'pork', top1Color: '#e87a7a', top2Label: '모짜렐라', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff3bf', sauceLabel: '케첩·마요', sauceColor: '#e63946', omitRole: 'sauce', omitName: '소스' },
-    { id: 'egg_tuna', name: '대파 참치마요 계란말이', style: 'eggroll', price: 13000, unlockCost: 15000, mainIco: '🥚', mainLabel: '계란물', top1Label: '참치마요', top1Ico: '🐟', top1Kind: 'roe', top1Color: '#e9c89b', top2Label: '송송대파', top2Ico: '🌿', top2Kind: 'scallion', top2Color: '#40916c', sauceLabel: '데리야끼소스', sauceColor: '#4a2511', omitRole: 'top2', omitName: '대파' },
-    { id: 'egg_roe_leaf', name: '날치알 깻잎 계란말이', style: 'eggroll', price: 14500, unlockCost: 20000, mainIco: '🥚', mainLabel: '계란물', top1Label: '톡톡날치알', top1Ico: '🟠', top1Kind: 'roe', top1Color: '#ff922b', top2Label: '채썬깻잎', top2Ico: '🍃', top2Kind: 'cabbage', top2Color: '#2b8a3e', sauceLabel: '연유마요', sauceColor: '#fff8d6', omitRole: 'top2', omitName: '깻잎' },
-    { id: 'egg_eel', name: '장어 타마고야끼', style: 'eggroll', price: 18500, unlockCost: 34000, mainIco: '🥚', mainLabel: '다시계란물', top1Label: '민물장어구이', top1Ico: '🐟', top1Kind: 'steak', top1Color: '#6b3a1e', top2Label: '생강채', top2Ico: '🫚', top2Kind: 'sprout', top2Color: '#f4d35e', sauceLabel: '장어타레소스', sauceColor: '#3b1d0e', omitRole: 'top2', omitName: '생강' },
-    { id: 'egg_ricotta', name: '시금치 리코타 계란말이', style: 'eggroll', price: 15000, unlockCost: 22000, mainIco: '🥚', mainLabel: '계란물', top1Label: '리코타치즈', top1Ico: '🧀', top1Kind: 'cheese', top1Color: '#f8f9fa', top2Label: '베이비시금치', top2Ico: '🥬', top2Kind: 'cabbage', top2Color: '#37b24d', sauceLabel: '발사믹글레이즈', sauceColor: '#2b1b17', omitRole: 'sauce', omitName: '소스' },
+    { id: 'egg_veggie', name: '기본 야채 계란말이', style: 'eggroll', price: 3000, unlockCost: 0, mainIco: '🥚', mainLabel: '계란물', top1Label: '당근·양파', top1Ico: '🥕', top1Kind: 'cabbage', top1Color: '#ff922b', top2Label: '송송대파', top2Ico: '🌿', top2Kind: 'scallion', top2Color: '#40916c', sauceLabel: '케첩소스', sauceColor: '#e63946', omitRole: 'top2', omitName: '대파' },
+    { id: 'egg_tuna', name: '대파 참치마요 계란말이', style: 'eggroll', price: 8500, unlockCost: 14000, mainIco: '🥚', mainLabel: '계란물', top1Label: '참치마요', top1Ico: '🐟', top1Kind: 'roe', top1Color: '#e9c89b', top2Label: '송송대파', top2Ico: '🌿', top2Kind: 'scallion', top2Color: '#40916c', sauceLabel: '데리야끼소스', sauceColor: '#4a2511', omitRole: 'top2', omitName: '대파' },
+    { id: 'egg_spam', name: '스팸 모짜렐라 계란말이', style: 'eggroll', price: 11000, unlockCost: 22000, mainIco: '🥚', mainLabel: '계란물', top1Label: '다진스팸', top1Ico: '🍖', top1Kind: 'pork', top1Color: '#e87a7a', top2Label: '모짜렐라', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff3bf', sauceLabel: '케첩·마요', sauceColor: '#e63946', omitRole: 'sauce', omitName: '소스' },
+    { id: 'egg_roe', name: '명란 치즈 계란말이', style: 'eggroll', price: 14500, unlockCost: 32000, mainIco: '🥚', mainLabel: '계란물', top1Label: '명란젓', top1Ico: '🩷', top1Kind: 'roe', top1Color: '#ff6b7b', top2Label: '모짜렐라치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff2a6', sauceLabel: '마요·데리야끼', sauceColor: '#fff3cc', omitRole: 'top2', omitName: '치즈' },
+    { id: 'egg_bacon', name: '매콤 청양 베이컨 계란말이', style: 'eggroll', price: 18000, unlockCost: 42000, mainIco: '🥚', mainLabel: '계란물', top1Label: '베이컨칩', top1Ico: '🥓', top1Kind: 'pork', top1Color: '#d9483b', top2Label: '청양고추', top2Ico: '🌶️', top2Kind: 'chili', top2Color: '#2f9e44', sauceLabel: '스리라차마요', sauceColor: '#ff7b54', omitRole: 'top2', omitName: '청양고추' },
+    { id: 'egg_roe_leaf', name: '날치알 깻잎 계란말이', style: 'eggroll', price: 24000, unlockCost: 58000, mainIco: '🥚', mainLabel: '계란물', top1Label: '톡톡날치알', top1Ico: '🟠', top1Kind: 'roe', top1Color: '#ff922b', top2Label: '채썬깻잎', top2Ico: '🍃', top2Kind: 'cabbage', top2Color: '#2b8a3e', sauceLabel: '연유마요', sauceColor: '#fff8d6', omitRole: 'top2', omitName: '깻잎' },
+    { id: 'egg_truffle', name: '트러플 크림 계란말이', style: 'eggroll', price: 38000, unlockCost: 95000, mainIco: '🥚', mainLabel: '생크림계란물', top1Label: '트러플슬라이스', top1Ico: '🍄', top1Kind: 'truffle', top1Color: '#4a3525', top2Label: '파마산치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#ffe066', sauceLabel: '트러플오일', sauceColor: '#8c6239', omitRole: 'top2', omitName: '치즈' },
+    { id: 'egg_eel', name: '특선 민물장어 타마고야끼', style: 'eggroll', price: 58000, unlockCost: 155000, mainIco: '🥚', mainLabel: '다시계란물', top1Label: '민물장어구이', top1Ico: '🐟', top1Kind: 'steak', top1Color: '#6b3a1e', top2Label: '생강채', top2Ico: '🫚', top2Kind: 'sprout', top2Color: '#f4d35e', sauceLabel: '장어타레소스', sauceColor: '#3b1d0e', omitRole: 'top2', omitName: '생강' },
 
     // --- STIR-FRIES (10) ---
-    { id: 'pork_kimchi', name: '삼겹살 김치 철판볶음', style: 'stirfry', price: 14500, unlockCost: 0, mainIco: '🥓', mainLabel: '생삼겹살', mainKind: 'pork', subLabel: '묵은지김치', subIco: '🥬', subKind: 'kimchi', sauceLabel: '고추장양념', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '김치' },
-    { id: 'daepae_sprout', name: '대패삼겹 숙주 철판볶음', style: 'stirfry', price: 15000, unlockCost: 17000, mainIco: '🥓', mainLabel: '대패삼겹', mainKind: 'pork', subLabel: '아삭숙주', subIco: '🌱', subKind: 'sprout', sauceLabel: '간장마늘소스', sauceColor: '#4a2c16', omitRole: 'sub', omitName: '숙주' },
-    { id: 'jukkumi_pork', name: '매콤 주꾸미 삼겹 철판', style: 'stirfry', price: 17500, unlockCost: 27000, mainIco: '🐙', mainLabel: '주꾸미·삼겹', mainKind: 'squid', subLabel: '콩나물·깻잎', subIco: '🥬', subKind: 'sprout', sauceLabel: '불맛양념', sauceColor: '#d92626', omitRole: 'sub', omitName: '콩나물' },
-    { id: 'dakgalbi', name: '춘천 닭갈비 철판볶음', style: 'stirfry', price: 15500, unlockCost: 21000, mainIco: '🍗', mainLabel: '양념닭다리', mainKind: 'chicken', subLabel: '양배추·떡', subIco: '🥬', subKind: 'cabbage', sauceLabel: '춘천고추장', sauceColor: '#e03131', omitRole: 'sub', omitName: '양배추' },
-    { id: 'nakgopsae', name: '낙지 대창 철판볶음(낙곱새)', style: 'stirfry', price: 21000, unlockCost: 39000, mainIco: '🐙', mainLabel: '낙지·대창·새우', mainKind: 'squid', subLabel: '대파·당면', subIco: '🌿', subKind: 'scallion', sauceLabel: '비법다대기', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '대파' },
-    { id: 'chadol_chive', name: '차돌박이 부추 철판볶음', style: 'stirfry', price: 18500, unlockCost: 31000, mainIco: '🥩', mainLabel: '한우차돌박이', mainKind: 'beef', subLabel: '향긋부추', subIco: '🌿', subKind: 'scallion', sauceLabel: '유자폰즈', sauceColor: '#5c3a21', omitRole: 'sub', omitName: '부추' },
-    { id: 'jeyuk_garlic', name: '제육 마늘 철판볶음', style: 'stirfry', price: 14500, unlockCost: 16000, mainIco: '🥩', mainLabel: '앞다리제육', mainKind: 'pork', subLabel: '통마늘·양파', subIco: '🧄', subKind: 'garlic', sauceLabel: '고추장소스', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '마늘' },
-    { id: 'osam_bulgogi', name: '오징어 삼겹 불맛볶음', style: 'stirfry', price: 16500, unlockCost: 24000, mainIco: '🦑', mainLabel: '오징어·삼겹', mainKind: 'squid', subLabel: '양배추·당근', subIco: '🥬', subKind: 'cabbage', sauceLabel: '불향고추장', sauceColor: '#d9381e', omitRole: 'sub', omitName: '야채' },
-    { id: 'mala_xiangguo', name: '마라 샹궈 철판볶음', style: 'stirfry', price: 19000, unlockCost: 35000, mainIco: '🥩', mainLabel: '우삼겹·어묵', mainKind: 'beef', subLabel: '청경채·버섯', subIco: '🥬', subKind: 'mushroom', sauceLabel: '얼얼마라소스', sauceColor: '#9b1c1c', omitRole: 'sauce', omitName: '마라소스' },
-    { id: 'spicy_galbi', name: '매운 돼지갈비 철판볶음', style: 'stirfry', price: 18000, unlockCost: 30000, mainIco: '🍖', mainLabel: '돼지갈비살', mainKind: 'galbi', subLabel: '대파·떡사리', subIco: '🌿', subKind: 'scallion', sauceLabel: '매콤갈비양념', sauceColor: '#a61e1e', omitRole: 'sub', omitName: '대파' },
+    { id: 'sausage_veggie', name: '소세지 야채 철판볶음', style: 'stirfry', price: 3800, unlockCost: 0, mainIco: '🌭', mainLabel: '비엔나소세지', mainKind: 'pork', subLabel: '양파·양배추', subIco: '🥬', subKind: 'cabbage', sauceLabel: '케첩굴소스', sauceColor: '#d93829', omitRole: 'sub', omitName: '야채' },
+    { id: 'pork_kimchi', name: '삼겹살 김치 철판볶음', style: 'stirfry', price: 6500, unlockCost: 0, mainIco: '🥓', mainLabel: '생삼겹살', mainKind: 'pork', subLabel: '묵은지김치', subIco: '🥬', subKind: 'kimchi', sauceLabel: '고추장양념', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '김치' },
+    { id: 'jeyuk_garlic', name: '제육 마늘 철판볶음', style: 'stirfry', price: 11500, unlockCost: 24000, mainIco: '🥩', mainLabel: '앞다리제육', mainKind: 'pork', subLabel: '통마늘·양파', subIco: '🧄', subKind: 'garlic', sauceLabel: '고추장소스', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '마늘' },
+    { id: 'daepae_sprout', name: '대패삼겹 숙주 철판볶음', style: 'stirfry', price: 15500, unlockCost: 36000, mainIco: '🥓', mainLabel: '대패삼겹', mainKind: 'pork', subLabel: '아삭숙주', subIco: '🌱', subKind: 'sprout', sauceLabel: '간장마늘소스', sauceColor: '#4a2c16', omitRole: 'sub', omitName: '숙주' },
+    { id: 'dakgalbi', name: '춘천 닭갈비 철판볶음', style: 'stirfry', price: 19500, unlockCost: 48000, mainIco: '🍗', mainLabel: '양념닭다리', mainKind: 'chicken', subLabel: '양배추·떡', subIco: '🥬', subKind: 'cabbage', sauceLabel: '춘천고추장', sauceColor: '#e03131', omitRole: 'sub', omitName: '양배추' },
+    { id: 'osam_bulgogi', name: '오징어 삼겹 불맛볶음', style: 'stirfry', price: 26000, unlockCost: 66000, mainIco: '🦑', mainLabel: '오징어·삼겹', mainKind: 'squid', subLabel: '양배추·당근', subIco: '🥬', subKind: 'cabbage', sauceLabel: '불향고추장', sauceColor: '#d9381e', omitRole: 'sub', omitName: '야채' },
+    { id: 'jukkumi_pork', name: '매콤 주꾸미 삼겹 철판', style: 'stirfry', price: 32000, unlockCost: 84000, mainIco: '🐙', mainLabel: '주꾸미·삼겹', mainKind: 'squid', subLabel: '콩나물·깻잎', subIco: '🥬', subKind: 'sprout', sauceLabel: '불맛양념', sauceColor: '#d92626', omitRole: 'sub', omitName: '콩나물' },
+    { id: 'chadol_chive', name: '차돌박이 대파 철판볶음', style: 'stirfry', price: 42000, unlockCost: 112000, mainIco: '🥩', mainLabel: '한우차돌박이', mainKind: 'beef', subLabel: '향긋대파·부추', subIco: '🌿', subKind: 'scallion', sauceLabel: '유자폰즈', sauceColor: '#5c3a21', omitRole: 'sub', omitName: '대파' },
+    { id: 'mala_xiangguo', name: '프리미엄 마라 샹궈 철판', style: 'stirfry', price: 52000, unlockCost: 140000, mainIco: '🥩', mainLabel: '우삼겹·어묵', mainKind: 'beef', subLabel: '청경채·버섯', subIco: '🥬', subKind: 'mushroom', sauceLabel: '얼얼마라소스', sauceColor: '#9b1c1c', omitRole: 'sauce', omitName: '마라소스' },
+    { id: 'nakgopsae', name: '한우 대창 낙곱새 철판', style: 'stirfry', price: 68000, unlockCost: 185000, mainIco: '🐙', mainLabel: '낙지·한우대창', mainKind: 'squid', subLabel: '대파·당면', subIco: '🌿', subKind: 'scallion', sauceLabel: '비법다대기', sauceColor: '#c92a2a', omitRole: 'sub', omitName: '대파' },
 
     // --- OKONOMIYAKI / PANCAKES (7) ---
-    { id: 'seafood_okonomi', name: '해물 오코노미야끼', style: 'okonomiyaki', price: 15500, unlockCost: 0, mainIco: '🥞', mainLabel: '양배추반죽', baseColor: '#f2e0b6', top1Label: '새우·오징어', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff7b6b', top2Label: '베이컨', top2Ico: '🥓', top2Kind: 'pork', top2Color: '#c94c4c', sauceLabel: '오코노미·마요', sauceColor: '#4e2612', omitRole: 'sauce', omitName: '소스' },
-    { id: 'dongnae_pajeon', name: '해물 동래파전', style: 'okonomiyaki', price: 16000, unlockCost: 22000, mainIco: '🌿', mainLabel: '쪽파반죽', baseColor: '#e8d8a2', top1Label: '홍합·새우', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff6b6b', top2Label: '오징어채', top2Ico: '🦑', top2Kind: 'squid', top2Color: '#f8f9fa', sauceLabel: '양념간장', sauceColor: '#2e180c', omitRole: 'sauce', omitName: '양념간장' },
-    { id: 'hiroshima_okonomi', name: '히로시마풍 야끼소바 오코노미', style: 'okonomiyaki', price: 17500, unlockCost: 29000, mainIco: '🥞', mainLabel: '크레페반죽', baseColor: '#f3d9a4', top1Label: '볶음면·삼겹', top1Ico: '🍜', top1Kind: 'noodle', top1Color: '#e09f3e', top2Label: '양배추·파', top2Ico: '🥬', top2Kind: 'scallion', top2Color: '#74c69d', sauceLabel: '오타후쿠소스', sauceColor: '#3d1f0d', omitRole: 'top2', omitName: '파' },
-    { id: 'kimchi_cheese_jeon', name: '김치 치즈 철판전', style: 'okonomiyaki', price: 13500, unlockCost: 15000, mainIco: '🥞', mainLabel: '김치반죽', baseColor: '#f08a6c', top1Label: '송송김치', top1Ico: '🥬', top1Kind: 'kimchi', top1Color: '#d93829', top2Label: '모짜렐라치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff3bf', sauceLabel: '초간장', sauceColor: '#3b2110', omitRole: 'top2', omitName: '치즈' },
-    { id: 'potato_bacon_jeon', name: '베이컨 감자채 철판전', style: 'okonomiyaki', price: 14000, unlockCost: 18000, mainIco: '🥔', mainLabel: '감자채반죽', baseColor: '#f5e1a4', top1Label: '스모크베이컨', top1Ico: '🥓', top1Kind: 'pork', top1Color: '#d9480f', top2Label: '체다치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fcc419', sauceLabel: '사워크림', sauceColor: '#f8f9fa', omitRole: 'top2', omitName: '치즈' },
-    { id: 'mentaiko_monja', name: '명란 모찌 몬자야끼', style: 'okonomiyaki', price: 16500, unlockCost: 26000, mainIco: '🥞', mainLabel: '다시몬자반죽', baseColor: '#ecd9b0', top1Label: '명란젓', top1Ico: '🩷', top1Kind: 'roe', top1Color: '#ff6b7b', top2Label: '쫄깃치즈떡', top2Ico: '🍡', top2Kind: 'cheese', top2Color: '#ffffff', sauceLabel: '우스터소스', sauceColor: '#422312', omitRole: 'top2', omitName: '떡' },
-    { id: 'shrimp_chive_jeon', name: '새우 부추 철판전', style: 'okonomiyaki', price: 14500, unlockCost: 19000, mainIco: '🦐', mainLabel: '부추반죽', baseColor: '#cfe1b9', top1Label: '통새우', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff7b6b', top2Label: '청양고추', top2Ico: '🌶️', top2Kind: 'chili', top2Color: '#2f9e44', sauceLabel: '양념간장', sauceColor: '#2b180a', omitRole: 'top2', omitName: '고추' },
+    { id: 'cabbage_okonomi', name: '양배추 오코노미야끼', style: 'okonomiyaki', price: 5000, unlockCost: 0, mainIco: '🥞', mainLabel: '양배추반죽', baseColor: '#f2e0b6', top1Label: '채썬양배추', top1Ico: '🥬', top1Kind: 'cabbage', top1Color: '#74c69d', top2Label: '송송대파', top2Ico: '🌿', top2Kind: 'scallion', top2Color: '#40916c', sauceLabel: '오코노미·마요', sauceColor: '#4e2612', omitRole: 'sauce', omitName: '소스' },
+    { id: 'kimchi_cheese_jeon', name: '김치 치즈 철판전', style: 'okonomiyaki', price: 10500, unlockCost: 20000, mainIco: '🥞', mainLabel: '김치반죽', baseColor: '#f08a6c', top1Label: '송송김치', top1Ico: '🥬', top1Kind: 'kimchi', top1Color: '#d93829', top2Label: '모짜렐라치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff3bf', sauceLabel: '초간장', sauceColor: '#3b2110', omitRole: 'top2', omitName: '치즈' },
+    { id: 'seafood_okonomi', name: '해물 오코노미야끼', style: 'okonomiyaki', price: 16000, unlockCost: 38000, mainIco: '🥞', mainLabel: '양배추반죽', baseColor: '#f2e0b6', top1Label: '새우·오징어', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff7b6b', top2Label: '베이컨', top2Ico: '🥓', top2Kind: 'pork', top2Color: '#c94c4c', sauceLabel: '오코노미·마요', sauceColor: '#4e2612', omitRole: 'sauce', omitName: '소스' },
+    { id: 'dongnae_pajeon', name: '해물 동래파전', style: 'okonomiyaki', price: 21500, unlockCost: 54000, mainIco: '🌿', mainLabel: '쪽파반죽', baseColor: '#e8d8a2', top1Label: '홍합·새우', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff6b6b', top2Label: '오징어채', top2Ico: '🦑', top2Kind: 'squid', top2Color: '#f8f9fa', sauceLabel: '양념간장', sauceColor: '#2e180c', omitRole: 'sauce', omitName: '양념간장' },
+    { id: 'potato_bacon_jeon', name: '베이컨 감자채 철판전', style: 'okonomiyaki', price: 28000, unlockCost: 72000, mainIco: '🥔', mainLabel: '감자채반죽', baseColor: '#f5e1a4', top1Label: '스모크베이컨', top1Ico: '🥓', top1Kind: 'pork', top1Color: '#d9480f', top2Label: '체다치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fcc419', sauceLabel: '사워크림', sauceColor: '#f8f9fa', omitRole: 'top2', omitName: '치즈' },
+    { id: 'hiroshima_okonomi', name: '히로시마풍 야끼소바 오코노미', style: 'okonomiyaki', price: 45000, unlockCost: 120000, mainIco: '🥞', mainLabel: '크레페반죽', baseColor: '#f3d9a4', top1Label: '볶음면·삼겹', top1Ico: '🍜', top1Kind: 'noodle', top1Color: '#e09f3e', top2Label: '양배추·파', top2Ico: '🥬', top2Kind: 'scallion', top2Color: '#74c69d', sauceLabel: '오타후쿠소스', sauceColor: '#3d1f0d', omitRole: 'top2', omitName: '파' },
+    { id: 'lobster_okonomi', name: '랍스터 버터 치즈 오코노미야끼', style: 'okonomiyaki', price: 100000, unlockCost: 280000, mainIco: '🦞', mainLabel: '트러플반죽', baseColor: '#f5dca8', top1Label: '활랍스터살', top1Ico: '🦐', top1Kind: 'shrimp', top1Color: '#ff4d4f', top2Label: '부라타치즈', top2Ico: '🧀', top2Kind: 'cheese', top2Color: '#fff9db', sauceLabel: '캐비어마요', sauceColor: '#4e2612', omitRole: 'top2', omitName: '치즈' },
 
     // --- STEAKS / GRILLS (8) ---
-    { id: 'garlic_steak', name: '갈릭 버터 큐브 스테이크', style: 'steak', price: 21000, unlockCost: 0, mainIco: '🥩', mainLabel: '큐브스테이크', mainKind: 'steak', subLabel: '편마늘', subIco: '🧄', subKind: 'garlic', sauceLabel: '스테이크소스', sauceColor: '#3d2214', omitRole: 'sub', omitName: '마늘' },
-    { id: 'la_galbi', name: 'LA갈비 철판구이', style: 'steak', price: 23500, unlockCost: 42000, mainIco: '🥩', mainLabel: 'LA꽃갈비', mainKind: 'galbi', subLabel: '구운양파·마늘', subIco: '🧅', subKind: 'garlic', sauceLabel: '과일갈비양념', sauceColor: '#5c2c16', omitRole: 'sub', omitName: '양파' },
-    { id: 'abalone_butter', name: '완도 전복 내장 버터구이', style: 'steak', price: 25000, unlockCost: 48000, mainIco: '🐚', mainLabel: '활전복', mainKind: 'abalone', subLabel: '통마늘·버터', subIco: '🧄', subKind: 'garlic', sauceLabel: '게우소스', sauceColor: '#6b705c', omitRole: 'sub', omitName: '마늘' },
-    { id: 'hanwoo_truffle', name: '한우 안심 트러플 스테이크', style: 'steak', price: 28000, unlockCost: 58000, mainIco: '🥩', mainLabel: '1++한우안심', mainKind: 'steak', subLabel: '트러플·버섯', subIco: '🍄', subKind: 'truffle', sauceLabel: '트러플레드와인', sauceColor: '#3b1518', omitRole: 'sauce', omitName: '소스' },
-    { id: 'smoked_duck', name: '훈제 오리 부추 철판구이', style: 'steak', price: 18500, unlockCost: 28000, mainIco: '🍗', mainLabel: '훈제오리슬라이스', mainKind: 'pork', subLabel: '부추·양파', subIco: '🌿', subKind: 'scallion', sauceLabel: '허니머스타드', sauceColor: '#f4c430', omitRole: 'sauce', omitName: '머스타드' },
-    { id: 'lamb_herb', name: '양갈비 허브 철판스테이크', style: 'steak', price: 26000, unlockCost: 52000, mainIco: '🍖', mainLabel: '양갈비프렌치랙', mainKind: 'galbi', subLabel: '버섯·허브', subIco: '🍄', subKind: 'mushroom', sauceLabel: '민트쯔란소스', sauceColor: '#5c4028', omitRole: 'sub', omitName: '허브' },
-    { id: 'scallop_butter', name: '버터 관자 아스파라거스 구이', style: 'steak', price: 22000, unlockCost: 38000, mainIco: '🦪', mainLabel: '키조개관자', mainKind: 'abalone', subLabel: '아스파라거스', subIco: '🥦', subKind: 'scallion', sauceLabel: '레몬버터소스', sauceColor: '#ffe066', omitRole: 'sub', omitName: '아스파라거스' },
-    { id: 'tomahawk_mini', name: '토마호크 미니 철판구이', style: 'steak', price: 29500, unlockCost: 64000, mainIco: '🥩', mainLabel: '미니토마호크', mainKind: 'steak', subLabel: '구운통마늘', subIco: '🧄', subKind: 'garlic', sauceLabel: '블랙페퍼소스', sauceColor: '#2b1e1a', omitRole: 'sub', omitName: '마늘' },
+    { id: 'garlic_steak', name: '갈릭 버터 큐브 스테이크', style: 'steak', price: 19000, unlockCost: 46000, mainIco: '🥩', mainLabel: '큐브스테이크', mainKind: 'steak', subLabel: '편마늘', subIco: '🧄', subKind: 'garlic', sauceLabel: '스테이크소스', sauceColor: '#3d2214', omitRole: 'sub', omitName: '마늘' },
+    { id: 'smoked_duck', name: '훈제 오리 부추 철판구이', style: 'steak', price: 27000, unlockCost: 68000, mainIco: '🍗', mainLabel: '훈제오리슬라이스', mainKind: 'pork', subLabel: '부추·양파', subIco: '🌿', subKind: 'scallion', sauceLabel: '허니머스타드', sauceColor: '#f4c430', omitRole: 'sauce', omitName: '머스타드' },
+    { id: 'la_galbi', name: 'LA갈비 철판구이', style: 'steak', price: 36000, unlockCost: 92000, mainIco: '🥩', mainLabel: 'LA꽃갈비', mainKind: 'galbi', subLabel: '구운양파·마늘', subIco: '🧅', subKind: 'garlic', sauceLabel: '과일갈비양념', sauceColor: '#5c2c16', omitRole: 'sub', omitName: '양파' },
+    { id: 'scallop_butter', name: '관자 버터 아스파라거스 구이', style: 'steak', price: 48000, unlockCost: 128000, mainIco: '🦪', mainLabel: '키조개관자', mainKind: 'abalone', subLabel: '아스파라거스', subIco: '🥦', subKind: 'scallion', sauceLabel: '레몬버터소스', sauceColor: '#ffe066', omitRole: 'sub', omitName: '아스파라거스' },
+    { id: 'lamb_herb', name: '양갈비 허브 철판스테이크', style: 'steak', price: 62000, unlockCost: 168000, mainIco: '🍖', mainLabel: '양갈비프렌치랙', mainKind: 'galbi', subLabel: '버섯·허브', subIco: '🍄', subKind: 'mushroom', sauceLabel: '민트쯔란소스', sauceColor: '#5c4028', omitRole: 'sub', omitName: '허브' },
+    { id: 'abalone_butter', name: '완도 특대 전복 내장 버터구이', style: 'steak', price: 82000, unlockCost: 225000, mainIco: '🐚', mainLabel: '특대활전복', mainKind: 'abalone', subLabel: '통마늘·버터', subIco: '🧄', subKind: 'garlic', sauceLabel: '게우소스', sauceColor: '#6b705c', omitRole: 'sub', omitName: '마늘' },
+    { id: 'tomahawk_mini', name: '드라이에이징 토마호크 구이', style: 'steak', price: 95000, unlockCost: 265000, mainIco: '🥩', mainLabel: '토마호크', mainKind: 'steak', subLabel: '구운통마늘', subIco: '🧄', subKind: 'garlic', sauceLabel: '블랙페퍼소스', sauceColor: '#2b1e1a', omitRole: 'sub', omitName: '마늘' },
+    { id: 'hanwoo_truffle', name: '1++ 한우 안심 트러플 플람베 스테이크', style: 'steak', price: 110000, unlockCost: 310000, mainIco: '🥩', mainLabel: '1++한우안심', mainKind: 'steak', subLabel: '블랙트러플', subIco: '🍄', subKind: 'truffle', sauceLabel: '트러플레드와인', sauceColor: '#3b1518', omitRole: 'sauce', omitName: '소스' },
 
     // --- FRIED RICE (6) ---
-    { id: 'buldak_rice', name: '매콤 불닭 치즈 철판볶음밥', style: 'friedrice', price: 14000, unlockCost: 0, mainIco: '🌶️', mainLabel: '매콤불닭', mainKind: 'chicken', riceColor: '#e05334', topLabel: '모짜렐라치즈', topIco: '🧀', topKind: 'cheese', topColor: '#fff3b0', omitRole: 'top', omitName: '치즈' },
-    { id: 'kkakdugi_rice', name: '깍두기 차돌 철판볶음밥', style: 'friedrice', price: 16500, unlockCost: 26000, mainIco: '🥩', mainLabel: '차돌·깍두기', mainKind: 'beef', riceColor: '#d95d39', topLabel: '김가루·쪽파', topIco: '🌿', topKind: 'scallion', topColor: '#2f5233', omitRole: 'top', omitName: '쪽파' },
-    { id: 'garlic_shrimp_rice', name: '갈릭 새우 버터 볶음밥', style: 'friedrice', price: 15500, unlockCost: 23000, mainIco: '🦐', mainLabel: '통새우·마늘', mainKind: 'shrimp', riceColor: '#f2cc7e', topLabel: '마늘칩·파슬리', topIco: '🧄', topKind: 'garlic', topColor: '#ffe599', omitRole: 'top', omitName: '마늘칩' },
-    { id: 'mentaiko_rice', name: '명란 버터 누룽지 볶음밥', style: 'friedrice', price: 15000, unlockCost: 21000, mainIco: '🩷', mainLabel: '명란·버터', mainKind: 'roe', riceColor: '#f4b886', topLabel: '쪽파·김가루', topIco: '🌿', topKind: 'scallion', topColor: '#40916c', omitRole: 'top', omitName: '김가루' },
-    { id: 'daechang_kimchi_rice', name: '한우 대창 김치 볶음밥', style: 'friedrice', price: 19500, unlockCost: 36000, mainIco: '🥩', mainLabel: '한우대창·김치', mainKind: 'kimchi', riceColor: '#d64527', topLabel: '눈꽃치즈', topIco: '🧀', topKind: 'cheese', topColor: '#fff8d6', omitRole: 'top', omitName: '치즈' },
-    { id: 'kimchi_pork_rice', name: '묵은지 삼겹 철판볶음밥', style: 'friedrice', price: 14500, unlockCost: 18000, mainIco: '🥓', mainLabel: '삼겹·묵은지', mainKind: 'pork', riceColor: '#db5432', topLabel: '모짜렐라치즈', topIco: '🧀', topKind: 'cheese', topColor: '#fff3bf', omitRole: 'top', omitName: '치즈' },
+    { id: 'kimchi_rice', name: '김치 철판볶음밥', style: 'friedrice', price: 4500, unlockCost: 0, mainIco: '🥬', mainLabel: '송송김치', mainKind: 'kimchi', riceColor: '#db5432', topLabel: '김가루·쪽파', topIco: '🌿', topKind: 'scallion', topColor: '#40916c', omitRole: 'top', omitName: '쪽파' },
+    { id: 'buldak_rice', name: '매콤 불닭 치즈 철판볶음밥', style: 'friedrice', price: 13500, unlockCost: 30000, mainIco: '🌶️', mainLabel: '매콤불닭', mainKind: 'chicken', riceColor: '#e05334', topLabel: '모짜렐라치즈', topIco: '🧀', topKind: 'cheese', topColor: '#fff3b0', omitRole: 'top', omitName: '치즈' },
+    { id: 'garlic_shrimp_rice', name: '갈릭 새우 버터 볶음밥', style: 'friedrice', price: 22000, unlockCost: 56000, mainIco: '🦐', mainLabel: '통새우·마늘', mainKind: 'shrimp', riceColor: '#f2cc7e', topLabel: '마늘칩·파슬리', topIco: '🧄', topKind: 'garlic', topColor: '#ffe599', omitRole: 'top', omitName: '마늘칩' },
+    { id: 'kkakdugi_rice', name: '깍두기 차돌 철판볶음밥', style: 'friedrice', price: 34000, unlockCost: 88000, mainIco: '🥩', mainLabel: '차돌·깍두기', mainKind: 'beef', riceColor: '#d95d39', topLabel: '김가루·쪽파', topIco: '🌿', topKind: 'scallion', topColor: '#2f5233', omitRole: 'top', omitName: '쪽파' },
+    { id: 'daechang_kimchi_rice', name: '한우 대창 김치 볶음밥', style: 'friedrice', price: 54000, unlockCost: 145000, mainIco: '🥩', mainLabel: '한우대창·김치', mainKind: 'beef', riceColor: '#d64527', topLabel: '눈꽃치즈', topIco: '🧀', topKind: 'cheese', topColor: '#fff8d6', omitRole: 'top', omitName: '치즈' },
+    { id: 'kingcrab_caviar_rice', name: '황금 캐비어 킹크랩 철판볶음밥', style: 'friedrice', price: 120000, unlockCost: 350000, mainIco: '🦀', mainLabel: '킹크랩다리살', mainKind: 'shrimp', riceColor: '#f4c430', topLabel: '벨루가캐비어', topIco: '⚫', topKind: 'truffle', topColor: '#1f1d1d', omitRole: 'top', omitName: '캐비어' },
 
     // --- NOODLES (7) ---
-    { id: 'truffle_yakisoba', name: '트러플 한우 야끼소바', style: 'noodle', price: 19500, unlockCost: 34000, mainIco: '🍜', mainLabel: '생중화면', mainKind: 'noodle', noodleColor: '#e8c468', subLabel: '한우·숙주', subIco: '🥩', subKind: 'beef', sauceLabel: '트러플야끼소스', sauceColor: '#3b2010', omitRole: 'sub', omitName: '숙주' },
-    { id: 'pepper_beef_yaki', name: '흑후추 소고기 숙주 야끼소바', style: 'noodle', price: 16500, unlockCost: 0, mainIco: '🍜', mainLabel: '야끼소바면', mainKind: 'noodle', noodleColor: '#f0c85a', subLabel: '소고기·숙주', subIco: '🌱', subKind: 'sprout', sauceLabel: '흑후추굴소스', sauceColor: '#261b16', omitRole: 'sub', omitName: '숙주' },
-    { id: 'seafood_udon', name: '해물 철판 볶음우동', style: 'noodle', price: 15000, unlockCost: 19000, mainIco: '🍜', mainLabel: '탱글우동면', mainKind: 'noodle', noodleColor: '#f8f5eb', subLabel: '새우·오징어', subIco: '🦐', subKind: 'shrimp', sauceLabel: '가쓰오간장', sauceColor: '#4f2c16', omitRole: 'sauce', omitName: '소스' },
-    { id: 'mentaiko_pasta', name: '명란 크림 철판 파스타', style: 'noodle', price: 16500, unlockCost: 24000, mainIco: '🍝', mainLabel: '스파게티면', mainKind: 'noodle', noodleColor: '#f4d58d', subLabel: '명란·베이컨', subIco: '🩷', subKind: 'roe', sauceLabel: '진한크림소스', sauceColor: '#fff3d6', omitRole: 'sauce', omitName: '크림소스' },
-    { id: 'rose_chadol_noodle', name: '매콤 로제 차돌 볶음면', style: 'noodle', price: 17500, unlockCost: 28000, mainIco: '🍜', mainLabel: '납작당면', mainKind: 'noodle', noodleColor: '#f2e8cf', subLabel: '한우차돌', subIco: '🥩', subKind: 'beef', sauceLabel: '매콤로제소스', sauceColor: '#e07a5f', omitRole: 'sauce', omitName: '로제소스' },
-    { id: 'napolitan', name: '나폴리탄 철판 스파게티', style: 'noodle', price: 14000, unlockCost: 17000, mainIco: '🍝', mainLabel: '파스타면', mainKind: 'noodle', noodleColor: '#f5cb5c', subLabel: '소시지·피망', subIco: '🌶️', subKind: 'chili', sauceLabel: '옛날케첩소스', sauceColor: '#d62828', omitRole: 'sub', omitName: '피망' },
-    { id: 'pad_thai', name: '팟타이 철판 새우볶음면', style: 'noodle', price: 16000, unlockCost: 23000, mainIco: '🍜', mainLabel: '태국쌀국수', mainKind: 'noodle', noodleColor: '#f7f3e8', subLabel: '새우·숙주', subIco: '🦐', subKind: 'shrimp', sauceLabel: '타마린드소스', sauceColor: '#7f3f1d', omitRole: 'sub', omitName: '숙주' }
+    { id: 'soy_sprout_yaki', name: '간장 버터 숙주 야끼소바', style: 'noodle', price: 5500, unlockCost: 0, mainIco: '🍜', mainLabel: '야끼소바면', mainKind: 'noodle', noodleColor: '#f0c85a', subLabel: '아삭숙주', subIco: '🌱', subKind: 'sprout', sauceLabel: '간장버터소스', sauceColor: '#4a2c16', omitRole: 'sub', omitName: '숙주' },
+    { id: 'napolitan', name: '나폴리탄 철판 스파게티', style: 'noodle', price: 12000, unlockCost: 26000, mainIco: '🍝', mainLabel: '파스타면', mainKind: 'noodle', noodleColor: '#f5cb5c', subLabel: '소시지·피망', subIco: '🌶️', subKind: 'chili', sauceLabel: '옛날케첩소스', sauceColor: '#d62828', omitRole: 'sub', omitName: '피망' },
+    { id: 'seafood_udon', name: '해물 철판 볶음우동', style: 'noodle', price: 17500, unlockCost: 40000, mainIco: '🍜', mainLabel: '탱글우동면', mainKind: 'noodle', noodleColor: '#f8f5eb', subLabel: '새우·오징어', subIco: '🦐', subKind: 'shrimp', sauceLabel: '가쓰오간장', sauceColor: '#4f2c16', omitRole: 'sauce', omitName: '소스' },
+    { id: 'mentaiko_pasta', name: '명란 크림 철판 파스타', style: 'noodle', price: 29000, unlockCost: 76000, mainIco: '🍝', mainLabel: '스파게티면', mainKind: 'noodle', noodleColor: '#f4d58d', subLabel: '명란·베이컨', subIco: '🩷', subKind: 'roe', sauceLabel: '진한크림소스', sauceColor: '#fff3d6', omitRole: 'sauce', omitName: '크림소스' },
+    { id: 'pepper_beef_yaki', name: '흑후추 소고기 숙주 야끼소바', style: 'noodle', price: 44000, unlockCost: 118000, mainIco: '🍜', mainLabel: '야끼소바면', mainKind: 'noodle', noodleColor: '#f0c85a', subLabel: '소고기·숙주', subIco: '🥩', subKind: 'beef', sauceLabel: '흑후추굴소스', sauceColor: '#261b16', omitRole: 'sub', omitName: '숙주' },
+    { id: 'rose_chadol_noodle', name: '매콤 로제 차돌 볶음면', style: 'noodle', price: 60000, unlockCost: 162000, mainIco: '🍜', mainLabel: '납작당면', mainKind: 'noodle', noodleColor: '#f2e8cf', subLabel: '한우차돌', subIco: '🥩', subKind: 'beef', sauceLabel: '매콤로제소스', sauceColor: '#e07a5f', omitRole: 'sauce', omitName: '로제소스' },
+    { id: 'truffle_yakisoba', name: '트러플 한우 1++ 야끼소바', style: 'noodle', price: 92000, unlockCost: 255000, mainIco: '🍜', mainLabel: '생중화면', mainKind: 'noodle', noodleColor: '#e8c468', subLabel: '1++한우·트러플', subIco: '🥩', subKind: 'beef', sauceLabel: '트러플야끼소스', sauceColor: '#3b2010', omitRole: 'sub', omitName: '트러플' }
   ];
 
-  // 5 Lighting Mood Filters
+  // 5 Space Customization Systems: Wallpapers (8), Floors (8), Window Views (6), Counter Skins (6), Mood Lights (6), Ambient Particles (5)
+  const WALLPAPERS = [
+    { id: 'wp_wood', name: '🪵 우드 패널', top: '#593c2c', bot: '#3f291e', accent: '#24160f', pattern: 'wood', cost: 0, charm: 0 },
+    { id: 'wp_hanok', name: '🏯 기와 한옥벽', top: '#d8cbb8', bot: '#5c4033', accent: '#3d281c', pattern: 'hanok', cost: 18000, charm: 15 },
+    { id: 'wp_sakura', name: '🌸 벚꽃 일본벽', top: '#f7d6e0', bot: '#8d5b4c', accent: '#5c3d2e', pattern: 'sakura', cost: 24000, charm: 20 },
+    { id: 'wp_brick', name: '🧱 벽돌 비스트로', top: '#8c3b2b', bot: '#3d231d', accent: '#24130f', pattern: 'brick', cost: 26000, charm: 22 },
+    { id: 'wp_cyber', name: '⚡ 사이버 메탈', top: '#1e293b', bot: '#0f172a', accent: '#00f5d4', pattern: 'cyber', cost: 38000, charm: 32 },
+    { id: 'wp_royal', name: '👑 로열 벨벳', top: '#590d22', bot: '#2b0711', accent: '#ffd700', pattern: 'royal', cost: 48000, charm: 42 },
+    { id: 'wp_cafe', name: '☕ 파스텔 카페', top: '#f3e5d8', bot: '#c9a68b', accent: '#8d6e63', pattern: 'stripe', cost: 22000, charm: 18 },
+    { id: 'wp_aqua', name: '🫧 아쿠아 타일', top: '#0077b6', bot: '#023e8a', accent: '#90e0ef', pattern: 'tile', cost: 32000, charm: 28 }
+  ];
+
+  const FLOORS = [
+    { id: 'fl_wood', name: '🪵 원목 마루', c1: '#6f4b34', c2: '#5a3b27', pattern: 'plank', cost: 0, charm: 0 },
+    { id: 'fl_herring', name: '📐 헤링본', c1: '#8d6346', c2: '#6e4a32', pattern: 'herring', cost: 18000, charm: 15 },
+    { id: 'fl_tatami', name: '🎋 다다미', c1: '#b5b874', c2: '#8a8f4f', pattern: 'tatami', cost: 22000, charm: 18 },
+    { id: 'fl_marble', name: '🏛️ 대리석', c1: '#f1f5f9', c2: '#cbd5e1', pattern: 'marble', cost: 42000, charm: 36 },
+    { id: 'fl_checker', name: '♟️ 체커보드', c1: '#f8fafc', c2: '#1e293b', pattern: 'checker', cost: 26000, charm: 22 },
+    { id: 'fl_neon', name: '🌌 네온 그리드', c1: '#0f172a', c2: '#f72585', pattern: 'grid', cost: 45000, charm: 40 },
+    { id: 'fl_terrazzo', name: '🎨 테라조', c1: '#e9e4d9', c2: '#c7bba8', pattern: 'terrazzo', cost: 28000, charm: 24 },
+    { id: 'fl_stone', name: '🪨 석재 타일', c1: '#4b5563', c2: '#374151', pattern: 'stone', cost: 24000, charm: 20 }
+  ];
+
+  const WINDOW_VIEWS = [
+    { id: 'win_alley', name: '🌅 노을 골목', skyTop: '#243554', skyBot: '#f4a261', kind: 'alley', cost: 0, charm: 0 },
+    { id: 'win_sakura', name: '🌸 벚꽃 낮', skyTop: '#72efdd', skyBot: '#ffd6e0', kind: 'sakura', cost: 20000, charm: 18 },
+    { id: 'win_seoul', name: '🌃 서울 야경', skyTop: '#0b132b', skyBot: '#1c2541', kind: 'seoul', cost: 34000, charm: 30 },
+    { id: 'win_snow', name: '❄️ 눈 내리는 밤', skyTop: '#102542', skyBot: '#3a506b', kind: 'snow', cost: 28000, charm: 24 },
+    { id: 'win_ocean', name: '🌊 푸른 바닷가', skyTop: '#00b4d8', skyBot: '#caf0f8', kind: 'ocean', cost: 30000, charm: 26 },
+    { id: 'win_cyber', name: '🛸 사이버시티', skyTop: '#10002b', skyBot: '#5a189a', kind: 'cyber', cost: 48000, charm: 42 }
+  ];
+
+  const COUNTER_SKINS = [
+    { id: 'cnt_wood', name: '🪵 기본 원목', body: '#3a261b', top: '#593c2c', trim: '#1e130c', cost: 0, charm: 0 },
+    { id: 'cnt_marble', name: '🤍 화이트 마블', body: '#e2e8f0', top: '#ffffff', trim: '#94a3b8', cost: 26000, charm: 22 },
+    { id: 'cnt_gold', name: '👑 황금 대리석', body: '#2b1912', top: '#ffd700', trim: '#b8860b', cost: 46000, charm: 40 },
+    { id: 'cnt_hinoki', name: '🎋 히노끼 바', body: '#d4a373', top: '#faedcd', trim: '#a98467', cost: 24000, charm: 20 },
+    { id: 'cnt_neon', name: '💜 네온 바', body: '#1e1b4b', top: '#f72585', trim: '#00f5d4', cost: 38000, charm: 34 },
+    { id: 'cnt_garden', name: '🌿 가든 우드', body: '#2d6a4f', top: '#95d5b2', trim: '#1b4332', cost: 28000, charm: 25 }
+  ];
+
   const MOOD_LIGHTS = [
-    { id: 'sunset', name: '🌅 기본 노을', skyTop: '#243554', skyBot: '#f4a261', tint: 'rgba(255, 165, 80, 0.08)', cost: 0 },
-    { id: 'pocha', name: '🏮 포근한 포차', skyTop: '#1b1d36', skyBot: '#d96b43', tint: 'rgba(255, 130, 50, 0.16)', cost: 12000 },
-    { id: 'neon', name: '🌃 네온 나이트', skyTop: '#0d0628', skyBot: '#4a154b', tint: 'rgba(130, 60, 255, 0.18)', cost: 16000 },
-    { id: 'brunch', name: '☀️ 햇살 브런치', skyTop: '#4ea8de', skyBot: '#caf0f8', tint: 'rgba(255, 248, 210, 0.14)', cost: 14000 },
-    { id: 'moon', name: '🌙 로맨틱 달빛', skyTop: '#0b132b', skyBot: '#3a506b', tint: 'rgba(80, 140, 255, 0.18)', cost: 18000 }
+    { id: 'sunset', name: '🌅 기본 노을', tint: 'rgba(255, 165, 80, 0.08)', cost: 0, charm: 0 },
+    { id: 'pocha', name: '🏮 포근한 포차', tint: 'rgba(255, 130, 50, 0.16)', cost: 14000, charm: 12 },
+    { id: 'neon', name: '🌃 네온 나이트', tint: 'rgba(130, 60, 255, 0.18)', cost: 20000, charm: 18 },
+    { id: 'brunch', name: '☀️ 햇살 브런치', tint: 'rgba(255, 248, 210, 0.14)', cost: 16000, charm: 14 },
+    { id: 'moon', name: '🌙 로맨틱 달빛', tint: 'rgba(80, 140, 255, 0.18)', cost: 22000, charm: 20 },
+    { id: 'gold', name: '✨ 로열 골드', tint: 'rgba(255, 215, 0, 0.15)', cost: 30000, charm: 28 }
+  ];
+
+  const AMBIENT_PARTICLES = [
+    { id: 'none', name: '없음', cost: 0, charm: 0 },
+    { id: 'sparkle', name: '✨ 반짝이 별빛', cost: 22000, charm: 20 },
+    { id: 'sakura', name: '🌸 벚꽃잎', cost: 26000, charm: 24 },
+    { id: 'snow', name: '❄️ 눈송이', cost: 26000, charm: 24 },
+    { id: 'ember', name: '🔥 네온 불티', cost: 34000, charm: 32 }
   ];
 
   // 16 Placement Slots (Ceiling 3, Back Wall 4, Window Sill 2, Countertop 3, Floor/Corners 4)
@@ -925,72 +1002,98 @@
     { id: 'flr_r1', name: '바닥 우끝', x: 354, y: 408, zone: '바닥' }
   ];
 
-  // 8 Themes x 6 Items = 48 Bespoke Multi-Layer SVG Furniture Items
-  const THEMES = ['전체', '고양이', '강아지', '일본풍', '한국풍', '미래풍', '왕실풍', '카페·디저트', '아쿠아·자연'];
+  // 10 Themes x 7 Items = 70 High-Detail Multi-Layer SVG Furniture Items
+  const THEMES = ['전체', '고양이', '강아지', '일본풍', '한국풍', '미래풍', '왕실풍', '카페·디저트', '아쿠아·자연', '네온 야시장', '보태니컬 가든'];
   const FURNITURE = [
-    // 1. 고양이 (6)
+    // 1. 고양이 (7)
     { id: 'cat_tower', theme: '고양이', name: '치즈냥 캣타워', cost: 16000, charm: 16, kind: 'tower', c1: '#d4a373', c2: '#ffb703', c3: '#fff3b0', msg: '치즈냥이가 식빵을 굽고 있어요!' },
     { id: 'cat_cushion', theme: '고양이', name: '러시안블루 쿠션', cost: 13000, charm: 13, kind: 'cat', c1: '#6c757d', c2: '#adb5bd', c3: '#80ed99', msg: '에메랄드 눈동자가 반짝여요.' },
     { id: 'cat_maneki', theme: '고양이', name: '삼색냥 마네키네코', cost: 14000, charm: 15, kind: 'cat', c1: '#ffffff', c2: '#f77f00', c3: '#2b2d42', msg: '앞발을 흔들어 손님을 불러요!' },
-    { id: 'cat_neon', theme: '고양이', name: '고양이 발바닥 네온', cost: 17000, charm: 17, kind: 'neon', c1: '#ffafcc', c2: '#ff5d8f', c3: '#fff', msg: '분홍 젤리 네온이 포근해요.' },
+    { id: 'cat_neon', theme: '고양이', name: '고양이 발바닥 네온', cost: 18000, charm: 18, kind: 'neon', c1: '#ffafcc', c2: '#ff5d8f', c3: '#fff', msg: '분홍 젤리 네온이 포근해요.' },
     { id: 'cat_clock', theme: '고양이', name: '랙돌 벽시계', cost: 15000, charm: 15, kind: 'clock', c1: '#f8f9fa', c2: '#8d99ae', c3: '#4cc9f0', msg: '꼬리가 똑딱똑딱 흔들려요.' },
-    { id: 'cat_hammock', theme: '고양이', name: '냥이 창가 해먹', cost: 18000, charm: 18, kind: 'hammock', c1: '#e9c46a', c2: '#f4a261', c3: '#fff', msg: '햇살 아래 낮잠 명당이에요.' },
+    { id: 'cat_hammock', theme: '고양이', name: '냥이 창가 해먹', cost: 19000, charm: 19, kind: 'hammock', c1: '#e9c46a', c2: '#f4a261', c3: '#fff', msg: '햇살 아래 낮잠 명당이에요.' },
+    { id: 'cat_scratch', theme: '고양이', name: '까만냥 스크래처', cost: 22000, charm: 22, kind: 'cat', c1: '#2b2d42', c2: '#ffd166', c3: '#ffafcc', msg: '노란 눈의 까만냥이가 반겨요!' },
 
-    // 2. 강아지 (6)
+    // 2. 강아지 (7)
     { id: 'dog_corgi', theme: '강아지', name: '웰시코기 방석', cost: 14000, charm: 14, kind: 'dog', c1: '#f4a261', c2: '#ffffff', c3: '#264653', msg: '폭신한 코기 방석이 인기 만점!' },
     { id: 'dog_shiba', theme: '강아지', name: '시바견 목각 간판', cost: 15000, charm: 15, kind: 'sign', c1: '#d4a373', c2: '#e09f3e', c3: '#fff3b0', msg: '어서오개! 시바견이 반겨줘요.' },
     { id: 'dog_golden', theme: '강아지', name: '골든리트리버 액자', cost: 16000, charm: 16, kind: 'frame', c1: '#8d5b4c', c2: '#f4d35e', c3: '#fff', msg: '인절미 미소에 마음이 녹아요.' },
-    { id: 'dog_pome', theme: '강아지', name: '포메라니안 카운터 인형', cost: 15000, charm: 15, kind: 'dog', c1: '#fff3e0', c2: '#f4a261', c3: '#e63946', msg: '복슬복슬 귀여운 마스코트!' },
+    { id: 'dog_pome', theme: '강아지', name: '포메라니안 인형', cost: 15000, charm: 15, kind: 'dog', c1: '#fff3e0', c2: '#f4a261', c3: '#e63946', msg: '복슬복슬 귀여운 마스코트!' },
     { id: 'dog_paw', theme: '강아지', name: '댕댕이 발자국 조명', cost: 17000, charm: 17, kind: 'lantern', c1: '#ffd166', c2: '#f77f00', c3: '#fff', msg: '따뜻한 발자국 불빛이 켜졌어요.' },
     { id: 'dog_bichon', theme: '강아지', name: '비숑 화분', cost: 16000, charm: 16, kind: 'plant', c1: '#ffffff', c2: '#52b788', c3: '#d8f3dc', msg: '동글동글 비숑 모양 화분이에요.' },
+    { id: 'dog_house', theme: '강아지', name: '사모예드 미니하우스', cost: 24000, charm: 24, kind: 'tower', c1: '#e63946', c2: '#ffffff', c3: '#ffd166', msg: '웃는 사모예드가 쉬고 있어요!' },
 
-    // 3. 일본풍 (6)
+    // 3. 일본풍 (7)
     { id: 'jp_lantern', theme: '일본풍', name: '붉은 초롱등', cost: 14000, charm: 15, kind: 'lantern', c1: '#d90429', c2: '#ffd166', c3: '#1d1e2c', msg: '야타이 포차 감성이 물씬!' },
     { id: 'jp_noren', theme: '일본풍', name: '노렌 천막', cost: 17000, charm: 17, kind: 'noren', c1: '#1d3557', c2: '#f1faee', c3: '#e63946', msg: '장인의 철판집 분위기가 나요.' },
     { id: 'jp_sakura', theme: '일본풍', name: '벚꽃 분재', cost: 21000, charm: 21, kind: 'plant', c1: '#ffafcc', c2: '#ffc8dd', c3: '#5c3d2e', msg: '벚꽃잎이 은은하게 흩날려요.' },
     { id: 'jp_daruma', theme: '일본풍', name: '다루마 장식', cost: 15000, charm: 15, kind: 'pot', c1: '#e63946', c2: '#ffd166', c3: '#1d3557', msg: '대박 장사를 기원하는 다루마!' },
     { id: 'jp_fuji', theme: '일본풍', name: '후지산 족자', cost: 18000, charm: 18, kind: 'frame', c1: '#457b9d', c2: '#f1faee', c3: '#e63946', msg: '시원한 설산 풍경이 펼쳐져요.' },
     { id: 'jp_sake', theme: '일본풍', name: '히노끼 사케통', cost: 20000, charm: 20, kind: 'pot', c1: '#d4a373', c2: '#2b2d42', c3: '#e63946', msg: '축제 분위기의 술통 장식이에요.' },
+    { id: 'jp_torii', theme: '일본풍', name: '미니 붉은 도리이', cost: 26000, charm: 26, kind: 'noren', c1: '#d90429', c2: '#1d1e2c', c3: '#ffd166', msg: '고즈넉한 교토 감성이 물씬!' },
 
-    // 4. 한국풍 (6)
+    // 4. 한국풍 (7)
     { id: 'kr_lantern', theme: '한국풍', name: '청사초롱', cost: 16000, charm: 16, kind: 'lantern', c1: '#e63946', c2: '#1d3557', c3: '#ffd166', msg: '고운 홍청빛이 가게를 밝혀요.' },
     { id: 'kr_screen', theme: '한국풍', name: '전통 병풍', cost: 22000, charm: 22, kind: 'frame', c1: '#e9c46a', c2: '#2a9d8f', c3: '#e76f51', msg: '일월오봉도 기품이 느껴져요.' },
     { id: 'kr_moonjar', theme: '한국풍', name: '백자 달항아리', cost: 24000, charm: 24, kind: 'pot', c1: '#f8f9fa', c2: '#dee2e6', c3: '#adb5bd', msg: '보름달처럼 넉넉한 멋이 있어요.' },
     { id: 'kr_pine', theme: '한국풍', name: '소나무 분재', cost: 21000, charm: 21, kind: 'plant', c1: '#2d6a4f', c2: '#52b788', c3: '#5c3d2e', msg: '늘 푸른 소나무의 기상!' },
     { id: 'kr_gat', theme: '한국풍', name: '갓등 펜던트', cost: 18000, charm: 18, kind: 'lantern', c1: '#2b2d42', c2: '#ffd166', c3: '#e09f3e', msg: '한국 전통 갓 모양 조명이에요.' },
     { id: 'kr_cabinet', theme: '한국풍', name: '놋쇠 장식장', cost: 23000, charm: 23, kind: 'tower', c1: '#5c3d2e', c2: '#ffd166', c3: '#3d251e', msg: '고풍스러운 놋쇠 장식이 빛나요.' },
+    { id: 'kr_celadon', theme: '한국풍', name: '고려청자 매병', cost: 30000, charm: 30, kind: 'pot', c1: '#74c69d', c2: '#d8f3dc', c3: '#2d6a4f', msg: '비취빛 청자의 우아한 곡선!' },
 
-    // 5. 미래풍 (6)
+    // 5. 미래풍 (7)
     { id: 'fut_holo', theme: '미래풍', name: '홀로그램 메뉴판', cost: 24000, charm: 24, kind: 'neon', c1: '#00f5d4', c2: '#00bbf9', c3: '#10002b', msg: '공중에 3D 메뉴가 떠 있어요!' },
     { id: 'fut_ring', theme: '미래풍', name: '네온 아크 링등', cost: 22000, charm: 22, kind: 'lantern', c1: '#f15bb5', c2: '#00f5d4', c3: '#ffffff', msg: '미래 도시 감성의 링 조명!' },
     { id: 'fut_bot', theme: '미래풍', name: '사이버 봇 서버', cost: 28000, charm: 28, kind: 'robot', c1: '#adb5bd', c2: '#00bbf9', c3: '#fee440', msg: '삐리릿! 손님께 인사하는 로봇.' },
     { id: 'fut_plasma', theme: '미래풍', name: '플라즈마 램프', cost: 23000, charm: 23, kind: 'pot', c1: '#7209b7', c2: '#4cc9f0', c3: '#f72585', msg: '신비한 플라즈마 빛이 춤춰요.' },
     { id: 'fut_plant', theme: '미래풍', name: '크롬 화분', cost: 21000, charm: 21, kind: 'plant', c1: '#06d6a0', c2: '#ced4da', c3: '#495057', msg: '우주 식물이 은은히 발광해요.' },
     { id: 'fut_panel', theme: '미래풍', name: '레이저 벽면 패널', cost: 25000, charm: 25, kind: 'frame', c1: '#10002b', c2: '#ff006e', c3: '#00f5d4', msg: '사이버펑크 무드가 완성됐어요.' },
+    { id: 'fut_drone', theme: '미래풍', name: '서빙 호버 드론', cost: 34000, charm: 34, kind: 'robot', c1: '#00bbf9', c2: '#f15bb5', c3: '#fff', msg: '공중을 떠다니며 주문을 돕는 드론!' },
 
-    // 6. 왕실풍 (6)
-    { id: 'roy_chand', theme: '왕실풍', name: '크리스탈 샹들리에', cost: 34000, charm: 34, kind: 'lantern', c1: '#ffd700', c2: '#ffffff', c3: '#caf0f8', msg: '궁전처럼 눈부시게 반짝여요!' },
+    // 6. 왕실풍 (7)
+    { id: 'roy_chand', theme: '왕실풍', name: '크리스탈 샹들리에', cost: 36000, charm: 36, kind: 'lantern', c1: '#ffd700', c2: '#ffffff', c3: '#caf0f8', msg: '궁전처럼 눈부시게 반짝여요!' },
     { id: 'roy_frame', theme: '왕실풍', name: '황금 액자 초상화', cost: 28000, charm: 28, kind: 'frame', c1: '#ffd700', c2: '#9b2226', c3: '#fff3b0', msg: '철판 명장의 위엄이 느껴져요.' },
     { id: 'roy_chair', theme: '왕실풍', name: '벨벳 로열 체어', cost: 32000, charm: 32, kind: 'tower', c1: '#9b2226', c2: '#ffd700', c3: '#5c3d2e', msg: 'VIP 손님 전용 황제 의자!' },
     { id: 'roy_candle', theme: '왕실풍', name: '왕관 촛대', cost: 26000, charm: 26, kind: 'crown', c1: '#ffd700', c2: '#ff9f1c', c3: '#fff', msg: '우아한 황금 촛불이 타올라요.' },
     { id: 'roy_pillar', theme: '왕실풍', name: '대리석 기둥 화병', cost: 29000, charm: 29, kind: 'plant', c1: '#d90429', c2: '#f8f9fa', c3: '#ffd700', msg: '진홍 장미가 만개한 대리석 화병.' },
     { id: 'roy_clock', theme: '왕실풍', name: '금장 벽시계', cost: 30000, charm: 30, kind: 'clock', c1: '#5c3d2e', c2: '#ffd700', c3: '#fff3b0', msg: '중후한 왕실 시계가 울려요.' },
+    { id: 'roy_harp', theme: '왕실풍', name: '황금 미니 하프', cost: 42000, charm: 42, kind: 'crown', c1: '#ffd700', c2: '#fff3b0', c3: '#9b2226', msg: '우아한 선율이 흐르는 듯해요!' },
 
-    // 7. 카페·디저트 (6)
+    // 7. 카페·디저트 (7)
     { id: 'caf_espresso', theme: '카페·디저트', name: '에스프레소 머신', cost: 22000, charm: 22, kind: 'dessert', c1: '#ced4da', c2: '#e63946', c3: '#3b281c', msg: '고소한 원두 향이 퍼져요.' },
     { id: 'caf_macaron', theme: '카페·디저트', name: '마카롱 쇼케이스', cost: 19000, charm: 19, kind: 'dessert', c1: '#ffafcc', c2: '#bde0fe', c3: '#ffd166', msg: '알록달록 달콤한 마카롱!' },
     { id: 'caf_rattan', theme: '카페·디저트', name: '라탄 펜던트등', cost: 16000, charm: 16, kind: 'lantern', c1: '#e09f3e', c2: '#fff3b0', c3: '#8d5b4c', msg: '포근한 브런치 카페 조명!' },
     { id: 'caf_roaster', theme: '카페·디저트', name: '원두 로스터 선반', cost: 20000, charm: 20, kind: 'tower', c1: '#6f4e37', c2: '#d4a373', c3: '#fff', msg: '직접 볶은 스페셜티 원두.' },
     { id: 'caf_flower', theme: '카페·디저트', name: '플라워 화병', cost: 15000, charm: 15, kind: 'plant', c1: '#ff758f', c2: '#ffd166', c3: '#ffffff', msg: '싱그러운 생화가 화사해요.' },
     { id: 'caf_chalk', theme: '카페·디저트', name: '칠판 메뉴보드', cost: 15000, charm: 15, kind: 'sign', c1: '#2b2d42', c2: '#f8f9fa', c3: '#ffd166', msg: '감성 손글씨 오늘의 추천 메뉴!' },
+    { id: 'caf_cake', theme: '카페·디저트', name: '딸기 생크림 케이크돔', cost: 25000, charm: 25, kind: 'dessert', c1: '#fff9db', c2: '#ff4d6d', c3: '#ffccd5', msg: '달콤한 디저트 향기가 솔솔!' },
 
-    // 8. 아쿠아·자연 (6)
+    // 8. 아쿠아·자연 (7)
     { id: 'aqu_coral', theme: '아쿠아·자연', name: '산호초 미니 수조', cost: 27000, charm: 27, kind: 'aquarium', c1: '#00b4d8', c2: '#ff9f1c', c3: '#90e0ef', msg: '열대어가 평화롭게 헤엄쳐요.' },
     { id: 'aqu_monstera', theme: '아쿠아·자연', name: '몬스테라 대형 화분', cost: 18000, charm: 18, kind: 'plant', c1: '#2d6a4f', c2: '#74c69d', c3: '#d97757', msg: '싱그러운 플랜테리어 완성!' },
     { id: 'aqu_jelly', theme: '아쿠아·자연', name: '해파리 무드등', cost: 26000, charm: 26, kind: 'aquarium', c1: '#3a0ca3', c2: '#f72585', c3: '#4cc9f0', msg: '몽환적인 해파리 불빛이에요.' },
     { id: 'aqu_ivy', theme: '아쿠아·자연', name: '행잉 아이비', cost: 15000, charm: 15, kind: 'hammock', c1: '#40916c', c2: '#95d5b2', c3: '#bc6c25', msg: '초록 덩굴이 자연스러워요.' },
     { id: 'aqu_shell', theme: '아쿠아·자연', name: '조개껍질 모빌', cost: 17000, charm: 17, kind: 'lantern', c1: '#ffcad4', c2: '#caf0f8', c3: '#ffd166', msg: '바닷바람 소리가 들리는 듯해요.' },
-    { id: 'aqu_moss', theme: '아쿠아·자연', name: '이끼 테라리움', cost: 19000, charm: 19, kind: 'pot', c1: '#52b788', c2: '#d8f3dc', c3: '#8d5b4c', msg: '유리병 속 작은 숲이에요.' }
+    { id: 'aqu_moss', theme: '아쿠아·자연', name: '이끼 테라리움', cost: 19000, charm: 19, kind: 'pot', c1: '#52b788', c2: '#d8f3dc', c3: '#8d5b4c', msg: '유리병 속 작은 숲이에요.' },
+    { id: 'aqu_turtle', theme: '아쿠아·자연', name: '바다거북 대형 수조', cost: 36000, charm: 36, kind: 'aquarium', c1: '#023e8a', c2: '#52b788', c3: '#48cae4', msg: '푸른 바다거북이 유유히 헤엄쳐요!' },
+
+    // 9. 네온 야시장 (7)
+    { id: 'neo_open', theme: '네온 야시장', name: 'OPEN 핑크 네온사인', cost: 20000, charm: 20, kind: 'neon', c1: '#ff006e', c2: '#ffbe0b', c3: '#10002b', msg: '밤거리를 밝히는 화려한 네온!' },
+    { id: 'neo_beer', theme: '네온 야시장', name: '생맥주 네온 간판', cost: 24000, charm: 24, kind: 'neon', c1: '#fb5607', c2: '#ffbe0b', c3: '#ffffff', msg: '시원한 철판에 맥주 한 잔!' },
+    { id: 'neo_string', theme: '네온 야시장', name: '야시장 전구 가랜드', cost: 19000, charm: 19, kind: 'hammock', c1: '#ffbe0b', c2: '#ff006e', c3: '#3a86ff', msg: '알록달록 축제 전구가 반짝여요.' },
+    { id: 'neo_juke', theme: '네온 야시장', name: '레트로 주크박스', cost: 32000, charm: 32, kind: 'tower', c1: '#8338ec', c2: '#ff006e', c3: '#ffbe0b', msg: '신나는 시티팝이 흘러나와요!' },
+    { id: 'neo_mirror', theme: '네온 야시장', name: '미러볼 펜던트', cost: 28000, charm: 28, kind: 'lantern', c1: '#cbd5e1', c2: '#3a86ff', c3: '#ff006e', msg: '화려한 불빛이 사방으로 퍼져요!' },
+    { id: 'neo_dart', theme: '네온 야시장', name: '네온 다트 보드', cost: 22000, charm: 22, kind: 'clock', c1: '#1d1e2c', c2: '#00f5d4', c3: '#ff006e', msg: '단골 손님들의 인기 놀이터!' },
+    { id: 'neo_stand', theme: '네온 야시장', name: '야시장 칵테일 바', cost: 35000, charm: 35, kind: 'dessert', c1: '#3a0ca3', c2: '#4cc9f0', c3: '#f72585', msg: '반짝이는 시그니처 칵테일!' },
+
+    // 10. 보태니컬 가든 (7)
+    { id: 'bot_olive', theme: '보태니컬 가든', name: '올리브 트리 화분', cost: 22000, charm: 22, kind: 'plant', c1: '#606c38', c2: '#a3b18a', c3: '#dda15e', msg: '지중해 정원 감성이 물씬!' },
+    { id: 'bot_arch', theme: '보태니컬 가든', name: '장미 덩굴 아치', cost: 30000, charm: 30, kind: 'hammock', c1: '#2d6a4f', c2: '#ff4d6d', c3: '#ffd166', msg: '향기로운 장미가 가득 피었어요.' },
+    { id: 'bot_sun', theme: '보태니컬 가든', name: '해바라기 도자기 화병', cost: 18000, charm: 18, kind: 'plant', c1: '#ffb703', c2: '#5c3d2e', c3: '#fefae0', msg: '환한 해바라기가 기분을 밝게 해요.' },
+    { id: 'bot_herb', theme: '보태니컬 가든', name: '허브 선반 랙', cost: 24000, charm: 24, kind: 'tower', c1: '#bc6c25', c2: '#52b788', c3: '#fefae0', msg: '직접 키운 로즈마리와 바질!' },
+    { id: 'bot_bird', theme: '보태니컬 가든', name: '황금 새장 플랜터', cost: 27000, charm: 27, kind: 'lantern', c1: '#e9c46a', c2: '#52b788', c3: '#ffafcc', msg: '꽃이 피어난 앤티크 새장 조명.' },
+    { id: 'bot_frame', theme: '보태니컬 가든', name: '압화 보태니컬 액자', cost: 20000, charm: 20, kind: 'frame', c1: '#606c38', c2: '#fefae0', c3: '#e76f51', msg: '섬세한 식물 세밀화 작품이에요.' },
+    { id: 'bot_fountain', theme: '보태니컬 가든', name: '미니 정원 분수대', cost: 38000, charm: 38, kind: 'pot', c1: '#cbd5e1', c2: '#48cae4', c3: '#52b788', msg: '졸졸 흐르는 물소리가 힐링돼요!' }
   ];
 
   // 6 Random Events (every 3 days: Day 3, 6, 9...)
@@ -1031,10 +1134,20 @@
     return {
       day: 1,
       gold: 30000,
-      unlockedRecipes: ['egg_roe', 'pork_kimchi', 'seafood_okonomi', 'garlic_steak', 'buldak_rice', 'pepper_beef_yaki'],
+      unlockedRecipes: ['egg_veggie', 'sausage_veggie', 'kimchi_rice', 'cabbage_okonomi', 'soy_sprout_yaki', 'pork_kimchi'],
       ownedFurniture: ['cat_maneki', 'jp_lantern'],
+      ownedWallpapers: ['wp_wood'],
+      wallpaper: 'wp_wood',
+      ownedFloors: ['fl_wood'],
+      floor: 'fl_wood',
+      ownedWindows: ['win_alley'],
+      windowView: 'win_alley',
+      ownedCounters: ['cnt_wood'],
+      counterSkin: 'cnt_wood',
       ownedMoods: ['sunset'],
       activeMood: 'sunset',
+      ownedParticles: ['none'],
+      ambientParticle: 'none',
       placed: { ceil_l: 'jp_lantern', cnt_l: 'cat_maneki' },
       tutorialSeen: false
     };
@@ -1049,7 +1162,12 @@
       if (!parsed || typeof parsed !== 'object') return def;
       const validRecipeIds = new Set(RECIPES.map(r => r.id));
       const validFurnIds = new Set(FURNITURE.map(f => f.id));
+      const validWpIds = new Set(WALLPAPERS.map(w => w.id));
+      const validFlIds = new Set(FLOORS.map(f => f.id));
+      const validWinIds = new Set(WINDOW_VIEWS.map(w => w.id));
+      const validCntIds = new Set(COUNTER_SKINS.map(c => c.id));
       const validMoodIds = new Set(MOOD_LIGHTS.map(m => m.id));
+      const validPartIds = new Set(AMBIENT_PARTICLES.map(p => p.id));
       const validSlotIds = new Set(DECOR_SLOTS.map(s => s.id));
 
       const s = {
@@ -1061,15 +1179,28 @@
         ownedFurniture: Array.isArray(parsed.ownedFurniture)
           ? parsed.ownedFurniture.filter(id => validFurnIds.has(id))
           : def.ownedFurniture,
-        ownedMoods: Array.isArray(parsed.ownedMoods)
-          ? parsed.ownedMoods.filter(id => validMoodIds.has(id))
-          : def.ownedMoods,
+        ownedWallpapers: Array.isArray(parsed.ownedWallpapers) ? parsed.ownedWallpapers.filter(id => validWpIds.has(id)) : def.ownedWallpapers,
+        wallpaper: validWpIds.has(parsed.wallpaper) ? parsed.wallpaper : 'wp_wood',
+        ownedFloors: Array.isArray(parsed.ownedFloors) ? parsed.ownedFloors.filter(id => validFlIds.has(id)) : def.ownedFloors,
+        floor: validFlIds.has(parsed.floor) ? parsed.floor : 'fl_wood',
+        ownedWindows: Array.isArray(parsed.ownedWindows) ? parsed.ownedWindows.filter(id => validWinIds.has(id)) : def.ownedWindows,
+        windowView: validWinIds.has(parsed.windowView) ? parsed.windowView : 'win_alley',
+        ownedCounters: Array.isArray(parsed.ownedCounters) ? parsed.ownedCounters.filter(id => validCntIds.has(id)) : def.ownedCounters,
+        counterSkin: validCntIds.has(parsed.counterSkin) ? parsed.counterSkin : 'cnt_wood',
+        ownedMoods: Array.isArray(parsed.ownedMoods) ? parsed.ownedMoods.filter(id => validMoodIds.has(id)) : def.ownedMoods,
         activeMood: validMoodIds.has(parsed.activeMood) ? parsed.activeMood : 'sunset',
+        ownedParticles: Array.isArray(parsed.ownedParticles) ? parsed.ownedParticles.filter(id => validPartIds.has(id)) : def.ownedParticles,
+        ambientParticle: validPartIds.has(parsed.ambientParticle) ? parsed.ambientParticle : 'none',
         placed: {},
         tutorialSeen: Boolean(parsed.tutorialSeen)
       };
       if (s.unlockedRecipes.length === 0) s.unlockedRecipes = def.unlockedRecipes.slice();
+      if (!s.ownedWallpapers.includes('wp_wood')) s.ownedWallpapers.push('wp_wood');
+      if (!s.ownedFloors.includes('fl_wood')) s.ownedFloors.push('fl_wood');
+      if (!s.ownedWindows.includes('win_alley')) s.ownedWindows.push('win_alley');
+      if (!s.ownedCounters.includes('cnt_wood')) s.ownedCounters.push('cnt_wood');
       if (!s.ownedMoods.includes('sunset')) s.ownedMoods.push('sunset');
+      if (!s.ownedParticles.includes('none')) s.ownedParticles.push('none');
       if (parsed.placed && typeof parsed.placed === 'object') {
         Object.keys(parsed.placed).forEach(k => {
           if (validSlotIds.has(k) && validFurnIds.has(parsed.placed[k])) {
@@ -1189,6 +1320,7 @@
     feverStreak: 0,
     currentOrder: null,
     mgmtTab: 'interior',
+    interiorSubTab: 'slots', // 'slots' | 'wallfloor' | 'window' | 'counterlight' | 'particles'
     selectedSlot: 'wall_l1',
     selectedTheme: '전체',
     selectedRecipeStyle: 'all',
@@ -1205,15 +1337,24 @@
         themeCounts[f.theme] = (themeCounts[f.theme] || 0) + 1;
       }
     });
+    // Space customization charm bonuses
+    const wp = WALLPAPERS.find(x => x.id === state.wallpaper);
+    const fl = FLOORS.find(x => x.id === state.floor);
+    const wn = WINDOW_VIEWS.find(x => x.id === state.windowView);
+    const cn = COUNTER_SKINS.find(x => x.id === state.counterSkin);
+    const md = MOOD_LIGHTS.find(x => x.id === state.activeMood);
+    const pt = AMBIENT_PARTICLES.find(x => x.id === state.ambientParticle);
+    baseCharm += (wp ? wp.charm : 0) + (fl ? fl.charm : 0) + (wn ? wn.charm : 0) + (cn ? cn.charm : 0) + (md ? md.charm : 0) + (pt ? pt.charm : 0);
+
     let setBonus = 0;
     Object.values(themeCounts).forEach(cnt => {
-      if (cnt >= 5) setBonus += 45;
-      else if (cnt >= 3) setBonus += 18;
+      if (cnt >= 5) setBonus += 50;
+      else if (cnt >= 3) setBonus += 20;
     });
     const totalCharm = baseCharm + setBonus;
     const evVip = session.activeEvent ? session.activeEvent.vipBonus : 0;
-    const vipRate = Math.min(0.65, 0.12 + totalCharm * 0.002 + evVip);
-    const tipMult = 1 + totalCharm * 0.004;
+    const vipRate = Math.min(0.70, 0.12 + totalCharm * 0.0018 + evVip);
+    const tipMult = 1 + totalCharm * 0.0045;
     return { totalCharm, setBonus, vipRate, tipMult };
   }
 
@@ -1234,46 +1375,114 @@
     const dataAttr = clickable ? `data-tour-fid="${item.id}" style="cursor:pointer;"` : '';
     let s = '';
     const { c1, c2, c3, kind } = item;
+    // Soft drop shadow underneath
+    const shadow = `<ellipse cx="0" cy="19" rx="15" ry="4" fill="rgba(0,0,0,0.28)"/>`;
     if (kind === 'cat' || kind === 'dog') {
       const ear = kind === 'cat'
-        ? `<polygon points="-13,-10 -8,-24 -2,-12" fill="${c1}" stroke="#261912" stroke-width="1.6"/><polygon points="13,-10 8,-24 2,-12" fill="${c1}" stroke="#261912" stroke-width="1.6"/>`
-        : `<ellipse cx="-14" cy="-8" rx="5" ry="10" fill="${c2}" stroke="#261912" stroke-width="1.6"/><ellipse cx="14" cy="-8" rx="5" ry="10" fill="${c2}" stroke="#261912" stroke-width="1.6"/>`;
-      s = `${ear}<ellipse cx="0" cy="8" rx="16" ry="12" fill="${c1}" stroke="#261912" stroke-width="1.8"/><circle cx="0" cy="-6" r="13" fill="${c1}" stroke="#261912" stroke-width="1.8"/><circle cx="-4.5" cy="-8" r="2" fill="#1e1510"/><circle cx="4.5" cy="-8" r="2" fill="#1e1510"/><ellipse cx="0" cy="-3" rx="3" ry="2" fill="${c3}"/>`;
+        ? `<polygon points="-13,-10 -8,-24 -2,-12" fill="${c1}" stroke="#261912" stroke-width="1.6"/><polygon points="-10,-12 -8,-20 -5,-13" fill="#ffafcc" opacity="0.65"/><polygon points="13,-10 8,-24 2,-12" fill="${c1}" stroke="#261912" stroke-width="1.6"/><polygon points="10,-12 8,-20 5,-13" fill="#ffafcc" opacity="0.65"/>`
+        : `<ellipse cx="-14" cy="-7" rx="5.5" ry="11" fill="${c2}" stroke="#261912" stroke-width="1.6"/><ellipse cx="14" cy="-7" rx="5.5" ry="11" fill="${c2}" stroke="#261912" stroke-width="1.6"/>`;
+      s = `${shadow}${ear}<ellipse cx="0" cy="8" rx="16" ry="12" fill="${c1}" stroke="#261912" stroke-width="1.8"/><ellipse cx="0" cy="11" rx="9" ry="7" fill="${c2}" opacity="0.55"/><circle cx="0" cy="-6" r="13" fill="${c1}" stroke="#261912" stroke-width="1.8"/><circle cx="-4.5" cy="-8" r="2.2" fill="#1e1510"/><circle cx="4.5" cy="-8" r="2.2" fill="#1e1510"/><circle cx="-5.2" cy="-8.8" r="0.8" fill="#fff"/><circle cx="3.8" cy="-8.8" r="0.8" fill="#fff"/><ellipse cx="0" cy="-3" rx="3" ry="2" fill="${c3}"/><circle cx="-8.5" cy="-4.5" r="2.2" fill="#ff9aa2" opacity="0.5"/><circle cx="8.5" cy="-4.5" r="2.2" fill="#ff9aa2" opacity="0.5"/>`;
     } else if (kind === 'lantern') {
-      s = `<line x1="0" y1="-26" x2="0" y2="-16" stroke="#261912" stroke-width="2"/><rect x="-7" y="-17" width="14" height="4" rx="2" fill="${c3}"/><ellipse cx="0" cy="-2" rx="14" ry="15" fill="${c1}" stroke="#261912" stroke-width="1.8"/><ellipse cx="0" cy="-2" rx="7" ry="11" fill="${c2}" opacity="0.65"/><rect x="-6" y="12" width="12" height="4" rx="2" fill="${c3}"/>`;
+      s = `<g class="anim-sway"><line x1="0" y1="-26" x2="0" y2="-16" stroke="#261912" stroke-width="2"/><rect x="-7" y="-17" width="14" height="4" rx="2" fill="${c3}"/><ellipse cx="0" cy="-2" rx="14" ry="15" fill="${c1}" stroke="#261912" stroke-width="1.8"/><ellipse cx="0" cy="-2" rx="8" ry="12" fill="${c2}" opacity="0.72"/><line x1="-13" y1="-6" x2="13" y2="-6" stroke="rgba(0,0,0,0.22)" stroke-width="1.2"/><line x1="-13" y1="2" x2="13" y2="2" stroke="rgba(0,0,0,0.22)" stroke-width="1.2"/><rect x="-6" y="12" width="12" height="4" rx="2" fill="${c3}"/><line x1="0" y1="16" x2="0" y2="23" stroke="${c2}" stroke-width="2"/></g>`;
     } else if (kind === 'plant') {
-      s = `<polygon points="-12,6 12,6 9,20 -9,20" fill="${c3}" stroke="#261912" stroke-width="1.8"/><circle cx="-9" cy="-4" r="9" fill="${c1}" stroke="#261912" stroke-width="1.5"/><circle cx="9" cy="-3" r="9" fill="${c1}" stroke="#261912" stroke-width="1.5"/><circle cx="0" cy="-12" r="10" fill="${c2}" stroke="#261912" stroke-width="1.5"/>`;
-    } else if (kind === 'frame' || kind === 'sign' || kind === 'neon') {
-      s = `<rect x="-20" y="-15" width="40" height="30" rx="5" fill="${c1}" stroke="#261912" stroke-width="2"/><rect x="-15" y="-10" width="30" height="20" rx="3" fill="${c2}"/><circle cx="0" cy="0" r="6" fill="${c3}"/>`;
+      s = `${shadow}<polygon points="-12,6 12,6 9,20 -9,20" fill="${c3}" stroke="#261912" stroke-width="1.8"/><rect x="-14" y="3" width="28" height="4.5" rx="2" fill="${c3}" stroke="#261912" stroke-width="1.4"/><circle cx="-10" cy="-4" r="9.5" fill="${c1}" stroke="#261912" stroke-width="1.5"/><circle cx="10" cy="-3" r="9.5" fill="${c1}" stroke="#261912" stroke-width="1.5"/><circle cx="0" cy="-12" r="10.5" fill="${c2}" stroke="#261912" stroke-width="1.5"/><circle cx="-4" cy="-15" r="3" fill="#fff" opacity="0.28"/>`;
+    } else if (kind === 'neon') {
+      s = `<g class="anim-neon"><rect x="-21" y="-15" width="42" height="30" rx="6" fill="#14101a" stroke="${c1}" stroke-width="2.6"/><rect x="-16" y="-10" width="32" height="20" rx="4" fill="none" stroke="${c2}" stroke-width="1.8" opacity="0.85"/><circle cx="0" cy="0" r="6" fill="${c1}" opacity="0.9"/><circle cx="0" cy="0" r="2.8" fill="${c3}"/></g>`;
+    } else if (kind === 'frame' || kind === 'sign') {
+      s = `<rect x="-20" y="-15" width="40" height="30" rx="5" fill="${c1}" stroke="#261912" stroke-width="2"/><rect x="-15" y="-10" width="30" height="20" rx="3" fill="${c2}"/><path d="M-12 6 L-3 -4 L5 4 L11 -2 L14 6 Z" fill="${c3}" opacity="0.85"/><circle cx="-8" cy="-4" r="3" fill="#fff" opacity="0.7"/>`;
     } else if (kind === 'clock') {
-      s = `<circle cx="0" cy="0" r="17" fill="${c1}" stroke="#261912" stroke-width="2"/><circle cx="0" cy="0" r="13" fill="${c3}"/><line x1="0" y1="0" x2="0" y2="-8" stroke="${c2}" stroke-width="2.2" stroke-linecap="round"/><line x1="0" y1="0" x2="6" y2="3" stroke="${c2}" stroke-width="2" stroke-linecap="round"/>`;
+      s = `<circle cx="0" cy="0" r="17" fill="${c1}" stroke="#261912" stroke-width="2"/><circle cx="0" cy="0" r="13" fill="${c3}"/><circle cx="0" cy="-10" r="1.2" fill="${c2}"/><circle cx="10" cy="0" r="1.2" fill="${c2}"/><circle cx="0" cy="10" r="1.2" fill="${c2}"/><circle cx="-10" cy="0" r="1.2" fill="${c2}"/><line x1="0" y1="0" x2="0" y2="-8" stroke="${c2}" stroke-width="2.2" stroke-linecap="round"/><line x1="0" y1="0" x2="6" y2="3" stroke="${c2}" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="0" r="2" fill="${c2}"/>`;
     } else if (kind === 'aquarium') {
-      s = `<rect x="-22" y="-15" width="44" height="30" rx="5" fill="${c1}" stroke="#261912" stroke-width="2"/><rect x="-18" y="-11" width="36" height="22" rx="3" fill="${c3}" opacity="0.55"/><ellipse cx="-5" cy="-1" rx="6" ry="3.5" fill="${c2}"/><polygon points="-11,-1 -15,-5 -15,3" fill="${c2}"/><circle cx="9" cy="5" r="3.5" fill="${c2}"/>`;
+      s = `${shadow}<rect x="-22" y="-15" width="44" height="30" rx="5" fill="${c1}" stroke="#261912" stroke-width="2"/><rect x="-18" y="-11" width="36" height="22" rx="3" fill="${c3}" opacity="0.55"/><ellipse cx="-5" cy="-1" rx="6" ry="3.5" fill="${c2}"/><polygon points="-11,-1 -15,-5 -15,3" fill="${c2}"/><circle cx="9" cy="5" r="3.5" fill="${c2}"/><circle class="anim-bubble" cx="4" cy="-3" r="1.8" fill="#fff"/><circle class="anim-bubble" cx="-10" cy="4" r="1.4" fill="#fff" style="animation-delay:0.9s;"/>`;
     } else if (kind === 'dessert') {
-      s = `<rect x="-18" y="4" width="36" height="14" rx="4" fill="${c1}" stroke="#261912" stroke-width="1.8"/><rect x="-13" y="-8" width="26" height="12" rx="4" fill="${c2}" stroke="#261912" stroke-width="1.6"/><circle cx="0" cy="-13" r="5" fill="${c3}" stroke="#261912" stroke-width="1.4"/>`;
+      s = `${shadow}<rect x="-18" y="4" width="36" height="14" rx="4" fill="${c1}" stroke="#261912" stroke-width="1.8"/><rect x="-13" y="-8" width="26" height="12" rx="4" fill="${c2}" stroke="#261912" stroke-width="1.6"/><circle cx="0" cy="-13" r="5" fill="${c3}" stroke="#261912" stroke-width="1.4"/><ellipse cx="-6" cy="-4" rx="3" ry="1.5" fill="#fff" opacity="0.5"/>`;
     } else if (kind === 'noren') {
-      s = `<line x1="-22" y1="-15" x2="22" y2="-15" stroke="#261912" stroke-width="3"/><rect x="-20" y="-14" width="12" height="26" fill="${c1}" stroke="#261912" stroke-width="1.5"/><rect x="-6" y="-14" width="12" height="26" fill="${c1}" stroke="#261912" stroke-width="1.5"/><rect x="8" y="-14" width="12" height="26" fill="${c1}" stroke="#261912" stroke-width="1.5"/><circle cx="0" cy="-2" r="4" fill="${c2}"/>`;
+      s = `<line x1="-22" y1="-15" x2="22" y2="-15" stroke="#261912" stroke-width="3"/><rect x="-20" y="-14" width="12" height="26" fill="${c1}" stroke="#261912" stroke-width="1.5"/><rect x="-6" y="-14" width="12" height="26" fill="${c1}" stroke="#261912" stroke-width="1.5"/><rect x="8" y="-14" width="12" height="26" fill="${c1}" stroke="#261912" stroke-width="1.5"/><circle cx="0" cy="-2" r="4.5" fill="${c2}"/><circle cx="0" cy="-2" r="2" fill="${c3}"/>`;
     } else if (kind === 'robot') {
-      s = `<rect x="-14" y="-10" width="28" height="26" rx="7" fill="${c1}" stroke="#261912" stroke-width="1.8"/><rect x="-10" y="-5" width="20" height="8" rx="3" fill="#1b263b"/><circle cx="-4" cy="-1" r="2.2" fill="${c2}"/><circle cx="4" cy="-1" r="2.2" fill="${c2}"/><line x1="0" y1="-10" x2="0" y2="-18" stroke="#261912" stroke-width="2"/><circle cx="0" cy="-19" r="3" fill="${c3}"/>`;
+      s = `${shadow}<rect x="-14" y="-10" width="28" height="26" rx="7" fill="${c1}" stroke="#261912" stroke-width="1.8"/><rect x="-10" y="-5" width="20" height="8" rx="3" fill="#1b263b"/><circle cx="-4" cy="-1" r="2.2" fill="${c2}"/><circle cx="4" cy="-1" r="2.2" fill="${c2}"/><line x1="0" y1="-10" x2="0" y2="-18" stroke="#261912" stroke-width="2"/><circle class="anim-twinkle" cx="0" cy="-19" r="3.2" fill="${c3}"/>`;
     } else if (kind === 'crown') {
-      s = `<polygon points="-16,10 -18,-8 -7,0 0,-14 7,0 18,-8 16,10" fill="${c1}" stroke="#261912" stroke-width="1.8"/><circle cx="0" cy="-14" r="3" fill="${c2}"/><rect x="-16" y="10" width="32" height="6" rx="2" fill="${c3}" stroke="#261912" stroke-width="1.5"/>`;
+      s = `${shadow}<polygon points="-16,10 -18,-8 -7,0 0,-14 7,0 18,-8 16,10" fill="${c1}" stroke="#261912" stroke-width="1.8"/><circle class="anim-twinkle" cx="0" cy="-14" r="3.2" fill="${c2}"/><rect x="-16" y="10" width="32" height="6" rx="2" fill="${c3}" stroke="#261912" stroke-width="1.5"/>`;
     } else if (kind === 'hammock') {
-      s = `<path d="M-20,-10 Q0,16 20,-10" fill="${c1}" stroke="#261912" stroke-width="2"/><circle cx="0" cy="-2" r="7" fill="${c2}" stroke="#261912" stroke-width="1.5"/>`;
+      s = `<path d="M-21,-10 Q0,17 21,-10" fill="${c1}" stroke="#261912" stroke-width="2"/><circle cx="0" cy="-1" r="7" fill="${c2}" stroke="#261912" stroke-width="1.5"/><circle cx="-11" cy="-2" r="3" fill="${c3}"/><circle cx="11" cy="-2" r="3" fill="${c3}"/>`;
     } else if (kind === 'tower') {
-      s = `<rect x="-16" y="8" width="32" height="10" rx="3" fill="${c1}" stroke="#261912" stroke-width="1.6"/><rect x="-5" y="-12" width="10" height="20" fill="${c3}" stroke="#261912" stroke-width="1.6"/><rect x="-14" y="-18" width="28" height="8" rx="3" fill="${c2}" stroke="#261912" stroke-width="1.6"/>`;
+      s = `${shadow}<rect x="-16" y="8" width="32" height="10" rx="3" fill="${c1}" stroke="#261912" stroke-width="1.6"/><rect x="-5" y="-12" width="10" height="20" fill="${c3}" stroke="#261912" stroke-width="1.6"/><rect x="-14" y="-18" width="28" height="8" rx="3" fill="${c2}" stroke="#261912" stroke-width="1.6"/>`;
     } else {
-      // pot
-      s = `<ellipse cx="0" cy="4" rx="15" ry="14" fill="${c1}" stroke="#261912" stroke-width="1.8"/><ellipse cx="0" cy="-9" rx="10" ry="4" fill="${c2}" stroke="#261912" stroke-width="1.6"/><circle cx="0" cy="3" r="4" fill="${c3}"/>`;
+      s = `${shadow}<ellipse cx="0" cy="4" rx="15" ry="14" fill="${c1}" stroke="#261912" stroke-width="1.8"/><ellipse cx="0" cy="-9" rx="10" ry="4" fill="${c2}" stroke="#261912" stroke-width="1.6"/><circle cx="0" cy="3" r="4" fill="${c3}"/><ellipse cx="-6" cy="-1" rx="2.5" ry="5" fill="#fff" opacity="0.28" transform="rotate(-15 -6 -1)"/>`;
     }
     return `<g transform="translate(${x},${y}) scale(${scale})" ${dataAttr}>${s}</g>`;
   }
 
   function renderShopSVG(svgEl, opts) {
     if (!svgEl) return;
+    const wp = WALLPAPERS.find(w => w.id === state.wallpaper) || WALLPAPERS[0];
+    const fl = FLOORS.find(f => f.id === state.floor) || FLOORS[0];
+    const wn = WINDOW_VIEWS.find(w => w.id === state.windowView) || WINDOW_VIEWS[0];
+    const cn = COUNTER_SKINS.find(c => c.id === state.counterSkin) || COUNTER_SKINS[0];
     const mood = MOOD_LIGHTS.find(m => m.id === state.activeMood) || MOOD_LIGHTS[0];
     const uid = svgEl.id || 'shop';
     const showSlots = opts && opts.showSlots;
     const clickable = opts && opts.clickable;
+
+    // Wallpaper pattern overlay
+    let wpPat = '';
+    if (wp.pattern === 'brick') {
+      for (let y = 30; y < 210; y += 22) wpPat += `<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="rgba(0,0,0,0.22)" stroke-width="1.5"/>`;
+    } else if (wp.pattern === 'stripe' || wp.pattern === 'royal') {
+      for (let x = 20; x < 400; x += 28) wpPat += `<rect x="${x}" y="20" width="12" height="190" fill="rgba(255,255,255,0.06)"/>`;
+    } else if (wp.pattern === 'cyber') {
+      wpPat = `<line x1="0" y1="60" x2="400" y2="60" stroke="${wp.accent}" stroke-width="1" opacity="0.3"/><line x1="0" y1="150" x2="400" y2="150" stroke="${wp.accent}" stroke-width="1" opacity="0.3"/>`;
+    } else if (wp.pattern === 'sakura') {
+      wpPat = `<circle cx="42" cy="74" r="5" fill="#fff" opacity="0.45"/><circle cx="355" cy="82" r="6" fill="#fff" opacity="0.45"/><circle cx="65" cy="145" r="4" fill="#ff85a1" opacity="0.45"/><circle cx="335" cy="148" r="5" fill="#ff85a1" opacity="0.45"/>`;
+    }
+
+    // Floor pattern overlay
+    let flPat = '';
+    if (fl.pattern === 'checker') {
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 10; c++) {
+          if ((r + c) % 2 === 0) flPat += `<rect x="${c * 40}" y="${300 + r * 40}" width="40" height="40" fill="${fl.c2}" opacity="0.45"/>`;
+        }
+      }
+    } else if (fl.pattern === 'grid') {
+      for (let y = 330; y < 540; y += 35) flPat += `<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="${fl.c2}" stroke-width="1.2" opacity="0.5"/>`;
+      for (let x = 40; x < 400; x += 40) flPat += `<line x1="${x}" y1="300" x2="${x}" y2="540" stroke="${fl.c2}" stroke-width="1.2" opacity="0.35"/>`;
+    } else {
+      for (let y = 345; y < 540; y += 45) flPat += `<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="${fl.c2}" stroke-width="2" opacity="0.55"/>`;
+    }
+
+    // Window scenery
+    let winScene = '';
+    if (wn.kind === 'alley') {
+      winScene = `<rect x="122" y="148" width="22" height="30" fill="rgba(20,16,24,0.45)"/><rect x="150" y="136" width="26" height="42" fill="rgba(20,16,24,0.45)"/><rect x="228" y="142" width="24" height="36" fill="rgba(20,16,24,0.45)"/><rect x="256" y="130" width="24" height="48" fill="rgba(20,16,24,0.45)"/>`;
+    } else if (wn.kind === 'sakura') {
+      winScene = `<circle cx="136" cy="90" r="24" fill="#ffafcc" opacity="0.85"/><circle cx="264" cy="86" r="26" fill="#ffc8dd" opacity="0.85"/><circle cx="176" cy="120" r="4" fill="#fff"/><circle cx="224" cy="140" r="4" fill="#fff"/>`;
+    } else if (wn.kind === 'seoul') {
+      winScene = `<rect x="124" y="122" width="26" height="56" fill="#1b263b"/><rect x="158" y="106" width="30" height="72" fill="#0d1b2a"/><rect x="220" y="116" width="28" height="62" fill="#1b263b"/><rect x="254" y="132" width="24" height="46" fill="#0d1b2a"/><rect x="196" y="84" width="8" height="94" fill="#415a77"/><circle cx="200" cy="82" r="4" fill="#ff006e"/><rect x="164" y="118" width="5" height="5" fill="#ffd166"/><rect x="174" y="132" width="5" height="5" fill="#ffd166"/><rect x="228" y="128" width="5" height="5" fill="#ffd166"/>`;
+    } else if (wn.kind === 'snow') {
+      winScene = `<circle cx="255" cy="82" r="14" fill="#fff3b0" opacity="0.9"/><circle cx="135" cy="95" r="2.5" fill="#fff"/><circle cx="165" cy="135" r="3" fill="#fff"/><circle cx="220" cy="108" r="2.5" fill="#fff"/><circle cx="268" cy="145" r="3" fill="#fff"/><path d="M108 165 Q160 152 210 165 T292 162 L292 180 L108 180 Z" fill="#e2e8f0"/>`;
+    } else if (wn.kind === 'ocean') {
+      winScene = `<circle cx="255" cy="84" r="14" fill="#ffd166"/><rect x="108" y="136" width="184" height="44" fill="#0077b6"/><path d="M116 148 Q134 143 152 148 T188 148" fill="none" stroke="#90e0ef" stroke-width="2"/><path d="M214 162 Q232 157 250 162 T284 162" fill="none" stroke="#90e0ef" stroke-width="2"/>`;
+    } else if (wn.kind === 'cyber') {
+      winScene = `<rect x="120" y="112" width="28" height="66" fill="#240046" stroke="#ff006e" stroke-width="1.5"/><rect x="156" y="96" width="32" height="82" fill="#10002b" stroke="#00f5d4" stroke-width="1.5"/><rect x="218" y="108" width="34" height="70" fill="#240046" stroke="#f72585" stroke-width="1.5"/><circle cx="200" cy="82" r="12" fill="#ff006e" opacity="0.7"/>`;
+    }
+
+    // Ambient particles
+    let ambHtml = '';
+    if (state.ambientParticle !== 'none') {
+      const pType = state.ambientParticle;
+      const coords = [[55, 60, 0], [140, 110, 1.2], [230, 80, 2.4], [330, 130, 0.7], [95, 220, 1.8], [290, 240, 3.1]];
+      coords.forEach(([px, py, del]) => {
+        if (pType === 'sparkle') {
+          ambHtml += `<circle class="anim-twinkle" cx="${px}" cy="${py}" r="3.5" fill="#fff3b0" style="animation-delay:${del}s;"/>`;
+        } else if (pType === 'sakura') {
+          ambHtml += `<ellipse class="anim-fall" cx="${px}" cy="10" rx="5" ry="3" fill="#ffafcc" style="animation-delay:${del}s;"/>`;
+        } else if (pType === 'snow') {
+          ambHtml += `<circle class="anim-fall" cx="${px}" cy="10" r="3.2" fill="#ffffff" style="animation-delay:${del}s;"/>`;
+        } else if (pType === 'ember') {
+          ambHtml += `<circle class="anim-fall" cx="${px}" cy="10" r="3" fill="#ff006e" style="animation-delay:${del}s;"/>`;
+        }
+      });
+    }
 
     let itemsHtml = '';
     DECOR_SLOTS.forEach(sl => {
@@ -1291,36 +1500,35 @@
     svgEl.innerHTML = `
       <defs>
         <linearGradient id="sky_${uid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${mood.skyTop}"/>
-          <stop offset="100%" stop-color="${mood.skyBot}"/>
+          <stop offset="0%" stop-color="${wn.skyTop}"/>
+          <stop offset="100%" stop-color="${wn.skyBot}"/>
         </linearGradient>
       </defs>
-      <!-- Upper Warm Wood Wall -->
-      <rect x="0" y="0" width="400" height="270" fill="#593c2c"/>
+      <!-- Upper Wall -->
+      <rect x="0" y="0" width="400" height="270" fill="${wp.top}"/>
+      ${wpPat}
       <!-- Ceiling Beams -->
-      <rect x="0" y="0" width="400" height="18" fill="#332016"/>
-      <rect x="0" y="18" width="400" height="6" fill="#24160f"/>
+      <rect x="0" y="0" width="400" height="18" fill="${wp.accent}"/>
+      <rect x="0" y="18" width="400" height="6" fill="rgba(0,0,0,0.28)"/>
       <!-- Panoramic Window -->
       <rect x="108" y="54" width="184" height="126" rx="8" fill="url(#sky_${uid})" stroke="#2a1911" stroke-width="6"/>
-      <rect x="122" y="148" width="22" height="30" fill="rgba(20,16,24,0.45)"/>
-      <rect x="150" y="136" width="26" height="42" fill="rgba(20,16,24,0.45)"/>
-      <rect x="228" y="142" width="24" height="36" fill="rgba(20,16,24,0.45)"/>
-      <rect x="256" y="130" width="24" height="48" fill="rgba(20,16,24,0.45)"/>
+      ${winScene}
       <line x1="200" y1="54" x2="200" y2="180" stroke="#2a1911" stroke-width="5"/>
       <line x1="108" y1="118" x2="292" y2="118" stroke="#2a1911" stroke-width="4"/>
       <!-- Wainscoting Lower Wall -->
-      <rect x="0" y="210" width="400" height="90" fill="#3f291e"/>
-      <line x1="0" y1="210" x2="400" y2="210" stroke="#24160f" stroke-width="4"/>
-      <!-- Tiled Wood Floor -->
-      <rect x="0" y="300" width="400" height="240" fill="#6f4b34"/>
-      <line x1="0" y1="350" x2="400" y2="350" stroke="rgba(0,0,0,0.16)" stroke-width="2"/>
-      <line x1="0" y1="410" x2="400" y2="410" stroke="rgba(0,0,0,0.16)" stroke-width="2"/>
-      <line x1="0" y1="470" x2="400" y2="470" stroke="rgba(0,0,0,0.16)" stroke-width="2"/>
+      <rect x="0" y="210" width="400" height="90" fill="${wp.bot}"/>
+      <line x1="0" y1="210" x2="400" y2="210" stroke="${wp.accent}" stroke-width="4"/>
+      <!-- Floor -->
+      <rect x="0" y="300" width="400" height="240" fill="${fl.c1}"/>
+      ${flPat}
       <!-- Griddle Counter Bar -->
-      <rect x="16" y="286" width="368" height="44" rx="8" fill="#3a261b" stroke="#1e130c" stroke-width="3.5"/>
+      <rect x="16" y="286" width="368" height="44" rx="8" fill="${cn.body}" stroke="${cn.trim}" stroke-width="3.5"/>
+      <rect x="18" y="286" width="364" height="9" rx="4" fill="${cn.top}"/>
       <rect x="128" y="282" width="144" height="12" rx="4" fill="#8d99ae" stroke="#2b2d42" stroke-width="2"/>
       <!-- Placed Furniture -->
       ${itemsHtml}
+      <!-- Ambient Particles -->
+      <g pointer-events="none">${ambHtml}</g>
       <!-- Mood Lighting Filter -->
       <rect x="0" y="0" width="400" height="540" fill="${mood.tint}" pointer-events="none"/>
     `;
@@ -1988,8 +2196,8 @@
     if (cook.shake > 0) cook.shake = Math.max(0, cook.shake - dt);
     if (cook.flambeTimer > 0) cook.flambeTimer = Math.max(0, cook.flambeTimer - dt);
 
-    // Heat rates: 약불 5.5, 중불 10.0, 강불 15.5
-    const rates = [0, 5.5, 10.0, 15.5];
+    // Heat rates HALVED (2x longer cooking time for deeper strategy): 약불 2.75, 중불 5.0, 강불 7.75
+    const rates = [0, 2.75, 5.0, 7.75];
     const baseRate = rates[cook.heat] * (cook.lidOn ? 1.15 : 1.0);
     // Convection warms top face gently (~18%, or ~55% under lid!)
     const topConv = cook.lidOn ? 0.55 : 0.18;
@@ -2728,14 +2936,20 @@
     const totalScore = Math.round(cookScore * 0.35 + baseScore * 0.20 + topScore * 0.22 + finScore * 0.23);
     const stars = totalScore >= 88 ? 5 : totalScore >= 76 ? 4 : totalScore >= 62 ? 3 : totalScore >= 46 ? 2 : 1;
 
+    // Strict Quality-Based Payout Multiplier (Huge gap between sloppy vs perfect!)
+    const payMultByStar = [0, 0.25, 0.50, 0.80, 1.25, 1.75];
+    const qualityMult = payMultByStar[stars] || 0.25;
+
     const stats = getDecorStats();
     const evTipMult = session.activeEvent ? session.activeEvent.tipMult : 1;
     const vipMult = order.isVip ? 2.0 : 1.0;
     if (stars >= 4) session.feverStreak += 1;
     else session.feverStreak = 0;
     const feverMult = session.feverStreak >= 3 ? 2.0 : 1.0;
-    const basePay = order.price;
-    let tipPay = stars >= 3 ? Math.round(2500 * (totalScore / 100) * stats.tipMult * evTipMult * vipMult * feverMult) : 0;
+
+    const basePay = Math.round(order.price * qualityMult);
+    const tipBase = stars === 5 ? 0.35 : stars === 4 ? 0.20 : stars === 3 ? 0.08 : 0;
+    let tipPay = tipBase > 0 ? Math.round(order.price * tipBase * stats.tipMult * evTipMult * vipMult * feverMult) : 0;
     let bonusPay = (stars === 5 && session.activeEvent && session.activeEvent.fiveStarBonus) ? session.activeEvent.fiveStarBonus : 0;
 
     state.gold += basePay + tipPay + bonusPay;
@@ -2746,11 +2960,11 @@
 
     if (stars >= 4) AudioFX.coin(); else AudioFX.pop();
 
-    // Render Evaluation Modal
+    // Render Evaluation Modal with Transparent Receipt Breakdown
     document.getElementById('eval-stars-head').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
     const rows = [
       { title: '🔥 익힘 상태', score: cookScore, msg: cookMsg },
-      { title: '🫙 기름 & 기초', score: baseScore, msg: baseMsg },
+      { title: '🫙 기름 & 순서', score: baseScore, msg: baseMsg },
       { title: '🥗 토핑 & 분포', score: topScore, msg: topMsg },
       { title: '✨ 요청 & 마무리', score: finScore, msg: finMsg }
     ];
@@ -2768,9 +2982,19 @@
           <div class="eval-msg">${r.msg}</div>
         </div>`;
       }).join('')}
-      <div class="settle-row">
-        <span>💰 획득 수익</span>
-        <span style="color:#267a48;">+${basePay.toLocaleString()}원 (팁 +${tipPay.toLocaleString()}원${bonusPay ? ` · 보너스 +${bonusPay.toLocaleString()}원` : ''})</span>
+      <div class="settle-row" style="flex-direction:column;gap:3px;">
+        <div style="display:flex;justify-content:space-between;width:100%;">
+          <span>🧾 기본가 × 완성도(${Math.round(qualityMult * 100)}%)</span>
+          <span>${order.price.toLocaleString()} × ${qualityMult.toFixed(2)} = <b>${basePay.toLocaleString()}원</b></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;width:100%;font-size:11.5px;color:#5f4c3f;">
+          <span>✨ 팁 (인테리어${order.isVip ? '/VIP' : ''}${feverMult > 1 ? '/피버' : ''})</span>
+          <span style="color:#267a48;">+${tipPay.toLocaleString()}원${bonusPay ? ` · 보너스 +${bonusPay.toLocaleString()}원` : ''}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;width:100%;border-top:1px dashed #d6c3a5;padding-top:4px;margin-top:2px;color:#267a48;">
+          <span>💰 최종 획득 수익</span>
+          <span><b>+${(basePay + tipPay + bonusPay).toLocaleString()}원</b></span>
+        </div>
       </div>
     `;
 
@@ -2844,49 +3068,103 @@
     const stats = getDecorStats();
 
     if (session.mgmtTab === 'interior') {
-      const slotChips = DECOR_SLOTS.map(sl => {
-        const has = !!state.placed[sl.id];
-        return `<button class="chip ${session.selectedSlot === sl.id ? 'active' : ''}" data-slot="${sl.id}">${sl.name}${has ? '●' : ''}</button>`;
-      }).join('');
+      const subTabs = [
+        ['slots', '🪑 가구 배치'],
+        ['wallfloor', '🧱 벽지·바닥'],
+        ['window', '🪟 창밖 풍경'],
+        ['counterlight', '💡 카운터·조명'],
+        ['particles', '✨ 파티클']
+      ].map(([k, lbl]) => `<button class="chip ${session.interiorSubTab === k ? 'active' : ''}" data-isub="${k}">${lbl}</button>`).join('');
 
-      const moodChips = MOOD_LIGHTS.map(m => {
-        const owned = state.ownedMoods.includes(m.id);
-        const active = state.activeMood === m.id;
-        return `<button class="chip ${active ? 'active' : ''}" data-mood="${m.id}">${m.name}${owned ? '' : ` (${m.cost / 1000}천)`}</button>`;
-      }).join('');
-
-      const ownedCards = state.ownedFurniture.map(fid => {
-        const f = FURNITURE.find(x => x.id === fid);
-        if (!f) return '';
-        const placedHere = state.placed[session.selectedSlot] === f.id;
-        return `<div class="item-card ${placedHere ? 'owned' : ''}">
-          <div class="item-top">
-            <div class="item-thumb"><svg viewBox="-26 -26 52 52" width="38" height="38">${buildFurnitureNode(f, 0, 2, 0.9, false)}</svg></div>
-            <div><div class="item-name">${f.name}</div><div class="item-meta">[${f.theme}] 매력 +${f.charm}</div></div>
+      let subContent = '';
+      if (session.interiorSubTab === 'slots') {
+        const slotChips = DECOR_SLOTS.map(sl => {
+          const has = !!state.placed[sl.id];
+          return `<button class="chip ${session.selectedSlot === sl.id ? 'active' : ''}" data-slot="${sl.id}">${sl.name}${has ? '●' : ''}</button>`;
+        }).join('');
+        const ownedCards = state.ownedFurniture.map(fid => {
+          const f = FURNITURE.find(x => x.id === fid);
+          if (!f) return '';
+          const placedHere = state.placed[session.selectedSlot] === f.id;
+          return `<div class="item-card ${placedHere ? 'owned' : ''}">
+            <div class="item-top">
+              <div class="item-thumb"><svg viewBox="-26 -26 52 52" width="38" height="38">${buildFurnitureNode(f, 0, 2, 0.9, false)}</svg></div>
+              <div><div class="item-name">${f.name}</div><div class="item-meta">[${f.theme}] 매력 +${f.charm}</div></div>
+            </div>
+            <button class="hud-btn ${placedHere ? 'green' : 'primary'}" data-place-fid="${f.id}" style="width:100%;">
+              ${placedHere ? '✅ 현재 자리 배치됨' : '📍 이 자리에 배치'}
+            </button>
+          </div>`;
+        }).join('');
+        subContent = `
+          <div class="sec-title">
+            <span>📍 배치 슬롯 선택 (16곳)</span>
+            <div class="hud-group">
+              <button class="hud-btn" data-action="clear-slot" style="font-size:10px;padding:3px 7px;">🧹 비우기</button>
+              <button class="hud-btn primary" data-action="auto-place" style="font-size:10px;padding:3px 7px;">✨ 자동배치</button>
+            </div>
           </div>
-          <button class="hud-btn ${placedHere ? 'green' : 'primary'}" data-place-fid="${f.id}" style="width:100%;">
-            ${placedHere ? '✅ 현재 자리 배치됨' : '📍 이 자리에 배치'}
-          </button>
-        </div>`;
-      }).join('');
+          <div class="chip-row">${slotChips}</div>
+          <div class="sec-title"><span>📦 보유 가구 배치 (${state.ownedFurniture.length}개)</span></div>
+          <div class="card-grid">${ownedCards}</div>
+        `;
+      } else if (session.interiorSubTab === 'wallfloor') {
+        const wpChips = WALLPAPERS.map(w => {
+          const owned = state.ownedWallpapers.includes(w.id);
+          return `<button class="chip ${state.wallpaper === w.id ? 'active' : ''}" data-wp="${w.id}">${w.name}${owned ? '' : ` (${w.cost / 1000}천)`}</button>`;
+        }).join('');
+        const flChips = FLOORS.map(f => {
+          const owned = state.ownedFloors.includes(f.id);
+          return `<button class="chip ${state.floor === f.id ? 'active' : ''}" data-fl="${f.id}">${f.name}${owned ? '' : ` (${f.cost / 1000}천)`}</button>`;
+        }).join('');
+        subContent = `
+          <div class="sec-title"><span>🧱 벽지 선택 (8종)</span></div>
+          <div class="chip-row">${wpChips}</div>
+          <div class="sec-title"><span>🪵 바닥재 선택 (8종)</span></div>
+          <div class="chip-row">${flChips}</div>
+        `;
+      } else if (session.interiorSubTab === 'window') {
+        const winChips = WINDOW_VIEWS.map(w => {
+          const owned = state.ownedWindows.includes(w.id);
+          return `<button class="chip ${state.windowView === w.id ? 'active' : ''}" data-win="${w.id}">${w.name}${owned ? '' : ` (${w.cost / 1000}천)`}</button>`;
+        }).join('');
+        subContent = `
+          <div class="sec-title"><span>🪟 창밖 풍경 선택 (6종)</span></div>
+          <div class="chip-row">${winChips}</div>
+        `;
+      } else if (session.interiorSubTab === 'counterlight') {
+        const cntChips = COUNTER_SKINS.map(c => {
+          const owned = state.ownedCounters.includes(c.id);
+          return `<button class="chip ${state.counterSkin === c.id ? 'active' : ''}" data-cnt="${c.id}">${c.name}${owned ? '' : ` (${c.cost / 1000}천)`}</button>`;
+        }).join('');
+        const moodChips = MOOD_LIGHTS.map(m => {
+          const owned = state.ownedMoods.includes(m.id);
+          return `<button class="chip ${state.activeMood === m.id ? 'active' : ''}" data-mood="${m.id}">${m.name}${owned ? '' : ` (${m.cost / 1000}천)`}</button>`;
+        }).join('');
+        subContent = `
+          <div class="sec-title"><span>🍽️ 카운터 스킨 (6종)</span></div>
+          <div class="chip-row">${cntChips}</div>
+          <div class="sec-title"><span>💡 조명 무드 필터 (6종)</span></div>
+          <div class="chip-row">${moodChips}</div>
+        `;
+      } else if (session.interiorSubTab === 'particles') {
+        const partChips = AMBIENT_PARTICLES.map(p => {
+          const owned = state.ownedParticles.includes(p.id);
+          return `<button class="chip ${state.ambientParticle === p.id ? 'active' : ''}" data-part="${p.id}">${p.name}${owned ? '' : ` (${p.cost / 1000}천)`}</button>`;
+        }).join('');
+        subContent = `
+          <div class="sec-title"><span>✨ 매장 분위기 파티클 (5종)</span></div>
+          <div class="chip-row">${partChips}</div>
+        `;
+      }
 
       body.innerHTML = `
         <div class="preview-box"><svg id="mgmt-preview-svg" viewBox="0 0 400 540" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;"></svg></div>
         <div class="sec-title"><span>✨ 매력도 ${stats.totalCharm} (세트 +${stats.setBonus})</span><span style="color:#8ff0b0;">VIP ${Math.round(stats.vipRate * 100)}% · 팁 x${stats.tipMult.toFixed(2)}</span></div>
-        <div class="sec-title"><span>💡 조명 무드 필터 (5종)</span></div>
-        <div class="chip-row">${moodChips}</div>
-        <div class="sec-title">
-          <span>📍 배치 슬롯 선택 (16곳)</span>
-          <div class="hud-group">
-            <button class="hud-btn" data-action="clear-slot" style="font-size:10px;padding:3px 7px;">🧹 비우기</button>
-            <button class="hud-btn primary" data-action="auto-place" style="font-size:10px;padding:3px 7px;">✨ 자동배치</button>
-          </div>
-        </div>
-        <div class="chip-row">${slotChips}</div>
-        <div class="sec-title"><span>📦 보유 가구 배치 (${state.ownedFurniture.length}개)</span></div>
-        <div class="card-grid">${ownedCards}</div>
+        <div class="chip-row">${subTabs}</div>
+        ${subContent}
       `;
-      renderShopSVG(document.getElementById('mgmt-preview-svg'), { showSlots: true, clickable: false });
+      renderShopSVG(document.getElementById('mgmt-preview-svg'), { showSlots: session.interiorSubTab === 'slots', clickable: false });
     } else if (session.mgmtTab === 'furniture') {
       const themeChips = THEMES.map(th => `<button class="chip ${session.selectedTheme === th ? 'active' : ''}" data-theme="${th}">${th}</button>`).join('');
       const list = FURNITURE.filter(f => session.selectedTheme === '전체' || f.theme === session.selectedTheme);
@@ -2904,7 +3182,7 @@
         </div>`;
       }).join('');
       body.innerHTML = `
-        <div class="sec-title"><span>🛋 테마별 가구 상점 (48종)</span><span>보유 ${state.ownedFurniture.length}/48</span></div>
+        <div class="sec-title"><span>🛋 테마별 가구 상점 (${FURNITURE.length}종)</span><span>보유 ${state.ownedFurniture.length}/${FURNITURE.length}</span></div>
         <div class="chip-row">${themeChips}</div>
         <div class="card-grid">${cards}</div>
       `;
@@ -3094,8 +3372,66 @@
   });
 
   document.getElementById('mgmt-body').addEventListener('click', e => {
+    const isubBtn = e.target.closest('[data-isub]');
+    if (isubBtn) { session.interiorSubTab = isubBtn.dataset.isub; renderMgmt(); return; }
+
     const slotBtn = e.target.closest('[data-slot]');
     if (slotBtn) { session.selectedSlot = slotBtn.dataset.slot; renderMgmt(); return; }
+
+    const wpBtn = e.target.closest('[data-wp]');
+    if (wpBtn) {
+      const w = WALLPAPERS.find(x => x.id === wpBtn.dataset.wp);
+      if (!w) return;
+      if (!state.ownedWallpapers.includes(w.id)) {
+        if (state.gold < w.cost) { showToast('⚠️ 보유 자금이 부족합니다!'); return; }
+        state.gold -= w.cost; state.ownedWallpapers.push(w.id); AudioFX.coin();
+      }
+      state.wallpaper = w.id; saveState(); updateHUD(); renderMgmt(); return;
+    }
+
+    const flBtn = e.target.closest('[data-fl]');
+    if (flBtn) {
+      const f = FLOORS.find(x => x.id === flBtn.dataset.fl);
+      if (!f) return;
+      if (!state.ownedFloors.includes(f.id)) {
+        if (state.gold < f.cost) { showToast('⚠️ 보유 자금이 부족합니다!'); return; }
+        state.gold -= f.cost; state.ownedFloors.push(f.id); AudioFX.coin();
+      }
+      state.floor = f.id; saveState(); updateHUD(); renderMgmt(); return;
+    }
+
+    const winBtn = e.target.closest('[data-win]');
+    if (winBtn) {
+      const w = WINDOW_VIEWS.find(x => x.id === winBtn.dataset.win);
+      if (!w) return;
+      if (!state.ownedWindows.includes(w.id)) {
+        if (state.gold < w.cost) { showToast('⚠️ 보유 자금이 부족합니다!'); return; }
+        state.gold -= w.cost; state.ownedWindows.push(w.id); AudioFX.coin();
+      }
+      state.windowView = w.id; saveState(); updateHUD(); renderMgmt(); return;
+    }
+
+    const cntBtn = e.target.closest('[data-cnt]');
+    if (cntBtn) {
+      const c = COUNTER_SKINS.find(x => x.id === cntBtn.dataset.cnt);
+      if (!c) return;
+      if (!state.ownedCounters.includes(c.id)) {
+        if (state.gold < c.cost) { showToast('⚠️ 보유 자금이 부족합니다!'); return; }
+        state.gold -= c.cost; state.ownedCounters.push(c.id); AudioFX.coin();
+      }
+      state.counterSkin = c.id; saveState(); updateHUD(); renderMgmt(); return;
+    }
+
+    const partBtn = e.target.closest('[data-part]');
+    if (partBtn) {
+      const p = AMBIENT_PARTICLES.find(x => x.id === partBtn.dataset.part);
+      if (!p) return;
+      if (!state.ownedParticles.includes(p.id)) {
+        if (state.gold < p.cost) { showToast('⚠️ 보유 자금이 부족합니다!'); return; }
+        state.gold -= p.cost; state.ownedParticles.push(p.id); AudioFX.coin();
+      }
+      state.ambientParticle = p.id; saveState(); updateHUD(); renderMgmt(); return;
+    }
 
     const moodBtn = e.target.closest('[data-mood]');
     if (moodBtn) {
