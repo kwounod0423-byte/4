@@ -392,6 +392,18 @@
   }
   .tray-lbl { font-size: 10.5px; font-weight: 800; color: #f7ead7; text-align: center; line-height: 1.15; }
   .tray-sub { font-size: 9px; color: #c7b09c; font-weight: 700; }
+  .spd {
+    display: inline-block;
+    font-size: 8.5px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 999px;
+    margin-top: 1px;
+    line-height: 1.25;
+  }
+  .spd.slow { background: rgba(180, 110, 40, 0.35); border: 1px solid #d48c46; color: #ffd8a8; }
+  .spd.med  { background: rgba(232, 111, 56, 0.32); border: 1px solid #f08c42; color: #ffe3c2; }
+  .spd.fast { background: rgba(224, 79, 79, 0.35); border: 1px solid #ff6b6b; color: #ffd4d4; }
 
   /* MANAGEMENT SCREEN */
   .mgmt-tabs {
@@ -804,7 +816,24 @@
   /* =========================================================================
      1. CONSTANTS: 46 RECIPES (6 STYLES), 48 FURNITURE (8 THEMES), 16 SLOTS
      ========================================================================= */
-  const SAVE_KEY = 'iron_roll_v9_stable';
+  const SAVE_KEY = 'iron_roll_v10_stable';
+
+  // Ingredient Cooking Speed Tiers (🐢느림 0.65x, 🔥보통 1.15x, ⚡빠름 2.05x)
+  const SPEED_META = {
+    slow: { mult: 0.65, badge: '🐢느림', cls: 'slow' },
+    med:  { mult: 1.15, badge: '🔥보통', cls: 'med' },
+    fast: { mult: 2.05, badge: '⚡빠름', cls: 'fast' }
+  };
+
+  function getKindSpeedTier(kind) {
+    if (['pork', 'steak', 'galbi', 'beef', 'chicken', 'abalone'].includes(kind)) return 'slow';
+    if (['garlic', 'scallion', 'sprout', 'chili', 'roe', 'cheese', 'truffle', 'butter'].includes(kind)) return 'fast';
+    return 'med'; // kimchi, squid, shrimp, cabbage, mushroom, rice, noodle, batter, egg
+  }
+
+  function isFattyMeatKind(kind) {
+    return ['pork', 'galbi', 'beef'].includes(kind);
+  }
 
   // 6 Cooking Styles: eggroll, stirfry, okonomiyaki, steak, friedrice, noodle
   const RECIPES = [
@@ -988,11 +1017,11 @@
   ];
 
   const TUTORIAL_SLIDES = [
-    { title: '1. 3분 영업 & 매일 월세 2만원!', desc: '하루 영업 시간은 실시간 <b>3분(03:00)</b>입니다.<br/>영업이 끝나면 <b>매일 월세 20,000원</b>이 정산되며, 3일마다 특별 이벤트가 찾아옵니다!' },
-    { title: '2. 주문 수락 & 손님 맞춤 요청', desc: '홀에서 손님의 <b>주문 메뉴</b>와 <b>맞춤 요청사항</b>(바짝/덜 익힘, 재료 듬뿍/적게, 특정 재료 빼기)을 확인하고 바로 조리를 시작하세요!' },
-    { title: '3. 게이지 없는 리얼 감각 조리!', desc: '익힘 게이지는 없습니다! <b>뒤집기 전까지는 윗면만 보이고 아랫면은 숨겨져</b> 있어요. 연기 색깔과 지글지글 소리를 보고 제때 뒤집거나 말아주세요!' },
-    { title: '4. 46종 레시피 연구 & 해금', desc: '계란말이·철판볶음·오코노미야끼·스테이크·볶음밥·야끼소바 등 <b>총 46종의 철판 요리</b>를 해금해 가게 매출을 키워보세요!' },
-    { title: '5. 16슬롯 가게 꾸미기 & VIP 팁', desc: '마감 후 <b>8개 테마 48종 가구</b>를 16곳에 배치하고 <b>조명 무드</b>를 바꿔 매력도를 높이면 👑 VIP 손님과 팁이 쑥쑥 올라갑니다!' }
+    { title: '1. 주문 수락 & 손님 맞춤 요청', desc: '홀에서 손님의 <b>주문 메뉴</b>와 <b>맞춤 요청사항</b>(바짝/덜 익힘, 재료 듬뿍/적게, 특정 재료 빼기)을 확인하고 바로 조리를 시작하세요!' },
+    { title: '2. 기름 넉넉히! 마른 철판은 빨리 타요', desc: '기름양이 30% 더 넉넉해졌어요! <b>기름칠이 안 된 마른 철판</b> 위에 재료를 올리면 <b>2.4배 빠르게 타버리니</b> 황금 식용유를 고르게 둘러주세요.' },
+    { title: '3. 재료별 익힘 속도 & 고기 기름 내기', desc: '재료마다 <b>🐢느림 → 🔥보통 → ⚡빠름</b> 속도가 다릅니다! 삼겹살(🐢느림)을 먼저 구워 <b>고기 기름을 충분히 낸 뒤</b> 김치(🔥보통)·마늘(⚡빠름)을 넣어야 타지 않고 풍미가 살아나요!' },
+    { title: '4. 게이지 없는 리얼 감각 조리!', desc: '익힘 게이지는 없습니다! <b>뒤집기 전까지는 아랫면이 숨겨져</b> 있어요. 지글지글 소리(기름 소리 vs 마른 타닥 소리)와 연기 색깔을 보고 제때 뒤집어주세요.' },
+    { title: '5. 3분 영업·월세·인테리어 & 3일 이벤트', desc: '하루 3분 영업 후 <b>월세 20,000원</b>을 정산하고, <b>8개 테마 48종 가구</b>로 가게를 꾸며 VIP 손님과 팁을 늘려보세요! 3일마다 특별 이벤트도 찾아옵니다.' }
   ];
 
   /* =========================================================================
@@ -1104,12 +1133,14 @@
         this.ready = true;
       } catch (e) {}
     },
-    setSizzle(level, lidClosed) {
+    setSizzle(level, lidClosed, dryRatio) {
       if (!this.ready || !this.ctx || !this.sizzleGain) return;
       try {
         const now = this.ctx.currentTime;
-        const g = this.enabled ? Math.max(0.0001, Math.min(0.12, level * 0.09)) : 0.0001;
-        const f = lidClosed ? 720 : (1600 + level * 2200);
+        const dry = Math.max(0, Math.min(1, dryRatio || 0));
+        const g = this.enabled ? Math.max(0.0001, Math.min(0.13, level * (0.085 + dry * 0.035))) : 0.0001;
+        // Dry spots produce a sharper, higher-pitched scorching crackle
+        const f = lidClosed ? 720 : (1600 + level * 2000 + dry * 1700);
         this.sizzleGain.gain.setTargetAtTime(g, now, 0.08);
         this.sizzleFilter.frequency.setTargetAtTime(f, now, 0.08);
       } catch (e) {}
@@ -1155,6 +1186,7 @@
     dayTips: 0,
     dayOrders: 0,
     dayVips: 0,
+    feverStreak: 0,
     currentOrder: null,
     mgmtTab: 'interior',
     selectedSlot: 'wall_l1',
@@ -1448,6 +1480,12 @@
       flambeTimer: 0,
       stirCount: 0,
       flipCount: 0,
+      // Oil & Fat-Rendering Synergy Tracking
+      dryScorchCount: 0,
+      renderedFatCount: 0,
+      fatSynergyChecked: false,
+      fatSynergyBonus: false,
+      fatSynergyMissed: false,
       // Particles & Floating texts
       particles: [],
       floats: [],
@@ -1461,19 +1499,19 @@
     const s = recipe.style;
     if (s === 'eggroll') {
       return [
-        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
-        { id: 'batter', svg: buildToolSVG('egg'), lbl: recipe.mainLabel, sub: '자유붓기' },
-        { id: 'top1', svg: buildToolSVG(recipe.top1Kind || 'roe', recipe.top1Color), lbl: recipe.top1Label, sub: '토핑' },
-        { id: 'top2', svg: buildToolSVG(recipe.top2Kind || 'cheese', recipe.top2Color), lbl: recipe.top2Label, sub: '서브토핑' },
+        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '기름칠' },
+        { id: 'batter', svg: buildToolSVG('egg'), lbl: recipe.mainLabel, sub: '반죽', speed: 'med' },
+        { id: 'top1', svg: buildToolSVG(recipe.top1Kind || 'roe', recipe.top1Color), lbl: recipe.top1Label, sub: '토핑', speed: getKindSpeedTier(recipe.top1Kind || 'roe') },
+        { id: 'top2', svg: buildToolSVG(recipe.top2Kind || 'cheese', recipe.top2Color), lbl: recipe.top2Label, sub: '토핑', speed: getKindSpeedTier(recipe.top2Kind || 'cheese') },
         { id: 'roll', svg: buildToolSVG('roll'), lbl: '말기 뒤집개', sub: '우→좌 3단' },
-        { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '드래그' }
+        { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '소스' }
       ];
     }
     if (s === 'stirfry') {
       return [
-        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
-        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'pork'), lbl: recipe.mainLabel, sub: '주재료' },
-        { id: 'sub', svg: buildToolSVG(recipe.subKind || 'kimchi'), lbl: recipe.subLabel, sub: '부재료' },
+        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '기름칠' },
+        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'pork'), lbl: recipe.mainLabel, sub: '주재료', speed: getKindSpeedTier(recipe.mainKind || 'pork') },
+        { id: 'sub', svg: buildToolSVG(recipe.subKind || 'kimchi'), lbl: recipe.subLabel, sub: '부재료', speed: getKindSpeedTier(recipe.subKind || 'kimchi') },
         { id: 'stir', svg: buildToolSVG('stir'), lbl: '볶기 주걱', sub: '뒤집기/볶기' },
         { id: 'lid', svg: buildToolSVG('lid'), lbl: '뚜껑', sub: '덮기/열기' },
         { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '양념' }
@@ -1481,41 +1519,41 @@
     }
     if (s === 'okonomiyaki') {
       return [
-        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
-        { id: 'batter', svg: buildToolSVG('batter'), lbl: recipe.mainLabel, sub: '모양그리기' },
-        { id: 'top1', svg: buildToolSVG(recipe.top1Kind || 'shrimp', recipe.top1Color), lbl: recipe.top1Label, sub: '주토핑' },
-        { id: 'top2', svg: buildToolSVG(recipe.top2Kind || 'pork', recipe.top2Color), lbl: recipe.top2Label, sub: '서브토핑' },
+        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '기름칠' },
+        { id: 'batter', svg: buildToolSVG('batter'), lbl: recipe.mainLabel, sub: '반죽', speed: 'med' },
+        { id: 'top1', svg: buildToolSVG(recipe.top1Kind || 'shrimp', recipe.top1Color), lbl: recipe.top1Label, sub: '토핑', speed: getKindSpeedTier(recipe.top1Kind || 'shrimp') },
+        { id: 'top2', svg: buildToolSVG(recipe.top2Kind || 'pork', recipe.top2Color), lbl: recipe.top2Label, sub: '토핑', speed: getKindSpeedTier(recipe.top2Kind || 'pork') },
         { id: 'flip', svg: buildToolSVG('flip'), lbl: '뒤집기 뒤집개', sub: '양면굽기' },
-        { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '소스·가쓰오' }
+        { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '소스' }
       ];
     }
     if (s === 'steak') {
       return [
-        { id: 'oil', svg: buildToolSVG('butter'), lbl: '버터·오일', sub: '드래그' },
-        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'steak'), lbl: recipe.mainLabel, sub: '주재료' },
-        { id: 'sub', svg: buildToolSVG(recipe.subKind || 'garlic'), lbl: recipe.subLabel, sub: '가니쉬' },
+        { id: 'oil', svg: buildToolSVG('butter'), lbl: '버터·오일', sub: '기름칠' },
+        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'steak'), lbl: recipe.mainLabel, sub: '주재료', speed: getKindSpeedTier(recipe.mainKind || 'steak') },
+        { id: 'sub', svg: buildToolSVG(recipe.subKind || 'garlic'), lbl: recipe.subLabel, sub: '가니쉬', speed: getKindSpeedTier(recipe.subKind || 'garlic') },
         { id: 'flip', svg: buildToolSVG('flip'), lbl: '뒤집기 집게', sub: '양면시어링' },
-        { id: 'flambe', svg: buildToolSVG('flambe'), lbl: '와인 플람베', sub: '푸른불꽃' },
+        { id: 'flambe', svg: buildToolSVG('flambe'), lbl: '와인 플람베', sub: '불쇼' },
         { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '소스' }
       ];
     }
     if (s === 'friedrice') {
       return [
-        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
-        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'chicken'), lbl: recipe.mainLabel, sub: '주재료' },
-        { id: 'rice', svg: buildToolSVG('rice', recipe.riceColor), lbl: '공깃밥', sub: '드래그펴기' },
-        { id: 'stir', svg: buildToolSVG('stir'), lbl: '볶기/펴기', sub: '누룽지' },
-        { id: 'top', svg: buildToolSVG(recipe.topKind || 'cheese', recipe.topColor), lbl: recipe.topLabel, sub: '토핑' },
+        { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '기름칠' },
+        { id: 'main', svg: buildToolSVG(recipe.mainKind || 'chicken'), lbl: recipe.mainLabel, sub: '주재료', speed: getKindSpeedTier(recipe.mainKind || 'chicken') },
+        { id: 'rice', svg: buildToolSVG('rice', recipe.riceColor), lbl: '공깃밥', sub: '누룽지', speed: 'med' },
+        { id: 'stir', svg: buildToolSVG('stir'), lbl: '볶기/펴기', sub: '도구' },
+        { id: 'top', svg: buildToolSVG(recipe.topKind || 'cheese', recipe.topColor), lbl: recipe.topLabel, sub: '토핑', speed: getKindSpeedTier(recipe.topKind || 'cheese') },
         { id: 'lid', svg: buildToolSVG('lid'), lbl: '뚜껑', sub: '치즈녹이기' }
       ];
     }
     // noodle
     return [
-      { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '드래그' },
-      { id: 'main', svg: buildToolSVG('noodle'), lbl: recipe.mainLabel, sub: '면 투입' },
-      { id: 'sub', svg: buildToolSVG(recipe.subKind || 'sprout'), lbl: recipe.subLabel, sub: '고명·야채' },
+      { id: 'oil', svg: buildToolSVG('oil'), lbl: '식용유', sub: '기름칠' },
+      { id: 'main', svg: buildToolSVG('noodle'), lbl: recipe.mainLabel, sub: '면', speed: 'med' },
+      { id: 'sub', svg: buildToolSVG(recipe.subKind || 'sprout'), lbl: recipe.subLabel, sub: '고명', speed: getKindSpeedTier(recipe.subKind || 'sprout') },
       { id: 'wok', svg: buildToolSVG('wok'), lbl: '웍질 뒤집기', sub: '공중코팅' },
-      { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '특제소스' },
+      { id: 'sauce', svg: buildToolSVG('sauce', recipe.sauceColor), lbl: recipe.sauceLabel, sub: '소스' },
       { id: 'eggfinish', svg: buildToolSVG('eggfinish'), lbl: '반숙란 올림', sub: '마무리' }
     ];
   }
@@ -1554,10 +1592,13 @@
     grid.innerHTML = tools.map(t => {
       const active = cook.selectedTool === t.id;
       const lidTag = (t.id === 'lid' && cook.lidOn) ? ' (덮힘)' : '';
+      const spdHtml = t.speed
+        ? `<span class="spd ${SPEED_META[t.speed].cls}">${SPEED_META[t.speed].badge}</span>`
+        : `<span class="tray-sub">${t.sub}</span>`;
       return `<button class="tray-btn ${active ? 'active' : ''}" data-tool="${t.id}">
         <span class="tray-ico">${t.svg}</span>
         <span class="tray-lbl">${t.lbl}${lidTag}</span>
-        <span class="tray-sub">${t.sub}</span>
+        ${spdHtml}
       </button>`;
     }).join('');
   }
@@ -1745,16 +1786,18 @@
     const dist = Math.hypot(dx, dy);
 
     if (t === 'oil') {
-      if (isDown || dist > 0.024) {
-        if (cook.oilBlobs.length < 65) {
+      if (isDown || dist > 0.020) {
+        // +30% increased oil capacity (up to 90 blobs) and +30% wider radius coverage
+        if (cook.oilBlobs.length < 90) {
           cook.oilBlobs.push({
             nx, ny,
-            r: 0.055 + Math.random() * 0.025,
+            r: 0.072 + Math.random() * 0.032,
             isButter: cook.recipe.style === 'steak',
+            isMeatFat: false,
             melt: 0
           });
         }
-        if (now - cook.lastSfx > 110) { AudioFX.pour(); cook.lastSfx = now; }
+        if (now - cook.lastSfx > 95) { AudioFX.pour(); cook.lastSfx = now; }
       }
     } else if (t === 'batter') {
       if (isDown || dist > 0.018) {
@@ -1767,30 +1810,53 @@
     } else if (t === 'main' || t === 'sub' || t === 'top1' || t === 'top2' || t === 'top' || t === 'rice') {
       if (isDown || dist > 0.055) {
         if (cook.pieces.length < 44) {
-          const isPrimary = (t === 'main' || t === 'rice');
+          const r = cook.recipe;
           let kind = 'pork';
-          let color = '#e88b7d';
+          let color = '#e87a72';
           if (t === 'main') {
-            kind = cook.recipe.mainKind || (cook.recipe.style === 'noodle' ? 'noodle' : 'pork');
-            color = cook.recipe.noodleColor || '#e88b7d';
+            kind = r.mainKind || 'pork';
+            color = r.baseColor || '#e87a72';
           } else if (t === 'sub') {
-            kind = cook.recipe.subKind || 'cabbage';
-            color = kind === 'kimchi' ? '#d93829' : kind === 'garlic' ? '#fff3c4' : '#52b788';
+            kind = r.subKind || 'kimchi';
+            color = '#d93829';
+          } else if (t === 'top1') {
+            kind = r.top1Kind || 'roe';
+            color = r.top1Color || '#ff6b7b';
+          } else if (t === 'top2') {
+            kind = r.top2Kind || 'cheese';
+            color = r.top2Color || '#fff2a6';
+          } else if (t === 'top') {
+            kind = r.topKind || 'cheese';
+            color = r.topColor || '#fff3b0';
           } else if (t === 'rice') {
             kind = 'rice';
-            color = cook.recipe.riceColor || '#e05334';
-          } else if (t === 'top1') {
-            kind = cook.recipe.top1Kind || 'roe';
-            color = cook.recipe.top1Color || '#ff6b7b';
-          } else if (t === 'top2') {
-            kind = cook.recipe.top2Kind || 'cheese';
-            color = cook.recipe.top2Color || '#fff3b0';
-          } else if (t === 'top') {
-            kind = cook.recipe.topKind || 'cheese';
-            color = cook.recipe.topColor || '#fff3b0';
+            color = r.riceColor || '#e05334';
           }
+
+          const isPrimary = (t === 'main' || t === 'rice');
+          const speedTier = getKindSpeedTier(kind);
+          const rendersFat = isFattyMeatKind(kind);
+
+          // Check Fat-Rendering Sequence Synergy when adding secondary ingredients
+          if ((t === 'sub' || t === 'rice') && !cook.fatSynergyChecked && isFattyMeatKind(cook.recipe.mainKind)) {
+            const prims = cook.pieces.filter(p => p.isPrimary);
+            const avgPrimCook = prims.length > 0
+              ? prims.reduce((acc, p) => acc + Math.max(p.cookBottom, p.cookTop), 0) / prims.length
+              : 0;
+            cook.fatSynergyChecked = true;
+            if (cook.renderedFatCount >= 2 || avgPrimCook >= 38) {
+              cook.fatSynergyBonus = true;
+              addFloat(nx, ny - 0.06, '✨ 고기 기름에 볶기! 풍미 UP!', '#ffd166');
+            } else {
+              cook.fatSynergyMissed = true;
+            }
+          }
+
           cook.pieces.push({
-            role: t, kind, isPrimary,
+            role: t, kind, isPrimary, speedTier,
+            speedMult: SPEED_META[speedTier].mult,
+            rendersFat, fatRendered: 0,
+            dryBurnTime: 0, onDrySpot: false,
             nx, ny, vx: 0, vy: 0,
             rot: Math.random() * Math.PI * 2, vrot: 0,
             cookBottom: 0, cookTop: 0, z: 0.25, vz: 0, color
@@ -1904,9 +1970,18 @@
     return val <= 85 ? lerpColor(raw, gold, val / 85) : lerpColor(gold, burnt, (val - 85) / 50);
   }
 
+  function isPointOiled(nx, ny) {
+    if (!cook || cook.oilBlobs.length === 0) return false;
+    for (let i = 0; i < cook.oilBlobs.length; i++) {
+      const o = cook.oilBlobs[i];
+      if (Math.hypot(o.nx - nx, o.ny - ny) <= o.r * 1.15) return true;
+    }
+    return false;
+  }
+
   function updateCooking(dt) {
     if (!cook || !document.getElementById('screen-cook').classList.contains('active')) {
-      AudioFX.setSizzle(0, false);
+      AudioFX.setSizzle(0, false, 0);
       return;
     }
 
@@ -1916,17 +1991,27 @@
     // Heat rates: 약불 5.5, 중불 10.0, 강불 15.5
     const rates = [0, 5.5, 10.0, 15.5];
     const baseRate = rates[cook.heat] * (cook.lidOn ? 1.15 : 1.0);
-    // Convection warms top face gently (~18%, or ~55% under lid!) so meat cooks through naturally
+    // Convection warms top face gently (~18%, or ~55% under lid!)
     const topConv = cook.lidOn ? 0.55 : 0.18;
 
     let activeCount = 0;
-    let primaryMaxCook = 0;
+    let dryCount = 0;
+    let maxSmokeCook = 0;
 
     if (cook.batterStrokes.length > 0 && cook.eggRolls < 3) {
-      cook.batterCookBottom += baseRate * dt;
-      cook.batterCookTop += baseRate * topConv * dt;
+      // Sample center of batter for oil coverage
+      const midB = cook.batterStrokes[Math.floor(cook.batterStrokes.length / 2)];
+      const batterOiled = isPointOiled(midB.nx, midB.ny);
+      const dryMult = batterOiled ? 1.0 : 2.4;
+      if (!batterOiled) {
+        dryCount++;
+        cook.dryScorchCount += dt;
+      }
+      const bRate = baseRate * SPEED_META.med.mult;
+      cook.batterCookBottom += bRate * dryMult * dt;
+      cook.batterCookTop += bRate * topConv * dt;
       activeCount++;
-      primaryMaxCook = Math.max(primaryMaxCook, cook.batterCookBottom, cook.batterCookTop);
+      maxSmokeCook = Math.max(maxSmokeCook, cook.batterCookBottom, cook.batterCookTop);
     }
 
     cook.pieces.forEach(p => {
@@ -1946,15 +2031,53 @@
       }
       // Toppings sitting on top of batter don't burn directly until flipped
       if (p.role === 'top1' || p.role === 'top2' || p.role === 'eggfinish') {
-        if (cook.batterFlipped) p.cookBottom += baseRate * 0.5 * dt;
+        if (cook.batterFlipped) p.cookBottom += baseRate * (p.speedMult || 1) * 0.5 * dt;
         return;
       }
       if (p.z <= 0.02) {
-        p.cookBottom += baseRate * dt;
-        p.cookTop += baseRate * topConv * dt;
+        const oiled = isPointOiled(p.nx, p.ny);
+        p.onDrySpot = !oiled;
+        const dryMult = oiled ? 1.0 : 2.4;
+        if (!oiled) {
+          dryCount++;
+          p.dryBurnTime = (p.dryBurnTime || 0) + dt;
+          cook.dryScorchCount += dt;
+          // Early harsh dry-scorch wisp right from the dry piece
+          if (Math.random() < 0.14) {
+            cook.particles.push({
+              type: 'smoke',
+              nx: p.nx + (Math.random() - 0.5) * 0.03,
+              ny: p.ny,
+              vx: (Math.random() - 0.5) * 0.03,
+              vy: -0.11 - Math.random() * 0.05,
+              size: 6 + Math.random() * 5,
+              color: p.cookBottom >= 85 ? 'rgba(30, 26, 26, 0.85)' : 'rgba(130, 122, 118, 0.7)',
+              life: 0.7, maxLife: 0.7
+            });
+          }
+        }
+
+        const pRate = baseRate * (p.speedMult || 1.0);
+        p.cookBottom += pRate * dryMult * dt;
+        p.cookTop += pRate * topConv * dt;
         activeCount++;
-        if (p.isPrimary) {
-          primaryMaxCook = Math.max(primaryMaxCook, p.cookBottom, p.cookTop);
+        maxSmokeCook = Math.max(maxSmokeCook, p.cookBottom, p.cookTop);
+
+        // Natural Fat Rendering from fatty meats (삼겹살, LA갈비, 차돌 등) once cook >= 38
+        if (p.rendersFat && Math.max(p.cookBottom, p.cookTop) >= 38 && p.fatRendered < 2 && cook.oilBlobs.length < 110) {
+          p.fatRendered += 1;
+          cook.renderedFatCount += 1;
+          cook.oilBlobs.push({
+            nx: p.nx + (Math.random() - 0.5) * 0.04,
+            ny: p.ny + (Math.random() - 0.5) * 0.04,
+            r: 0.068 + Math.random() * 0.025,
+            isButter: false,
+            isMeatFat: true,
+            melt: 1
+          });
+          if (cook.renderedFatCount === 2) {
+            addFloat(p.nx, p.ny - 0.05, '🥓 고소한 고기 기름이 쫙!', '#ffe066');
+          }
         }
       }
     });
@@ -1964,15 +2087,16 @@
       if (o.isButter && o.melt < 1) o.melt = Math.min(1, o.melt + 0.16 * cook.heat * dt);
     });
 
+    const dryRatio = activeCount > 0 ? (dryCount / activeCount) : 0;
     const sizzleLv = activeCount > 0 ? (0.28 * cook.heat + (cook.oilBlobs.length > 0 ? 0.2 : 0)) : 0;
-    AudioFX.setSizzle(sizzleLv, cook.lidOn);
+    AudioFX.setSizzle(sizzleLv, cook.lidOn, dryRatio);
 
     // Unified Smoke Physics strictly synchronized with burn threshold (>= 122)
     if (activeCount > 0 && Math.random() < 0.34) {
       let col = 'rgba(255, 255, 255, 0.46)'; // < 95 clean white steam
-      if (primaryMaxCook >= 122) {
+      if (maxSmokeCook >= 122) {
         col = 'rgba(26, 24, 24, 0.86)'; // >= 122 burnt black smoke
-      } else if (primaryMaxCook >= 95) {
+      } else if (maxSmokeCook >= 95) {
         col = 'rgba(165, 160, 152, 0.66)'; // 95~121 warm gray sizzle steam
       }
       cook.particles.push({
@@ -2052,8 +2176,18 @@
         // Herb specks in butter
         ctx.fillStyle = '#2f9e44';
         ctx.fillRect(ox - 4, oy + 2, 2, 2); ctx.fillRect(ox + 3, oy - 3, 2, 2);
+      } else if (o.isMeatFat) {
+        // Rendered savory meat fat puddle (glistening pale amber)
+        ctx.fillStyle = 'rgba(246, 185, 78, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(ox, oy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255, 244, 210, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(ox - rx * 0.2, oy - ry * 0.2, rx * 0.3, ry * 0.14, -0.3, 0, Math.PI * 2);
+        ctx.fill();
       } else {
-        ctx.fillStyle = 'rgba(255, 208, 40, 0.48)';
+        ctx.fillStyle = 'rgba(255, 210, 38, 0.52)';
         ctx.beginPath();
         ctx.ellipse(ox, oy, rx, ry, 0, 0, Math.PI * 2);
         ctx.fill();
@@ -2168,6 +2302,14 @@
 
       ctx.save();
       ctx.translate(px, py);
+      // Faint dark dry-scorch halo under piece if sitting on an unoiled dry spot
+      if (p.onDrySpot && p.dryBurnTime > 0.4) {
+        const scAlpha = Math.min(0.55, p.dryBurnTime * 0.18);
+        ctx.fillStyle = `rgba(18, 12, 10, ${scAlpha})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 3, 20, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.rotate(p.rot);
       const sc = 1 + p.z * 0.12;
       ctx.scale(sc, sc);
@@ -2451,6 +2593,7 @@
       }
     } else {
       const primaries = cook.pieces.filter(p => p.isPrimary);
+      const secondaries = cook.pieces.filter(p => !p.isPrimary && p.role !== 'eggfinish' && p.role !== 'top1' && p.role !== 'top2');
       if (primaries.length === 0) {
         cookScore = 10;
         cookMsg = '주재료를 철판에 올리지 않았어요!';
@@ -2465,10 +2608,16 @@
         const avgMin = sumMin / primaries.length;
         const avgAll = sumAvg / primaries.length;
 
+        // Check if fast/secondary ingredients burnt from being added too early
+        const burntSec = secondaries.filter(p => Math.max(p.cookBottom, p.cookTop) >= 122);
+        const dryScorched = cook.dryScorchCount >= 2.2;
+
         // Priority 1: Burnt check FIRST!
         if (avgMax >= 122) {
           cookScore = Math.max(15, 100 - Math.round((avgMax - 115) * 2.0));
-          cookMsg = '너무 오래 구워 탔어요! (불을 낮추거나 일찍 뒤집어주세요)';
+          cookMsg = dryScorched
+            ? '기름이 안 발린 마른 철판 위에서 구워져 바닥이 너무 빨리 탔어요!'
+            : '너무 오래 구워 탔어요! (불을 낮추거나 일찍 뒤집어주세요)';
         }
         // Priority 2: Flip-style one-sided rawness
         else if (style === 'steak' && avgMin < 35 && avgMax >= 55) {
@@ -2488,16 +2637,34 @@
           cookScore = Math.max(25, Math.round((avgAll / tMin) * 85));
           cookMsg = '전체적으로 아직 덜 익었어요 (좀 더 구워주세요).';
         }
+        // Priority 5: Secondary fast-cooking ingredients burnt from adding too early
+        else if (burntSec.length > 0) {
+          cookScore = Math.max(52, cookScore - 24);
+          cookMsg = '⚡빠름/부재료를 고기와 너무 일찍 같이 넣어 먼저 타버렸어요! 나중에 넣어주세요.';
+        } else if (dryScorched) {
+          cookScore = Math.max(62, cookScore - 16);
+          cookMsg = '기름이 안 발린 마른 철판에서 일부가 눌어붙었어요! 기름을 고르게 둘러주세요.';
+        }
       }
     }
 
-    // 2. Oil & Foundation Score
+    // 2. Oil & Foundation Score (including Fat-Rendering Synergy!)
     let baseScore = Math.min(100, Math.round((cook.oilBlobs.length / 8) * 100));
     let baseMsg = baseScore >= 85 ? '기름 코팅과 기초 조리가 아주 깔끔해요!' : '식용유/버터를 조금 더 고르게 둘러주세요.';
+    if (cook.fatSynergyBonus) {
+      baseScore = Math.min(100, baseScore + 10);
+      baseMsg = '✨ 고기 기름을 충분히 낸 뒤 부재료를 볶아 깊은 풍미가 살아났어요!';
+    } else if (cook.fatSynergyMissed) {
+      baseScore = Math.max(40, baseScore - 22);
+      baseMsg = '고기 기름이 충분히 나오기 전에 부재료를 바로 넣어 풍미가 아쉬워요!';
+    } else if (cook.dryScorchCount >= 2.2) {
+      baseScore = Math.max(35, baseScore - 25);
+      baseMsg = '기름칠이 안 된 마른 철판 위에서 구워져 바닥이 빨리 탔어요!';
+    }
     if (style === 'eggroll' && cook.eggRolls < 3) {
       baseScore = Math.min(baseScore, 45);
       baseMsg = `계란말이를 왼쪽으로 3단까지 말아주세요 (${cook.eggRolls}/3단).`;
-    } else if (style === 'stirfry' && cook.lidTime < 1.5) {
+    } else if (style === 'stirfry' && cook.lidTime < 1.5 && !cook.fatSynergyMissed) {
       baseScore = Math.min(baseScore, 70);
       baseMsg = '뚜껑을 잠시 덮어 뜸을 들이면 더 촉촉해요!';
     }
@@ -2564,8 +2731,11 @@
     const stats = getDecorStats();
     const evTipMult = session.activeEvent ? session.activeEvent.tipMult : 1;
     const vipMult = order.isVip ? 2.0 : 1.0;
+    if (stars >= 4) session.feverStreak += 1;
+    else session.feverStreak = 0;
+    const feverMult = session.feverStreak >= 3 ? 2.0 : 1.0;
     const basePay = order.price;
-    let tipPay = stars >= 3 ? Math.round(2500 * (totalScore / 100) * stats.tipMult * evTipMult * vipMult) : 0;
+    let tipPay = stars >= 3 ? Math.round(2500 * (totalScore / 100) * stats.tipMult * evTipMult * vipMult * feverMult) : 0;
     let bonusPay = (stars === 5 && session.activeEvent && session.activeEvent.fiveStarBonus) ? session.activeEvent.fiveStarBonus : 0;
 
     state.gold += basePay + tipPay + bonusPay;
@@ -2584,9 +2754,10 @@
       { title: '🥗 토핑 & 분포', score: topScore, msg: topMsg },
       { title: '✨ 요청 & 마무리', score: finScore, msg: finMsg }
     ];
+    const feverTag = feverMult > 1 ? ' · 🔥피버 팁 2배!' : '';
     document.getElementById('eval-body').innerHTML = `
       <div style="text-align:center;">
-        <div style="font-size:22px;font-weight:900;color:#c95220;">${totalScore}점 (${stars}★)</div>
+        <div style="font-size:22px;font-weight:900;color:#c95220;">${totalScore}점 (${stars}★)${feverTag}</div>
         <div style="font-size:12px;color:#5f4c3f;font-weight:700;">${order.recipe.name}</div>
       </div>
       ${rows.map(r => {
@@ -2882,13 +3053,16 @@
   document.getElementById('btn-recipe-guide').addEventListener('click', () => {
     if (!cook) return;
     const r = cook.recipe;
-    const tools = getTrayTools(r).map(t => `• <b>${t.lbl}</b> (${t.sub})`).join('<br/>');
+    const tools = getTrayTools(r).map(t => {
+      const sp = t.speed ? ` [${SPEED_META[t.speed].badge}]` : ` (${t.sub})`;
+      return `• <b>${t.lbl}</b>${sp}`;
+    }).join('<br/>');
     document.getElementById('recipe-modal-title').textContent = `📖 ${r.name}`;
     document.getElementById('recipe-modal-body').innerHTML = `
       <div class="settle-row"><span>📌 손님 요청</span><span style="color:#b83d14;">${cook.req.label}</span></div>
       <div style="font-size:12.5px;line-height:1.6;color:#3d2c22;background:#fff;padding:10px;border-radius:10px;border:1px solid #e6d5b8;">
-        <b>사용 재료 &amp; 도구:</b><br/>${tools}<br/><br/>
-        <b>💡 장인의 팁:</b> 식용유를 먼저 두르고, 연기가 하얗게 올라올 때 뒤집어 양면을 고르게 익히세요! 검은 연기가 나면 탄 것이니 주의하세요.
+        <b>추천 조리 순서 (🐢느림 → 🔥보통 → ⚡빠름):</b><br/>${tools}<br/><br/>
+        <b>💡 장인의 팁:</b> 기름이 없는 마른 철판은 <b>2.4배 빨리 타니</b> 기름을 넉넉히 두르세요! 삼겹살·고기(🐢느림) 기름이 충분히 나온 뒤 김치(🔥보통)·마늘/대파(⚡빠름)를 넣으면 최상의 풍미가 납니다.
       </div>
     `;
     openModal('modal-recipe');
