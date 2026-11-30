@@ -2,681 +2,891 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>지글지글 철판상회 (IRON & ROLL)</title>
 <style>
   :root {
-    --bg-dark: #141210;
-    --bg-panel: #1f1b18;
-    --bg-card: #2a2420;
-    --border: #3d342d;
+    --bg-outer: #0c0a09;
+    --bg-app: #161311;
+    --bg-panel: #211c18;
+    --bg-card: #2c2520;
+    --border: #42372f;
     --accent: #ff6b2b;
-    --accent-glow: rgba(255, 107, 43, 0.35);
-    --gold: #f5c542;
+    --accent-soft: rgba(255, 107, 43, 0.22);
+    --gold: #facc15;
     --green: #4ade80;
     --red: #f87171;
     --blue: #60a5fa;
-    --text: #f5efe6;
+    --text: #f7f2eb;
     --text-dim: #a89f91;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    background: var(--bg-dark);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Top HUD */
-  .hud {
-    background: linear-gradient(180deg, #241e1a 0%, #191512 100%);
-    border-bottom: 2px solid var(--border);
-    padding: 10px 14px;
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-outer);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    overflow: hidden;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Smartphone Frame Container (100vw x 100dvh on mobile, max 430x860 centered on desktop) */
+  .app-shell {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    max-height: 860px;
+    background: var(--bg-app);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+    border-left: 1px solid #2b241f;
+    border-right: 1px solid #2b241f;
+  }
+  @media (max-width: 450px) {
+    .app-shell {
+      max-width: 100vw;
+      max-height: 100dvh;
+      border: none;
+    }
+  }
+
+  /* Top Compact HUD */
+  .top-hud {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #27201b 0%, #1c1714 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    gap: 6px;
+    z-index: 30;
   }
-  .hud-brand {
+  .hud-left, .hud-right {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-weight: 800;
-    font-size: 1.05rem;
-    letter-spacing: -0.5px;
-    color: var(--gold);
-    text-shadow: 0 0 12px rgba(245, 197, 66, 0.3);
+    gap: 5px;
+    flex-wrap: nowrap;
   }
-  .hud-stats {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .pill {
+  .chip {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 0.85rem;
-    font-weight: 700;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 3px;
+    white-space: nowrap;
   }
-  .pill.money { color: var(--gold); border-color: rgba(245, 197, 66, 0.35); }
-  .pill.timer { color: var(--accent); border-color: rgba(255, 107, 43, 0.45); font-variant-numeric: tabular-nums; }
-  .pill.event-badge {
-    background: linear-gradient(135deg, #431c10, #662411);
+  .chip.money { color: var(--gold); border-color: rgba(250, 204, 21, 0.35); }
+  .chip.timer { color: var(--accent); border-color: rgba(255, 107, 43, 0.45); font-variant-numeric: tabular-nums; }
+  .chip.event {
+    background: linear-gradient(135deg, #521d0c, #7c2d12);
     border-color: var(--accent);
-    color: #ffd7ba;
+    color: #ffedd5;
     cursor: pointer;
-    animation: pulseGlow 2.2s infinite;
+    animation: glow 2s infinite;
   }
-  @keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,43,0.4); }
-    50% { box-shadow: 0 0 12px 2px rgba(255,107,43,0.6); }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,43,0.45); }
+    50% { box-shadow: 0 0 8px 2px rgba(255,107,43,0.7); }
   }
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+
+  /* Common Buttons */
   .btn {
     border: none;
-    border-radius: 10px;
-    padding: 8px 13px;
-    font-weight: 700;
-    font-size: 0.86rem;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #fff;
+    background: #3a312a;
+    border: 1px solid #54473d;
     cursor: pointer;
-    transition: transform 0.1s, filter 0.15s, background 0.15s;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    color: #fff;
-    background: #3a312a;
-    border: 1px solid #52463c;
+    transition: transform 0.1s, filter 0.15s;
   }
-  .btn:hover:not(:disabled) { filter: brightness(1.12); }
-  .btn:active:not(:disabled) { transform: scale(0.96); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: linear-gradient(135deg, #ff6b2b, #d9480f); border-color: #ff8c5a; box-shadow: 0 4px 12px var(--accent-glow); }
-  .btn-gold { background: linear-gradient(135deg, #eab308, #ca8a04); border-color: #fde047; color: #1c1608; }
+  .btn:active:not(:disabled) { transform: scale(0.95); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, #ff6b2b, #d9480f); border-color: #ff9266; box-shadow: 0 4px 12px rgba(255,107,43,0.35); }
   .btn-green { background: linear-gradient(135deg, #22c55e, #15803d); border-color: #4ade80; }
+  .btn-gold { background: linear-gradient(135deg, #eab308, #ca8a04); border-color: #fde047; color: #1c1506; }
   .btn-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-color: #60a5fa; }
-  .btn-danger { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #f87171; }
-  .btn-sm { padding: 5px 9px; font-size: 0.78rem; border-radius: 8px; }
+  .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #f87171; }
+  .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; }
 
-  /* Main Layout */
-  .main-wrap {
+  /* Screens */
+  .screen {
     flex: 1;
-    display: grid;
-    grid-template-columns: 310px 1fr;
-    gap: 12px;
-    padding: 12px;
-    max-width: 1400px;
-    width: 100%;
-    margin: 0 auto;
-  }
-  @media (max-width: 920px) {
-    .main-wrap { grid-template-columns: 1fr; }
-  }
-  .panel {
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    display: flex;
+    display: none;
     flex-direction: column;
-    gap: 10px;
-  }
-  .panel-title {
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 7px;
-  }
-
-  /* Orders Queue */
-  .orders-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: 290px;
-    overflow-y: auto;
-  }
-  .order-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 9px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .order-card:hover { background: #332c27; }
-  .order-card.vip { border-left-color: var(--gold); background: linear-gradient(135deg, #2d2518, #241d15); }
-  .order-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 700; }
-  .order-sub { font-size: 0.76rem; color: var(--text-dim); display: flex; justify-content: space-between; }
-  .patience-bar { height: 5px; background: #141210; border-radius: 4px; overflow: hidden; margin-top: 3px; }
-  .patience-fill { height: 100%; background: var(--green); transition: width 0.3s linear; }
-
-  /* Menu Selector */
-  .menu-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-  }
-  .menu-btn {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
-    text-align: left;
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .menu-btn:hover:not(:disabled) { border-color: var(--accent); background: #332b26; }
-  .menu-btn.active { border-color: var(--gold); background: #382c1e; box-shadow: 0 0 0 1px var(--gold); }
-  .menu-btn.ordered-highlight { border-color: var(--green); box-shadow: 0 0 8px rgba(74, 222, 128, 0.25); }
-  .menu-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .menu-name { font-size: 0.8rem; font-weight: 800; line-height: 1.2; }
-  .menu-meta { font-size: 0.72rem; color: var(--text-dim); display: flex; justify-content: space-between; }
-
-  /* Cooking Stage */
-  .cook-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .step-banner {
-    background: linear-gradient(90deg, #2f241c, #231c17);
-    border: 1px solid #4d3b2d;
-    border-radius: 10px;
-    padding: 9px 12px;
-    font-size: 0.88rem;
-    line-height: 1.35;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .step-badge {
-    background: var(--accent);
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .canvas-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    min-height: 290px;
-    max-height: 500px;
-    background: #1a1a1a;
-    border-radius: 14px;
     overflow: hidden;
-    border: 3px solid #3a332d;
-    box-shadow: inset 0 0 30px rgba(0,0,0,0.8), 0 8px 24px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .screen.active { display: flex; }
+
+  /* ==================== SCREEN 1: HALL / COUNTER ==================== */
+  .hall-stage {
+    flex: 1;
+    position: relative;
+    background: radial-gradient(circle at 50% 18%, #3c2b1e 0%, #1a1410 78%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hall-lanterns {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 8px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .lantern {
+    width: 22px;
+    height: 30px;
+    border-radius: 11px;
+    background: radial-gradient(circle at 50% 40%, #fff3b0, #ff7b29);
+    box-shadow: 0 0 18px 5px rgba(255, 138, 43, 0.55);
+  }
+  .hall-decor-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hall-decor-item {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    opacity: 0.92;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+  }
+  .hall-customer-area {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 16px 12px;
+  }
+  .speech-bubble {
+    width: 100%;
+    max-width: 340px;
+    background: rgba(29, 24, 20, 0.95);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    position: relative;
+  }
+  .speech-bubble.vip {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(46, 36, 20, 0.96), rgba(29, 24, 20, 0.96));
+  }
+  .speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 16px;
+    height: 16px;
+    background: #1d1814;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+  }
+  .speech-bubble.vip::after {
+    border-right-color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .cust-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .cust-order-title {
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .cust-quote {
+    font-size: 0.82rem;
+    color: #e7ddd0;
+    line-height: 1.35;
+  }
+  .patience-track {
+    height: 6px;
+    background: #120f0d;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .patience-bar {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.3s linear;
+  }
+  .customer-svg-wrap {
+    width: 132px;
+    height: 132px;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.55));
+    animation: floatCust 2.6s ease-in-out infinite;
+  }
+  @keyframes floatCust {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+  .hall-counter-desk {
+    position: relative;
+    z-index: 6;
+    background: linear-gradient(180deg, #4b392c 0%, #2b2018 100%);
+    border-top: 3px solid #6e5440;
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hall-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+  }
+  .hall-stats-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: #d6c8b8;
+    padding: 0 2px;
+  }
+
+  /* ==================== SCREEN 2: GRIDDLE COOKING ==================== */
+  .cook-topbar {
+    flex-shrink: 0;
+    background: #1e1916;
+    border-bottom: 1px solid var(--border);
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cook-dish-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .cook-dish-name {
+    font-size: 0.92rem;
+    font-weight: 900;
+    color: var(--gold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cook-tool-hint {
+    font-size: 0.72rem;
+    color: #d6cbbd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .canvas-stage {
+    flex: 1;
+    position: relative;
+    margin: 8px 10px 6px;
+    background: #151413;
+    border-radius: 16px;
+    border: 3px solid #3c342e;
+    box-shadow: inset 0 0 28px rgba(0,0,0,0.85), 0 6px 16px rgba(0,0,0,0.5);
+    overflow: hidden;
     touch-action: none;
   }
   #griddleCanvas {
     width: 100%;
     height: 100%;
     display: block;
+    touch-action: none;
     cursor: crosshair;
   }
-  .cook-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: space-between;
-    align-items: center;
+  .heat-indicator-pill {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(20, 16, 13, 0.82);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #ffd8a8;
+    pointer-events: none;
   }
-  .cook-controls-left, .cook-controls-right {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
+  .active-tool-pill {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 107, 43, 0.9);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #fff;
+    pointer-events: none;
   }
 
-  /* Closing / Management Screen */
-  .prep-screen {
-    max-width: 1200px;
-    width: 100%;
-    margin: 12px auto;
-    padding: 0 12px 24px;
-    display: none;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .prep-tabs {
+  /* Ingredient & Tool Tray */
+  .tray-panel {
+    flex-shrink: 0;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    padding: 8px 10px 10px;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 8px;
   }
-  .tab-btn {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    color: var(--text-dim);
-    padding: 9px 15px;
-    border-radius: 10px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background: var(--accent);
-    border-color: #ff8c5a;
-    color: #fff;
-  }
-  .card-grid {
+  .tray-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .tray-item {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 4px;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .tray-item:active { transform: scale(0.94); }
+  .tray-item.selected {
+    border-color: var(--gold);
+    background: #3d2e1e;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+  }
+  .tray-item.used::after {
+    content: "✓";
+    position: absolute;
+    top: 2px;
+    right: 5px;
+    font-size: 0.65rem;
+    color: var(--green);
+    font-weight: 900;
+  }
+  .tray-item { position: relative; }
+  .tray-emoji { font-size: 1.25rem; line-height: 1; }
+  .tray-label { font-size: 0.7rem; font-weight: 800; text-align: center; line-height: 1.1; }
+
+  .cook-action-row {
+    display: grid;
+    grid-template-columns: 0.9fr 1.15fr 0.65fr 1.2fr;
+    gap: 6px;
+  }
+  .cook-action-row .btn {
+    padding: 9px 6px;
+    font-size: 0.76rem;
+    border-radius: 10px;
+  }
+
+  /* ==================== SCREEN 3: CLOSING / PREP ==================== */
+  .prep-header {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #27201b, #1d1814);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+  }
+  .settlement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .settle-card {
+    background: rgba(0,0,0,0.28);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+  }
+  .prep-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
   .shop-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 9px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
     justify-content: space-between;
+    gap: 6px;
   }
   .shop-card.owned { border-color: var(--green); }
-  .shop-card.placed { border-color: var(--gold); box-shadow: 0 0 10px rgba(245,197,66,0.2); }
-  .svg-thumb {
-    width: 100%;
-    height: 86px;
-    background: #1b1714;
+  .shop-card.placed { border-color: var(--gold); box-shadow: 0 0 8px rgba(250,204,21,0.2); }
+  .svg-preview {
+    height: 62px;
+    background: #1a1613;
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
   }
-  .svg-thumb svg { width: 78px; height: 78px; }
+  .svg-preview svg { width: 54px; height: 54px; }
 
-  /* Settlement Summary */
-  .settlement-box {
-    background: linear-gradient(135deg, #27201b, #1d1814);
-    border: 1px solid #4e3f33;
-    border-radius: 14px;
-    padding: 16px;
+  .prep-bottom-nav {
+    flex-shrink: 0;
+    background: #1d1815;
+    border-top: 1px solid var(--border);
+    padding: 8px 10px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    gap: 7px;
   }
-  .stat-tile {
-    background: rgba(0,0,0,0.25);
+  .nav-tab {
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
+    border-radius: 11px;
+    padding: 9px 6px;
+    color: var(--text-dim);
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
   }
-  .stat-label { font-size: 0.78rem; color: var(--text-dim); }
-  .stat-val { font-size: 1.15rem; font-weight: 800; margin-top: 3px; }
+  .nav-tab.active {
+    background: #3d2c1e;
+    border-color: var(--gold);
+    color: var(--gold);
+  }
 
-  /* Modals */
-  .modal-backdrop {
-    position: fixed;
+  /* ==================== MODALS (Inside App Shell) ==================== */
+  .modal-bg {
+    position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(3px);
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 200;
     padding: 14px;
+    z-index: 100;
   }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--bg-panel);
-    border: 2px solid #57483c;
-    border-radius: 18px;
-    max-width: 560px;
+  .modal-bg.open { display: flex; }
+  .modal-box {
     width: 100%;
-    padding: 20px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    max-height: 86%;
+    background: var(--bg-panel);
+    border: 2px solid #59493d;
+    border-radius: 16px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    max-height: 92vh;
+    gap: 11px;
     overflow-y: auto;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.75);
   }
-  .modal-lg { max-width: 960px; }
-  .modal-title { font-size: 1.2rem; font-weight: 900; color: var(--gold); display: flex; align-items: center; gap: 8px; }
-
-  /* SD Character Tutorial */
-  .sd-wrap {
+  .modal-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--gold);
     display: flex;
-    gap: 16px;
     align-items: center;
+    justify-content: space-between;
+  }
+  .score-row {
+    background: #171310;
+    border-radius: 9px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.8rem;
+  }
+  .score-bar-bg {
+    height: 6px;
+    background: #2c241e;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ff6b2b, #facc15);
+  }
+
+  /* Recipe Modal */
+  .recipe-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .recipe-tab-btn {
+    flex-shrink: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .recipe-tab-btn.active {
+    background: var(--accent);
+    border-color: #ff9266;
+    color: #fff;
+  }
+  .recipe-step-item {
+    background: #181411;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .recipe-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* SD Tutorial */
+  .sd-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
     background: #171310;
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 14px;
+    text-align: center;
   }
-  @media (max-width: 540px) {
-    .sd-wrap { flex-direction: column; text-align: center; }
-  }
-  .sd-avatar { flex-shrink: 0; width: 120px; height: 130px; }
-  .speech-bubble {
-    background: #2b241f;
-    border: 1px solid #59493d;
-    border-radius: 14px;
-    padding: 14px;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    flex: 1;
-  }
-  .speech-bubble h4 { color: var(--gold); margin-bottom: 6px; font-size: 1rem; }
+  .sd-avatar { width: 104px; height: 112px; }
+  .sd-text { font-size: 0.86rem; line-height: 1.5; color: #f0e6d8; }
 
-  /* Shop Tour Mode */
-  .tour-stage {
+  /* Shop Tour */
+  .tour-viewport {
     position: relative;
     width: 100%;
-    height: 400px;
+    height: 360px;
     border-radius: 14px;
     overflow: hidden;
-    border: 2px solid #5c4b3d;
-    background: radial-gradient(circle at 50% 20%, #3d2c1e 0%, #1a1410 75%);
-  }
-  .tour-lights {
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 55px;
-    display: flex;
-    justify-content: space-around;
-    align-items: flex-start;
-    pointer-events: none;
-  }
-  .lantern {
-    width: 26px; height: 34px;
-    border-radius: 12px;
-    background: radial-gradient(circle at 50% 40%, #fff3b0, #ff7b29);
-    box-shadow: 0 0 22px 6px rgba(255, 140, 40, 0.55);
-    margin-top: 8px;
+    border: 2px solid #635142;
+    background: radial-gradient(circle at 50% 18%, #422e1f 0%, #1a1410 78%);
   }
   .tour-floor {
     position: absolute;
-    bottom: 0; left: 0; right: 0; height: 48%;
-    background: repeating-linear-gradient(90deg, #2a2018 0px, #2a2018 48px, #231a13 48px, #231a13 50px);
-    border-top: 3px solid #4a3a2d;
+    bottom: 0; left: 0; right: 0; height: 42%;
+    background: repeating-linear-gradient(90deg, #2b2018 0px, #2b2018 36px, #231a13 36px, #231a13 38px);
+    border-top: 3px solid #524032;
   }
   .tour-counter {
     position: absolute;
-    bottom: 24%; left: 50%; transform: translateX(-50%);
-    width: 46%; height: 64px;
-    background: linear-gradient(180deg, #4b392c, #2f231a);
-    border: 2px solid #6b5240;
+    bottom: 20%; left: 50%; transform: translateX(-50%);
+    width: 72%; height: 48px;
+    background: linear-gradient(180deg, #523e30, #2e2219);
+    border: 2px solid #755945;
     border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-weight: 800;
-    font-size: 0.9rem;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800; color: var(--gold);
   }
-  .tour-item {
+  .tour-furn {
     position: absolute;
-    width: 78px;
-    height: 78px;
+    width: 62px; height: 62px;
     cursor: pointer;
+    filter: drop-shadow(0 5px 6px rgba(0,0,0,0.55));
     transition: transform 0.15s;
-    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.55));
   }
-  .tour-item:hover { transform: scale(1.12); z-index: 10; }
-  .tour-comment {
+  .tour-furn:active { transform: scale(1.15); }
+  .tour-caption {
     position: absolute;
-    bottom: 12px; left: 50%; transform: translateX(-50%);
-    background: rgba(20, 16, 13, 0.92);
+    bottom: 8px; left: 8px; right: 8px;
+    background: rgba(18, 14, 11, 0.92);
     border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    text-align: center;
     color: var(--text);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    pointer-events: none;
-    white-space: nowrap;
-    max-width: 92%;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   /* Toast */
-  .toast-box {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
+  .toast-wrap {
+    position: absolute;
+    top: 52px;
+    left: 12px;
+    right: 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    z-index: 300;
+    gap: 6px;
+    z-index: 200;
     pointer-events: none;
   }
-  .toast {
-    background: rgba(28, 23, 19, 0.95);
+  .toast-msg {
+    background: rgba(24, 19, 16, 0.95);
     border: 1px solid var(--accent);
     color: #fff;
-    padding: 10px 14px;
+    padding: 8px 12px;
     border-radius: 10px;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-    animation: slideIn 0.2s ease-out;
-  }
-  @keyframes slideIn {
-    from { transform: translateY(12px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-
-  /* Report rows */
-  .score-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 7px 10px;
-    background: #191512;
-    border-radius: 8px;
-    font-size: 0.86rem;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
   }
 </style>
 </head>
 <body>
-
-<!-- TOP HUD -->
-<header class="hud">
-  <div class="hud-brand">
-    <span>🔥 지글지글 철판상회</span>
-    <span style="font-size:0.72rem; color:var(--text-dim); font-weight:600;">IRON & ROLL</span>
-  </div>
-  <div class="hud-stats">
-    <div class="pill" id="hudDay">📅 1일차</div>
-    <div class="pill timer" id="hudTimer">⏱ 03:00</div>
-    <div class="pill money" id="hudMoney">💰 50,000원</div>
-    <div class="pill" id="hudAppeal">✨ 매력도 0</div>
-    <div class="pill event-badge" id="hudEvent" style="display:none;" onclick="showCurrentEventInfo()">📢 이벤트</div>
-    <button class="btn btn-sm" id="btnSound" onclick="toggleSound()">🔊 소리 ON</button>
-    <button class="btn btn-sm btn-blue" onclick="openTutorial(0)">❓ 도움말</button>
-  </div>
-</header>
-
-<!-- OPEN PHASE: MAIN COOKING & ORDERS -->
-<main class="main-wrap" id="openScreen">
-  <!-- Left Panel: Orders & Menu -->
-  <section class="panel">
-    <div class="panel-title">
-      <span>🧾 손님 주문 대기열</span>
-      <span style="font-size:0.75rem; color:var(--text-dim);" id="orderCountBadge">0명 대기</span>
+<div class="app-shell">
+  <!-- TOP HUD -->
+  <header class="top-hud">
+    <div class="hud-left">
+      <span class="chip" id="hudDay">📅 1일</span>
+      <span class="chip timer" id="hudTimer">⏱ 03:00</span>
+      <span class="chip money" id="hudMoney">💰 50,000</span>
     </div>
-    <div class="orders-list" id="ordersList">
-      <div style="color:var(--text-dim); font-size:0.84rem; text-align:center; padding:18px 0;">
-        손님이 입장하고 있습니다...
+    <div class="hud-right">
+      <span class="chip event" id="hudEvent" style="display:none;" onclick="openEventModal()">📢</span>
+      <button class="icon-btn" id="btnSound" onclick="toggleSound()" title="소리">🔊</button>
+      <button class="icon-btn" onclick="openTutorial(0)" title="도움말">❓</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: HALL / COUNTER -->
+  <section class="screen active" id="screenHall">
+    <div class="hall-stage">
+      <div class="hall-lanterns">
+        <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
       </div>
-    </div>
+      <div class="hall-decor-layer" id="hallDecorLayer"></div>
 
-    <div class="panel-title" style="margin-top:4px;">
-      <span>🍳 메뉴 선택 (조리 시작)</span>
-      <span style="font-size:0.72rem; color:var(--green);">초록 테두리 = 주문됨</span>
-    </div>
-    <div class="menu-grid" id="menuGrid"></div>
+      <div class="hall-customer-area">
+        <div class="speech-bubble" id="custBubble">
+          <div class="cust-meta">
+            <span id="custName">손님 입장 중...</span>
+            <span id="custPrice" style="color:var(--gold); font-weight:800;"></span>
+          </div>
+          <div class="cust-order-title" id="custOrderTitle">잠시만 기다려주세요</div>
+          <div class="cust-quote" id="custQuote">철판 냄새를 맡고 손님이 오고 있어요!</div>
+          <div class="patience-track"><div class="patience-bar" id="custPatienceBar" style="width:100%;"></div></div>
+        </div>
+        <div class="customer-svg-wrap" id="custAvatar"></div>
+      </div>
 
-    <div style="font-size:0.76rem; color:var(--text-dim); background:#171310; padding:8px 10px; border-radius:8px; line-height:1.4;">
-      💡 <b>주의:</b> 주문 대기열에 없는 메뉴를 만들어 서빙하면 <b>수익과 팁이 0원</b> 처리됩니다!
+      <div class="hall-counter-desk">
+        <div class="hall-stats-bar">
+          <span id="hallAppealText">✨ 가게 매력도 0</span>
+          <span id="hallServedText">🍽️ 오늘 서빙 0건</span>
+        </div>
+        <div class="hall-actions">
+          <button class="btn" id="btnSkipCust" onclick="skipCustomer()">👋 다음 손님</button>
+          <button class="btn btn-primary" id="btnAcceptOrder" onclick="acceptOrder()">✅ 주문 수락 &amp; 조리</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Right Panel: Griddle Canvas -->
-  <section class="panel">
-    <div class="cook-header">
-      <div style="font-weight:900; font-size:1.05rem;" id="currentDishTitle">메뉴를 선택해 조리를 시작하세요</div>
-      <div style="display:flex; gap:6px; align-items:center;">
-        <span style="font-size:0.78rem; color:var(--text-dim);" id="flipCountBadge">뒤집기/웍질: 0회</span>
-        <button class="btn btn-sm btn-danger" onclick="clearGriddle()">🗑️ 철판 비우기</button>
+  <!-- SCREEN 2: GRIDDLE COOKING -->
+  <section class="screen" id="screenCook">
+    <div class="cook-topbar">
+      <div class="cook-dish-info">
+        <div class="cook-dish-name" id="cookDishName">🥚 명란 치즈 계란말이</div>
+        <div class="cook-tool-hint" id="cookToolHint">아래 트레이에서 재료나 도구를 선택하세요</div>
       </div>
+      <button class="btn btn-sm btn-blue" onclick="openRecipeModal()">📖 레시피</button>
     </div>
 
-    <div class="step-banner">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <span class="step-badge" id="stepBadge">대기</span>
-        <span id="stepGuideText">왼쪽에서 손님이 주문한 메뉴를 클릭하면 철판이 달궈집니다.</span>
-      </div>
-    </div>
-
-    <div class="canvas-box">
+    <div class="canvas-stage">
       <canvas id="griddleCanvas"></canvas>
+      <div class="heat-indicator-pill" id="heatPill">🔥 화력: 중불</div>
+      <div class="active-tool-pill" id="activeToolPill">선택: 없음</div>
     </div>
 
-    <div class="cook-controls">
-      <div class="cook-controls-left">
-        <button class="btn btn-primary" id="btnFlip" onclick="actionFlip()" disabled>🔥 철판 뒤집기 / 웍질</button>
-        <button class="btn btn-blue" id="btnAction" onclick="actionSpecial()" disabled>⚡ 다음 공정</button>
-      </div>
-      <div class="cook-controls-right">
-        <button class="btn btn-green" id="btnServe" onclick="serveDish()" disabled>🍽️ 손님에게 서빙하기</button>
+    <div class="tray-panel">
+      <div class="tray-grid" id="trayGrid"></div>
+      <div class="cook-action-row">
+        <button class="btn" id="btnFireLevel" onclick="cycleFireLevel()">🔥 중불</button>
+        <button class="btn btn-primary" onclick="actionFlip()">🔄 뒤집기/웍질</button>
+        <button class="btn btn-red" onclick="resetCurrentCook()">🗑️</button>
+        <button class="btn btn-green" onclick="serveCurrentDish()">🍽️ 서빙</button>
       </div>
     </div>
   </section>
-</main>
 
-<!-- CLOSING / PREP PHASE -->
-<section class="prep-screen" id="prepScreen">
-  <div class="panel">
-    <div class="panel-title">
-      <span id="prepTitle">🌙 1일차 영업 마감 정산 & 정비</span>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-gold" onclick="openShopTour()">🏠 내 가게 둘러보기</button>
-        <button class="btn btn-primary" onclick="startNextDay()">🔥 다음 날 영업 오픈하기</button>
+  <!-- SCREEN 3: CLOSING / PREP -->
+  <section class="screen" id="screenPrep">
+    <div class="prep-header">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b style="font-size:0.95rem; color:var(--gold);" id="prepTitle">🌙 1일차 마감 정산</b>
+        <button class="btn btn-sm btn-gold" onclick="openShopTour()">👀 가게 둘러보기</button>
+      </div>
+      <div class="settlement-grid" id="settlementGrid"></div>
+    </div>
+
+    <div class="prep-scroll" id="prepContent"></div>
+
+    <div class="prep-bottom-nav">
+      <button class="nav-tab active" id="tabDecor" onclick="switchPrepTab('decor')">🏠 가게 꾸미기</button>
+      <button class="nav-tab" id="tabRecipe" onclick="switchPrepTab('recipe')">📜 레시피 상점</button>
+      <button class="btn btn-primary btn-sm" onclick="startNextDay()">☀️ 다음 날 오픈</button>
+    </div>
+  </section>
+
+  <!-- MODAL: RECIPE BOOK -->
+  <div class="modal-bg" id="recipeModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>📖 철판상회 레시피북</span>
+        <button class="btn btn-sm" onclick="closeModal('recipeModal')">닫기</button>
+      </div>
+      <div class="recipe-tabs" id="recipeModalTabs"></div>
+      <div id="recipeModalBody" style="display:flex; flex-direction:column; gap:7px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SERVING REPORT -->
+  <div class="modal-bg" id="reportModal">
+    <div class="modal-box">
+      <div class="modal-title" id="reportTitle">🍽️ 정밀 채점 리포트</div>
+      <div id="reportBody" style="display:flex; flex-direction:column; gap:7px;"></div>
+      <button class="btn btn-primary" onclick="closeReportAndReturnHall()">홀로 돌아가기</button>
+    </div>
+  </div>
+
+  <!-- MODAL: SD TUTORIAL -->
+  <div class="modal-bg" id="tutorialModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>👨‍🍳 사장님 튜토리얼</span>
+        <span style="font-size:0.76rem; color:var(--text-dim);" id="tutCounter">1 / 5</span>
+      </div>
+      <div class="sd-box">
+        <div class="sd-avatar" id="sdAvatar"></div>
+        <b style="color:var(--gold); font-size:0.95rem;" id="tutTitle"></b>
+        <div class="sd-text" id="tutBody"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <button class="btn btn-sm" onclick="closeTutorial()">건너뛰기</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" id="tutPrev" onclick="moveTutorial(-1)">이전</button>
+          <button class="btn btn-sm btn-primary" id="tutNext" onclick="moveTutorial(1)">다음</button>
+        </div>
       </div>
     </div>
+  </div>
 
-    <div class="settlement-box" id="settlementBox"></div>
-
-    <div class="prep-tabs">
-      <button class="tab-btn active" onclick="switchPrepTab('furniture', this)">🪑 가구 인테리어 (30종)</button>
-      <button class="tab-btn" onclick="switchPrepTab('recipes', this)">📖 신규 레시피 해금</button>
-      <button class="tab-btn" onclick="switchPrepTab('ingredients', this)">🥩 재료 발주 & 등급</button>
-      <button class="tab-btn" onclick="switchPrepTab('staff', this)">👩‍🍳 알바 고용</button>
+  <!-- MODAL: RANDOM EVENT -->
+  <div class="modal-bg" id="eventModal">
+    <div class="modal-box">
+      <div class="modal-title" id="eventTitle">📢 특별 이벤트!</div>
+      <div id="eventDesc" style="background:#171310; padding:12px; border-radius:11px; border:1px solid var(--border); font-size:0.88rem; line-height:1.5;"></div>
+      <button class="btn btn-primary" onclick="closeModal('eventModal')">확인</button>
     </div>
-
-    <div id="prepTabContent"></div>
   </div>
-</section>
 
-<!-- MODAL: SERVING REPORT -->
-<div class="modal-backdrop" id="reportModal">
-  <div class="modal">
-    <div class="modal-title" id="reportTitle">🍽️ 정밀 채점 리포트</div>
-    <div id="reportBody" style="display:flex; flex-direction:column; gap:8px;"></div>
-    <button class="btn btn-primary" onclick="closeModal('reportModal')">확인하고 다음 주문 받기</button>
-  </div>
-</div>
-
-<!-- MODAL: SD CHARACTER TUTORIAL -->
-<div class="modal-backdrop" id="tutorialModal">
-  <div class="modal">
-    <div class="modal-title">👨‍🍳 철판상회 사장님 가이드</div>
-    <div class="sd-wrap">
-      <div class="sd-avatar" id="sdAvatarBox"></div>
-      <div class="speech-bubble">
-        <h4 id="tutSlideTitle">어서 오세요!</h4>
-        <div id="tutSlideBody"></div>
+  <!-- MODAL: SHOP TOUR -->
+  <div class="modal-bg" id="tourModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>🏠 내 가게 둘러보기</span>
+        <span style="font-size:0.76rem; color:var(--text-dim);" id="tourInfoText"></span>
       </div>
-    </div>
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <button class="btn btn-sm" onclick="closeTutorial()">건너뛰기</button>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <span style="font-size:0.8rem; color:var(--text-dim);" id="tutStepNum">1 / 5</span>
-        <button class="btn btn-sm" id="tutPrevBtn" onclick="moveTutorial(-1)">이전</button>
-        <button class="btn btn-sm btn-primary" id="tutNextBtn" onclick="moveTutorial(1)">다음</button>
+      <div class="tour-viewport">
+        <div class="hall-lanterns"><div class="lantern"></div><div class="lantern"></div><div class="lantern"></div></div>
+        <div class="tour-floor"></div>
+        <div class="tour-counter">🔥 지글지글 철판 카운터 🔥</div>
+        <div id="tourFurnLayer"></div>
+        <div class="tour-caption" id="tourCaption">배치된 가구를 터치해 손님 반응을 확인해보세요!</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn" onclick="closeModal('tourModal')">돌아가기</button>
+        <button class="btn btn-primary" onclick="closeModal('tourModal'); startNextDay();">☀️ 다음 날 오픈</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- MODAL: RANDOM EVENT -->
-<div class="modal-backdrop" id="eventModal">
-  <div class="modal">
-    <div class="modal-title" id="eventModalTitle">📢 오늘의 특별 이벤트!</div>
-    <div id="eventModalBody" style="font-size:0.95rem; line-height:1.55; background:#171310; padding:14px; border-radius:12px; border:1px solid var(--border);"></div>
-    <button class="btn btn-primary" onclick="closeModal('eventModal')">확인하고 영업 준비!</button>
-  </div>
+  <div class="toast-wrap" id="toastWrap"></div>
 </div>
-
-<!-- MODAL: SHOP TOUR -->
-<div class="modal-backdrop" id="tourModal">
-  <div class="modal modal-lg">
-    <div class="modal-title" style="justify-content:space-between;">
-      <span>🏠 내 가게 둘러보기 (가구 클릭 시 코멘트 확인)</span>
-      <span style="font-size:0.82rem; color:var(--text-dim);" id="tourStatsText"></span>
-    </div>
-    <div class="tour-stage" id="tourStage">
-      <div class="tour-lights">
-        <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
-        <div class="lantern"></div><div class="lantern"></div>
-      </div>
-      <div class="tour-floor"></div>
-      <div class="tour-counter">🔥 지글지글 철판 카운터 🔥</div>
-      <div id="tourItemsLayer"></div>
-      <div class="tour-comment" id="tourComment">배치된 가구를 클릭해보세요! 매력도가 높을수록 VIP 손님이 자주 방문합니다.</div>
-    </div>
-    <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-      <button class="btn" onclick="closeModal('tourModal')">🔙 정비 화면으로</button>
-      <button class="btn btn-primary" onclick="closeModal('tourModal'); startNextDay();">🔥 오늘 영업 오픈하기</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast-box" id="toastBox"></div>
 
 <script>
-/* =========================================================================
-   1. AUDIO ENGINE (Web Audio API Procedural Sizzle, Flip, Flame, Chime)
-   ========================================================================= */
-const AudioEngine = {
+/* ============================================================================
+   1. PROCEDURAL WEB AUDIO ENGINE (Sizzle, Flip, Flame, Chime)
+   ============================================================================ */
+const AudioFX = {
   ctx: null,
   enabled: true,
-  sizzleNode: null,
+  sizzleSrc: null,
   sizzleGain: null,
   init() {
     if (!this.ctx) {
@@ -688,126 +898,239 @@ const AudioEngine = {
   startSizzle() {
     if (!this.enabled) return;
     this.init();
-    if (!this.ctx || this.sizzleNode) return;
-    const bufferSize = this.ctx.sampleRate * 2;
-    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.92 ? 0.9 : 0.25);
+    if (!this.ctx || this.sizzleSrc) return;
+    const len = this.ctx.sampleRate * 2;
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.93 ? 0.95 : 0.22);
     }
-    const noise = this.ctx.createBufferSource();
-    noise.buffer = buffer;
-    noise.loop = true;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'bandpass';
-    filter.frequency.value = 3200;
-    filter.Q.value = 0.8;
+    filter.frequency.value = 3400;
+    filter.Q.value = 0.75;
     const gain = this.ctx.createGain();
-    gain.gain.value = 0.04;
-    noise.connect(filter);
+    gain.gain.value = 0.03;
+    src.connect(filter);
     filter.connect(gain);
     gain.connect(this.ctx.destination);
-    noise.start();
-    this.sizzleNode = noise;
+    src.start();
+    this.sizzleSrc = src;
     this.sizzleGain = gain;
   },
-  setSizzleIntensity(level) {
+  setSizzle(level) {
     if (this.sizzleGain && this.ctx) {
-      const target = this.enabled ? Math.min(0.16, Math.max(0.015, level * 0.14)) : 0;
+      const target = this.enabled ? Math.min(0.16, Math.max(0.012, level * 0.14)) : 0;
       this.sizzleGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.1);
     }
   },
   stopSizzle() {
-    if (this.sizzleNode) {
-      try { this.sizzleNode.stop(); } catch(e){}
-      this.sizzleNode = null;
+    if (this.sizzleSrc) {
+      try { this.sizzleSrc.stop(); } catch (e) {}
+      this.sizzleSrc = null;
       this.sizzleGain = null;
     }
   },
-  playTone(freq, dur, type='sine', vol=0.12) {
+  tone(freq, dur, type = 'sine', vol = 0.11) {
     if (!this.enabled) return;
     this.init();
     if (!this.ctx) return;
-    const osc = this.ctx.createOscillator();
+    const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+    o.type = type;
+    o.frequency.setValueAtTime(freq, this.ctx.currentTime);
     g.gain.setValueAtTime(vol, this.ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
-    osc.connect(g);
+    o.connect(g);
     g.connect(this.ctx.destination);
-    osc.start();
-    osc.stop(this.ctx.currentTime + dur);
+    o.start();
+    o.stop(this.ctx.currentTime + dur);
   },
-  playFlip() {
-    this.playTone(220, 0.08, 'triangle', 0.15);
-    setTimeout(() => this.playTone(420, 0.1, 'sine', 0.1), 50);
+  flip() {
+    this.tone(210, 0.08, 'triangle', 0.14);
+    setTimeout(() => this.tone(440, 0.1, 'sine', 0.1), 45);
   },
-  playServe(good) {
+  flame() {
+    this.tone(110, 0.42, 'sawtooth', 0.14);
+    this.tone(175, 0.3, 'triangle', 0.11);
+  },
+  serve(good) {
     if (good) {
-      this.playTone(523, 0.12, 'sine', 0.14);
-      setTimeout(() => this.playTone(659, 0.12, 'sine', 0.14), 100);
-      setTimeout(() => this.playTone(784, 0.22, 'sine', 0.16), 200);
+      this.tone(523, 0.11, 'sine', 0.13);
+      setTimeout(() => this.tone(659, 0.11, 'sine', 0.13), 90);
+      setTimeout(() => this.tone(784, 0.22, 'sine', 0.15), 180);
     } else {
-      this.playTone(240, 0.18, 'sawtooth', 0.12);
-      setTimeout(() => this.playTone(170, 0.25, 'sawtooth', 0.12), 160);
+      this.tone(230, 0.16, 'sawtooth', 0.11);
+      setTimeout(() => this.tone(160, 0.22, 'sawtooth', 0.11), 150);
     }
-  },
-  playFlame() {
-    this.playTone(110, 0.45, 'sawtooth', 0.14);
-    this.playTone(165, 0.35, 'triangle', 0.12);
   }
 };
 
 function toggleSound() {
-  AudioEngine.enabled = !AudioEngine.enabled;
-  document.getElementById('btnSound').textContent = AudioEngine.enabled ? '🔊 소리 ON' : '🔇 소리 OFF';
-  if (!AudioEngine.enabled) AudioEngine.stopSizzle();
+  AudioFX.enabled = !AudioFX.enabled;
+  document.getElementById('btnSound').textContent = AudioFX.enabled ? '🔊' : '🔇';
+  if (!AudioFX.enabled) AudioFX.stopSizzle();
 }
 
-/* =========================================================================
-   2. GAME DATA (Menus, 30 SVG Furniture, Events, Staff, Upgrades)
-   ========================================================================= */
+/* ============================================================================
+   2. GAME DATA: 6 MENUS + FREE TRAY TOOLS + RECIPES + 30 SVG FURNITURE + 6 EVENTS
+   ============================================================================ */
 const MENUS = [
-  { id: 'egg_roll', name: '명란 치즈 계란말이', price: 14000, unlockCost: 0, stockCost: 3500, icon: '🥚', steps: ['기름칠(드래그)', '계란물 붓기(자유 드로잉)', '명란·치즈 토핑(클릭)', '3단 말기(오른쪽→왼쪽 드래그)', '소스 데코(드래그)'] },
-  { id: 'pork_kimchi', name: '삼겹살 김치 철판볶음', price: 18000, unlockCost: 0, stockCost: 4800, icon: '🥓', steps: ['생삼겹 굽기(클릭 투입 & 뒤집기)', '김치·대파 투입(클릭)', '스테인리스 뚜껑 덮기', '강불 마무리 볶기(뒤집기/웍질)'] },
-  { id: 'okonomiyaki', name: '해물 오코노미야끼', price: 17000, unlockCost: 0, stockCost: 4500, icon: '🥞', steps: ['양배추 반죽 붓기(자유 드로잉)', '해물 토핑(클릭)', '앞/뒷면 익히기(뒤집기)', '소스·가쓰오부시(드래그)'] },
-  { id: 'cube_steak', name: '갈릭 버터 큐브 스테이크', price: 24000, unlockCost: 35000, stockCost: 7000, icon: '🥩', steps: ['버터·편마늘 볶기(클릭)', '큐브 스테이크 시어링(클릭/뒤집기)', '버터 베이스팅(드래그)', '푸른 와인 플람베'] },
-  { id: 'buldak_rice', name: '매콤 불닭 치즈 철판볶음밥', price: 16000, unlockCost: 25000, stockCost: 4200, icon: '🍚', steps: ['불닭 볶기(클릭/웍질)', '밥 펴기(드래그)', '바닥 누룽지 감으로 굽기', '치즈 뚜껑 녹이기'] },
-  { id: 'truffle_yakisoba', name: '트러플 한우 야끼소바', price: 22000, unlockCost: 45000, stockCost: 6200, icon: '🍜', steps: ['중화면 굽기(클릭)', '차돌·숙주 투입(클릭)', '특제소스 공중 웍질(뒤집기)', '반숙란·트러플 오일(클릭)'] }
+  {
+    id: 'egg_roll',
+    name: '명란 치즈 계란말이',
+    icon: '🥚',
+    price: 15000,
+    unlockCost: 0,
+    tools: [
+      { id: 'oil', emoji: '🫙', label: '식용유', hint: '철판 위를 드래그해 얇은 기름막을 두르세요' },
+      { id: 'egg_batter', emoji: '🥚', label: '계란물', hint: '드래그해서 노란 계란 지단을 넓게 부어주세요' },
+      { id: 'mentaiko', emoji: '🐟', label: '명란', hint: '계란 위에 터치해 선홍빛 명란을 올려주세요' },
+      { id: 'cheese', emoji: '🧀', label: '치즈', hint: '계란 위에 터치해 모짜렐라 치즈를 뿌려주세요' },
+      { id: 'roll_spatula', emoji: '🥄', label: '뒤집개(말기)', hint: '오른쪽→왼쪽으로 3번 드래그해 돌돌 말아주세요!' },
+      { id: 'mayo_sauce', emoji: '🍶', label: '마요/소스', hint: '완성된 계란말이 위에 드래그해 소스를 뿌리세요' }
+    ],
+    idealOrder: ['oil', 'egg_batter', 'mentaiko', 'cheese', 'roll_spatula', 'mayo_sauce'],
+    recipeSteps: [
+      '식용유를 골라 철판에 얇게 드래그해 윤기 나는 기름막을 두릅니다.',
+      '계란물을 선택해 철판 중앙에 넓고 고르게 드래그해 붓습니다.',
+      '계란 가장자리가 노릇해지기 시작할 때 명란과 치즈를 골고루 올립니다.',
+      '뒤집개(말기)를 선택해 오른쪽에서 왼쪽으로 3번 드래그하여 도톰하게 맙니다.',
+      '마요/소스로 지그재그 데코를 완성한 뒤 서빙하세요!'
+    ],
+    tip: '기름(투명 광택) → 노란 계란물 → 명란·치즈 순서로 조리하면 최고 점수를 받습니다!'
+  },
+  {
+    id: 'pork_kimchi',
+    name: '삼겹살 김치 철판볶음',
+    icon: '🥓',
+    price: 19000,
+    unlockCost: 0,
+    tools: [
+      { id: 'oil', emoji: '🫙', label: '식용유', hint: '철판에 가볍게 식용유를 둘러주세요' },
+      { id: 'pork', emoji: '🥓', label: '삼겹살', hint: '터치해서 생삼겹살을 철판에 올려 구워주세요' },
+      { id: 'kimchi', emoji: '🥬', label: '김치', hint: '터치해서 잘 익은 배추김치를 올려주세요' },
+      { id: 'scallion', emoji: '🧅', label: '대파/야채', hint: '터치해서 아삭한 대파를 뿌려주세요' },
+      { id: 'lid', emoji: '🍳', label: '뚜껑 덮기/열기', hint: '철판을 터치해 스테인리스 뚜껑을 덮거나 여세요' },
+      { id: 'stir', emoji: '🥄', label: '볶기', hint: '드래그하거나 터치해 재료들을 고루 볶아주세요' }
+    ],
+    idealOrder: ['oil', 'pork', 'kimchi', 'scallion', 'lid', 'stir'],
+    recipeSteps: [
+      '식용유를 살짝 두른 뒤 삼겹살을 올려 노릇한 그릴 자국이 날 때까지 굽습니다.',
+      '삼겹살 기름이 올라오면 김치와 대파를 투입합니다.',
+      '뚜껑 덮기/열기로 스테인리스 뚜껑을 덮어 육즙과 김치 향이 배게 쪄냅니다.',
+      '뚜껑을 열고 볶기 도구나 뒤집기/웍질로 강불 마무리 후 서빙하세요!'
+    ],
+    tip: '뚜껑을 덮으면 흩어진 재료들이 뚜껑 안쪽으로 깔끔하게 모여 촉촉하게 익습니다.'
+  },
+  {
+    id: 'okonomiyaki',
+    name: '해물 오코노미야끼',
+    icon: '🥞',
+    price: 18000,
+    unlockCost: 0,
+    tools: [
+      { id: 'oil', emoji: '🫙', label: '식용유', hint: '철판에 식용유를 고르게 발라주세요' },
+      { id: 'oko_batter', emoji: '🥣', label: '반죽', hint: '동그랗게 드래그해 반죽을 부으세요(모양 그대로 유지!)' },
+      { id: 'seafood', emoji: '🦐', label: '해물/베이컨', hint: '반죽 위에 새우·오징어·베이컨을 고루 올리세요' },
+      { id: 'oko_sauce', emoji: '🍶', label: '소스/가쓰오', hint: '앞뒤로 잘 익힌 뒤 드래그해 소스와 가쓰오부시를 뿌리세요' }
+    ],
+    idealOrder: ['oil', 'oko_batter', 'seafood', 'oko_sauce'],
+    recipeSteps: [
+      '식용유를 두른 철판에 반죽을 최대한 둥글고 도톰하게 드래그해 붓습니다.',
+      '반죽 위에 해물/베이컨을 빈 곳 없이 골고루 토핑합니다.',
+      '아랫면이 노릇해지면 하단 [🔄 뒤집기/웍질]로 뒤집어 반대면도 익힙니다.',
+      '앞뒷면이 모두 노릇해지면 소스/가쓰오로 마무리해 서빙하세요!'
+    ],
+    tip: '처음 부은 반죽 모양 그대로 뒤집히므로 원형에 가깝게 붓는 것이 고득점 비결!'
+  },
+  {
+    id: 'cube_steak',
+    name: '갈릭 버터 큐브 스테이크',
+    icon: '🥩',
+    price: 25000,
+    unlockCost: 32000,
+    tools: [
+      { id: 'butter', emoji: '🧈', label: '버터', hint: '터치/드래그해 고소한 버터를 녹여주세요' },
+      { id: 'garlic', emoji: '🧄', label: '편마늘', hint: '터치해 편마늘을 올려 향을 내주세요' },
+      { id: 'steak', emoji: '🥩', label: '큐브스테이크', hint: '터치해 마블링 가득한 큐브 스테이크를 올리세요' },
+      { id: 'baste', emoji: '🥄', label: '버터끼얹기', hint: '스테이크 위를 드래그해 녹인 버터를 끼얹어주세요' },
+      { id: 'flambe', emoji: '🍷', label: '와인불쇼', hint: '철판을 터치해 푸른 와인 플람베로 불향을 입히세요!' }
+    ],
+    idealOrder: ['butter', 'garlic', 'steak', 'baste', 'flambe'],
+    recipeSteps: [
+      '버터를 녹이고 편마늘을 올려 마늘 기름을 냅니다.',
+      '큐브 스테이크를 올려 다이아몬드 그릴 자국이 나게 시어링합니다.',
+      '버터끼얹기로 고기 위에 육즙과 버터를 계속 끼얹어주세요.',
+      '마무리로 와인불쇼를 터치해 화려한 푸른 불꽃으로 잡내를 날립니다!'
+    ],
+    tip: '스테이크는 너무 오래 구우면 질겨지니 진갈색 시어링이 올라올 때 서빙하세요.'
+  },
+  {
+    id: 'buldak_rice',
+    name: '매콤 불닭 치즈 볶음밥',
+    icon: '🍚',
+    price: 17000,
+    unlockCost: 24000,
+    tools: [
+      { id: 'oil', emoji: '🫙', label: '식용유', hint: '철판에 식용유를 둘러주세요' },
+      { id: 'buldak', emoji: '🍗', label: '불닭', hint: '터치해 매콤한 불닭 토핑을 올려주세요' },
+      { id: 'rice', emoji: '🍚', label: '밥', hint: '드래그해 철판 위에 밥을 넓게 펴주세요' },
+      { id: 'stir', emoji: '🥄', label: '펴기/볶기', hint: '드래그해 불닭과 밥을 골고루 볶아 누룽지를 만드세요' },
+      { id: 'cheese', emoji: '🧀', label: '치즈', hint: '볶음밥 위에 치즈를 듬뿍 올려주세요' },
+      { id: 'lid', emoji: '🍳', label: '뚜껑', hint: '터치해 뚜껑을 덮어 치즈를 사르르 녹여주세요' }
+    ],
+    idealOrder: ['oil', 'buldak', 'rice', 'stir', 'cheese', 'lid'],
+    recipeSteps: [
+      '식용유를 두르고 매콤한 불닭을 먼저 볶아 향을 냅니다.',
+      '밥을 넓게 펴고 펴기/볶기로 고르게 섞으며 바닥에 누룽지를 만듭니다.',
+      '치즈를 듬뿍 올린 뒤 뚜껑을 덮어 치즈가 녹으면 열어 서빙하세요!'
+    ],
+    tip: '뚜껑을 덮고 2~3초 기다리면 치즈가 먹음직스럽게 녹아내립니다.'
+  },
+  {
+    id: 'truffle_yakisoba',
+    name: '트러플 한우 야끼소바',
+    icon: '🍜',
+    price: 23000,
+    unlockCost: 42000,
+    tools: [
+      { id: 'oil', emoji: '🫙', label: '식용유', hint: '철판에 식용유를 둘러주세요' },
+      { id: 'noodle', emoji: '🍜', label: '중화면', hint: '터치/드래그해 쫄깃한 중화면을 올려주세요' },
+      { id: 'hanwoo', emoji: '🥩', label: '한우/숙주', hint: '터치해 한우 차돌박이와 아삭한 숙주를 넣으세요' },
+      { id: 'yaki_sauce', emoji: '🍶', label: '특제소스', hint: '드래그해 진한 특제 야끼소바 소스를 뿌리세요' },
+      { id: 'egg_truffle', emoji: '🍳', label: '반숙/트러플', hint: '터치해 반숙란과 블랙 트러플을 올려 마무리하세요' }
+    ],
+    idealOrder: ['oil', 'noodle', 'hanwoo', 'yaki_sauce', 'egg_truffle'],
+    recipeSteps: [
+      '식용유에 중화면을 먼저 올려 겉면을 살짝 노릇하게 굽습니다.',
+      '한우/숙주를 투입하고 특제소스를 뿌린 뒤 [🔄 뒤집기/웍질]로 볶아냅니다.',
+      '마지막으로 반숙란과 트러플을 중앙에 올려 고급스럽게 서빙하세요!'
+    ],
+    tip: '소스를 뿌린 뒤 웍질을 2회 이상 해주면 불향 점수가 크게 올라갑니다.'
+  }
 ];
 
 const THEMES = [
-  { id: 'cat', name: '고양이 테마', color: '#f59e0b', bonusText: '팁 +15%' },
-  { id: 'dog', name: '강아지 테마', color: '#fb923c', bonusText: '손님 인내심 +15%' },
-  { id: 'jp', name: '일본풍 이자카야', color: '#ef4444', bonusText: 'VIP 확률 +10%' },
-  { id: 'kr', name: '한국풍 레트로 포차', color: '#22c55e', bonusText: '메뉴 단가 +8%' },
-  { id: 'future', name: '미래풍 사이버', color: '#38bdf8', bonusText: '조리 속도 최적화' },
-  { id: 'royal', name: '왕실풍 럭셔리', color: '#c084fc', bonusText: 'VIP 팁 +25%' }
+  { id: 'cat', name: '고양이', color: '#f59e0b' },
+  { id: 'dog', name: '강아지', color: '#fb923c' },
+  { id: 'jp', name: '일본풍', color: '#ef4444' },
+  { id: 'kr', name: '한국풍', color: '#22c55e' },
+  { id: 'future', name: '미래풍', color: '#38bdf8' },
+  { id: 'royal', name: '왕실풍', color: '#c084fc' }
 ];
-
-function makeFurnitureSVG(theme, idx) {
-  const c = THEMES.find(t => t.id === theme).color;
-  const shapes = [
-    `<rect x="14" y="20" width="52" height="44" rx="8" fill="${c}" opacity="0.25" stroke="${c}" stroke-width="3"/><circle cx="40" cy="42" r="14" fill="${c}"/>`,
-    `<path d="M18 62 L40 16 L62 62 Z" fill="${c}" opacity="0.3" stroke="${c}" stroke-width="3"/><circle cx="40" cy="44" r="8" fill="#fff3c4"/>`,
-    `<rect x="20" y="14" width="40" height="52" rx="14" fill="${c}" opacity="0.28" stroke="${c}" stroke-width="3"/><line x1="20" y1="40" x2="60" y2="40" stroke="${c}" stroke-width="3"/>`,
-    `<circle cx="40" cy="40" r="24" fill="${c}" opacity="0.22" stroke="${c}" stroke-width="3"/><rect x="30" y="30" width="20" height="20" rx="4" fill="${c}"/>`,
-    `<polygon points="40,12 64,30 55,62 25,62 16,30" fill="${c}" opacity="0.28" stroke="${c}" stroke-width="3"/><circle cx="40" cy="38" r="9" fill="#fff"/>`
-  ];
-  const icons = { cat: '🐱', dog: '🐶', jp: '🏮', kr: '🍶', future: '🤖', royal: '👑' };
-  return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">${shapes[idx % 5]}<text x="40" y="48" text-anchor="middle" font-size="22">${icons[theme]}</text></svg>`;
-}
-
-const FURNITURE = [];
 const FURN_NAMES = {
-  cat: ['냥이 네온사인', '캣타워 선반', '식빵냥 쿠션의자', '발바닥 조명등', '황금 마네키네코'],
-  dog: ['멍뭉이 웰컴보드', '뼈다귀 벽선반', '시바견 인형석', '댕댕이 무드등', '골든 리트리버 동상'],
-  jp: ['붉은 초롱불', '노렌 천막 커튼', '사케 진열장', '다다미 좌식탁', '벚꽃 병풍'],
-  kr: ['을지로 레트로 간판', '자개 무늬 테이블', '양은 주전자 장식', '민속 탈 액자', '포차 천막 조명'],
-  future: ['홀로그램 메뉴판', '네온 아크릴 바', 'AI 서빙 드론독', '사이버 펄스 조명', '크롬 메탈 부스'],
-  royal: ['크리스탈 샹들리에', '벨벳 로얄 체어', '황금 액자 거울', '대리석 와인랙', '왕관 엠블럼']
+  cat: ['냥이 네온', '캣타워 선반', '식빵냥 의자', '발바닥 조명', '황금 마네키'],
+  dog: ['멍뭉 보드', '뼈다귀 선반', '시바 인형', '댕댕 무드등', '리트리버 상'],
+  jp: ['붉은 초롱', '노렌 커튼', '사케 진열장', '다다미 탁자', '벚꽃 병풍'],
+  kr: ['레트로 간판', '자개 테이블', '양은 주전자', '하회탈 액자', '포차 조명'],
+  future: ['홀로 메뉴판', '네온 아크릴', 'AI 드론독', '사이버 펄스', '크롬 부스'],
+  royal: ['샹들리에', '벨벳 체어', '황금 거울', '대리석 랙', '왕관 엠블럼']
 };
+const FURNITURE = [];
 THEMES.forEach((t, ti) => {
   FURN_NAMES[t.id].forEach((name, i) => {
     FURNITURE.push({
@@ -815,53 +1138,60 @@ THEMES.forEach((t, ti) => {
       theme: t.id,
       themeName: t.name,
       name,
-      price: 12000 + i * 8000 + ti * 2000,
-      appeal: 10 + i * 7 + ti * 3,
-      comment: `${name}! 손님들이 사진을 찍어가며 감탄합니다.`
+      price: 10000 + i * 7500 + ti * 2000,
+      appeal: 10 + i * 6 + ti * 3,
+      comment: `${name} 덕분에 매장 분위기가 살아나 손님들이 감탄해요!`
     });
   });
 });
 
+function makeFurnSVG(theme, idx) {
+  const c = THEMES.find(t => t.id === theme).color;
+  const icons = { cat: '🐱', dog: '🐶', jp: '🏮', kr: '🍶', future: '🤖', royal: '👑' };
+  const shapes = [
+    `<rect x="12" y="18" width="56" height="44" rx="10" fill="${c}" opacity="0.25" stroke="${c}" stroke-width="3"/><circle cx="40" cy="40" r="14" fill="${c}"/>`,
+    `<path d="M16 62 L40 16 L64 62 Z" fill="${c}" opacity="0.28" stroke="${c}" stroke-width="3"/>`,
+    `<rect x="18" y="12" width="44" height="56" rx="14" fill="${c}" opacity="0.26" stroke="${c}" stroke-width="3"/><line x1="18" y1="40" x2="62" y2="40" stroke="${c}" stroke-width="3"/>`,
+    `<circle cx="40" cy="40" r="24" fill="${c}" opacity="0.22" stroke="${c}" stroke-width="3"/><rect x="28" y="28" width="24" height="24" rx="5" fill="${c}"/>`,
+    `<polygon points="40,10 66,30 56,64 24,64 14,30" fill="${c}" opacity="0.26" stroke="${c}" stroke-width="3"/>`
+  ];
+  return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">${shapes[idx % 5]}<text x="40" y="48" text-anchor="middle" font-size="22">${icons[theme]}</text></svg>`;
+}
+
 const EVENTS = [
-  { id: 'rent_double', title: '🏢 건물주 월세 인상!', desc: '갑작스러운 건물주의 통보! 오늘 하루 가게 월세가 2배(40,000원)로 청구됩니다.', badge: '🏢 월세 2배' },
-  { id: 'rival_open', title: '🔥 옆집 경쟁 철판집 오픈', desc: '옆집에 새 철판집이 열었습니다! 손님 유치를 위해 오늘 전 메뉴 가격을 20% 인하합니다.', badge: '📉 가격 -20%' },
-  { id: 'sns_viral', title: '📱 SNS 맛집 입소문!', desc: '인플루언서의 철판 영상이 대박났습니다! 오늘 전 메뉴 가격 +30% 인상 & 손님 방문 속도 증가!', badge: '📈 가격 +30%' },
-  { id: 'vip_group', title: '👑 단골 VIP 단체 예약', desc: '미식가 VIP 모임이 방문합니다! VIP 손님 등장 확률 대폭 상승 & 팁 1.5배!', badge: '👑 VIP 팁 1.5x' },
-  { id: 'wholesale_drop', title: '🚚 식자재 도매가 폭락', desc: '산지 직송 풍년! 오늘 마감 정비 시 재료 발주 비용이 50% 할인됩니다.', badge: '🥬 발주 -50%' },
-  { id: 'rainy_pocha', title: '🌧️ 비 오는 날 포차 감성', desc: '빗소리와 철판 지글거림의 완벽한 조화! 오늘 서빙 시 기본 팁 +2,000원 보너스!', badge: '🌧️ 팁 +2천원' }
+  { id: 'rent_double', title: '🏢 건물주 월세 인상!', desc: '갑작스러운 건물주의 통보! 오늘 하루 가게 월세가 2배(40,000원)로 청구됩니다.', badge: '🏢월세2배' },
+  { id: 'rival_open', title: '🔥 옆집 경쟁 철판집 오픈', desc: '옆집에 새 철판집이 열었습니다! 오늘 전 메뉴 가격을 20% 인하해 손님을 지킵니다.', badge: '📉가격-20%' },
+  { id: 'sns_viral', title: '📱 SNS 맛집 입소문!', desc: '철판 요리 쇼츠 영상이 대박났습니다! 오늘 전 메뉴 가격 +30% 상승!', badge: '📈가격+30%' },
+  { id: 'vip_group', title: '👑 미식가 VIP 단체 예약', desc: 'VIP 손님 등장 확률이 대폭 오르고 팁이 1.5배로 늘어납니다!', badge: '👑VIP1.5x' },
+  { id: 'rainy_pocha', title: '🌧️ 비 오는 날 포차 감성', desc: '빗소리와 지글지글 철판의 조화! 오늘 서빙마다 기본 팁 +2,500원 보너스!', badge: '🌧️팁+2.5천' },
+  { id: 'discount_decor', title: '🛋️ 인테리어 박람회 특가', desc: '오늘 마감 정비 시 모든 가구 가격이 30% 할인됩니다!', badge: '🛋️가구-30%' }
 ];
 
-/* =========================================================================
-   3. GAME STATE & PERSISTENCE (localStorage)
-   ========================================================================= */
-const SAVE_KEY = 'iron_and_roll_v2_save';
+/* ============================================================================
+   3. STATE & PERSISTENCE
+   ============================================================================ */
+const SAVE_KEY = 'iron_roll_mobile_v3';
 let state = {
   day: 1,
   money: 50000,
   unlockedMenus: ['egg_roll', 'pork_kimchi', 'okonomiyaki'],
-  stock: { egg_roll: 8, pork_kimchi: 8, okonomiyaki: 8, cube_steak: 0, buldak_rice: 0, truffle_yakisoba: 0 },
-  ingredientGrade: 1, // 1~5
-  staffCount: 0,      // 0~3 (increases patience & tips)
+  ingredientGrade: 1,
   ownedFurniture: [],
   placedFurniture: [],
   tutorialSeen: false,
   activeEvent: null,
-  dayStats: { revenue: 0, tips: 0, served: 0, failedUnordered: 0, rent: 20000 }
+  dayStats: { revenue: 0, tips: 0, served: 0, rent: 20000 }
 };
 
 function saveGame() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){}
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 function loadGame() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      state = { ...state, ...parsed };
-    }
-  } catch(e){}
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
 }
-
 function getTotalAppeal() {
   let sum = 0;
   const counts = {};
@@ -872,322 +1202,376 @@ function getTotalAppeal() {
       counts[f.theme] = (counts[f.theme] || 0) + 1;
     }
   });
-  Object.values(counts).forEach(c => {
-    if (c >= 3) sum += 25;
-    if (c >= 5) sum += 40;
-  });
+  Object.values(counts).forEach(c => { if (c >= 3) sum += 20; if (c >= 5) sum += 35; });
   return sum;
 }
 
-/* =========================================================================
-   4. DAY CYCLE, ORDERS & EVENTS
-   ========================================================================= */
-let phase = 'open'; // 'open' | 'prep'
-let timeLeft = 180; // 3 minutes
-let orders = [];
-let orderIdSeq = 1;
-let lastSpawnTime = 0;
-let dayTimerInterval = null;
+/* ============================================================================
+   4. UI HELPERS & SCREEN MANAGEMENT
+   ============================================================================ */
+let phase = 'hall'; // 'hall' | 'cook' | 'prep'
+let timeLeft = 180;
+let dayTimer = null;
+let currentCustomer = null;
 
 function toast(msg) {
-  const box = document.getElementById('toastBox');
-  const el = document.createElement('div');
-  el.className = 'toast';
-  el.textContent = msg;
-  box.appendChild(el);
-  setTimeout(() => el.remove(), 3200);
+  const w = document.getElementById('toastWrap');
+  const d = document.createElement('div');
+  d.className = 'toast-msg';
+  d.textContent = msg;
+  w.appendChild(d);
+  setTimeout(() => d.remove(), 2600);
+}
+
+function showScreen(name) {
+  phase = name;
+  document.getElementById('screenHall').classList.toggle('active', name === 'hall');
+  document.getElementById('screenCook').classList.toggle('active', name === 'cook');
+  document.getElementById('screenPrep').classList.toggle('active', name === 'prep');
+  if (name === 'cook') {
+    setTimeout(resizeCanvas, 20);
+  } else {
+    AudioFX.stopSizzle();
+  }
 }
 
 function updateHUD() {
-  document.getElementById('hudDay').textContent = `📅 ${state.day}일차`;
+  document.getElementById('hudDay').textContent = `📅 ${state.day}일`;
   const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
   const s = String(timeLeft % 60).padStart(2, '0');
-  document.getElementById('hudTimer').textContent = phase === 'open' ? `⏱ ${m}:${s}` : '🌙 마감 정비';
-  document.getElementById('hudMoney').textContent = `💰 ${state.money.toLocaleString()}원`;
-  document.getElementById('hudAppeal').textContent = `✨ 매력도 ${getTotalAppeal()}`;
-  const evBadge = document.getElementById('hudEvent');
+  document.getElementById('hudTimer').textContent = phase === 'prep' ? '🌙 마감' : `⏱ ${m}:${s}`;
+  document.getElementById('hudMoney').textContent = `💰 ${state.money.toLocaleString()}`;
+  const ev = document.getElementById('hudEvent');
   if (state.activeEvent) {
-    evBadge.style.display = 'inline-flex';
-    evBadge.textContent = state.activeEvent.badge;
+    ev.style.display = 'inline-flex';
+    ev.textContent = state.activeEvent.badge;
   } else {
-    evBadge.style.display = 'none';
+    ev.style.display = 'none';
   }
+  document.getElementById('hallAppealText').textContent = `✨ 매력도 ${getTotalAppeal()}`;
+  document.getElementById('hallServedText').textContent = `🍽️ 오늘 서빙 ${state.dayStats.served}건`;
 }
 
-function showCurrentEventInfo() {
+function openEventModal() {
   if (!state.activeEvent) return;
-  document.getElementById('eventModalTitle').textContent = state.activeEvent.title;
-  document.getElementById('eventModalBody').textContent = state.activeEvent.desc;
+  document.getElementById('eventTitle').textContent = state.activeEvent.title;
+  document.getElementById('eventDesc').textContent = state.activeEvent.desc;
   document.getElementById('eventModal').classList.add('open');
 }
-
-function triggerEventIfNeeded() {
-  if (state.day % 3 === 0) {
-    const ev = EVENTS[Math.floor(Math.random() * EVENTS.length)];
-    state.activeEvent = ev;
-    showCurrentEventInfo();
-  } else {
-    state.activeEvent = null;
-  }
-  updateHUD();
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
 }
 
-function spawnOrder() {
-  if (orders.length >= 5) return;
-  const available = state.unlockedMenus;
-  const menuId = available[Math.floor(Math.random() * available.length)];
+/* ============================================================================
+   5. HALL SCREEN: DECOR BACKGROUND & CUSTOMER ORDER FLOW
+   ============================================================================ */
+function makeCustomerSVG(isVip, seed) {
+  const hairCols = ['#292524', '#5c3a21', '#7c2d12', '#1e293b', '#9a3412'];
+  const shirtCols = isVip ? ['#7e22ce', '#b45309'] : ['#2563eb', '#059669', '#dc2626', '#475569'];
+  const hair = hairCols[seed % hairCols.length];
+  const shirt = shirtCols[seed % shirtCols.length];
+  return `
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M24 118 Q60 88 96 118 Z" fill="${shirt}" stroke="#1c1917" stroke-width="2"/>
+    <circle cx="60" cy="56" r="28" fill="#fde2c4" stroke="#d9a066" stroke-width="2"/>
+    <path d="M32 52 Q34 22 60 22 Q86 22 88 52 Q75 38 60 40 Q45 38 32 52 Z" fill="${hair}"/>
+    ${isVip ? '<polygon points="44,24 50,10 60,20 70,10 76,24" fill="#facc15" stroke="#b45309" stroke-width="2"/>' : ''}
+    <circle cx="49" cy="56" r="3.5" fill="#1c1917"/>
+    <circle cx="71" cy="56" r="3.5" fill="#1c1917"/>
+    <ellipse cx="42" cy="63" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.5"/>
+    <ellipse cx="78" cy="63" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.5"/>
+    <path d="M53 67 Q60 73 67 67" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function renderHallDecor() {
+  const layer = document.getElementById('hallDecorLayer');
+  layer.innerHTML = state.placedFurniture.slice(0, 12).map((id, i) => {
+    const f = FURNITURE.find(x => x.id === id);
+    const left = 5 + ((i * 21) % 82);
+    const top = 12 + ((i * 19) % 44);
+    return `<div class="hall-decor-item" style="left:${left}%; top:${top}%;">${makeFurnSVG(f.theme, parseInt(f.id.split('_')[1]))}</div>`;
+  }).join('');
+}
+
+function spawnCustomer() {
+  const menuId = state.unlockedMenus[Math.floor(Math.random() * state.unlockedMenus.length)];
+  const menu = MENUS.find(x => x.id === menuId);
   const appeal = getTotalAppeal();
-  let vipChance = Math.min(0.45, 0.08 + appeal * 0.002);
-  if (state.activeEvent && state.activeEvent.id === 'vip_group') vipChance = 0.65;
-  const isVip = Math.random() < vipChance;
+  let vipProb = Math.min(0.45, 0.1 + appeal * 0.0025);
+  if (state.activeEvent && state.activeEvent.id === 'vip_group') vipProb = 0.65;
+  const isVip = Math.random() < vipProb;
   const names = isVip
-    ? ['👑 미식가 평론가', '👑 단골 회장님', '👑 인플루언서', '👑 셰프 지망생']
-    : ['직장인 김대리', '대학생 민수', '단골 지은', '야근러 박과장', '커플 손님', '동네 주민'];
-  const maxPatience = (isVip ? 75 : 65) + state.staffCount * 10;
-  orders.push({
-    id: orderIdSeq++,
+    ? ['👑 미식가 평론가', '👑 단골 회장님', '👑 먹방 유튜버']
+    : ['직장인 김대리', '대학생 민수', '단골 지은', '야근러 박과장', '동네 주민'];
+  const quotes = [
+    `"${menu.name} 하나 맛있게 구워주세요!"`,
+    `"여기 ${menu.name} 기가 막히다던데 기대할게요!"`,
+    `"배고파요~ ${menu.name} 빨리 부탁드립니다!"`
+  ];
+  const maxP = isVip ? 55 : 48;
+  currentCustomer = {
     menuId,
-    customer: names[Math.floor(Math.random() * names.length)],
+    name: names[Math.floor(Math.random() * names.length)],
     isVip,
-    patience: maxPatience,
-    maxPatience
-  });
-  renderOrders();
-  renderMenuGrid();
+    quote: quotes[Math.floor(Math.random() * quotes.length)],
+    patience: maxP,
+    maxPatience: maxP,
+    seed: Math.floor(Math.random() * 100)
+  };
+  renderHallCustomer();
 }
 
-function renderOrders() {
-  const list = document.getElementById('ordersList');
-  document.getElementById('orderCountBadge').textContent = `${orders.length}명 대기`;
-  if (orders.length === 0) {
-    list.innerHTML = `<div style="color:var(--text-dim); font-size:0.84rem; text-align:center; padding:18px 0;">손님이 입장하고 있습니다...</div>`;
-    return;
-  }
-  list.innerHTML = orders.map(o => {
-    const m = MENUS.find(x => x.id === o.menuId);
-    const pct = Math.max(0, (o.patience / o.maxPatience) * 100);
-    const col = pct > 50 ? 'var(--green)' : pct > 25 ? 'var(--gold)' : 'var(--red)';
-    return `
-      <div class="order-card ${o.isVip ? 'vip' : ''}" onclick="selectMenu('${o.menuId}')">
-        <div class="order-top">
-          <span>${m.icon} ${m.name}</span>
-          <span style="font-size:0.74rem; color:${o.isVip ? 'var(--gold)' : 'var(--text-dim)'};">${o.customer}</span>
-        </div>
-        <div class="order-sub">
-          <span>${o.isVip ? '⭐ VIP (팁 대폭 상승)' : '일반 손님'}</span>
-          <span>남은 인내심 ${Math.ceil(o.patience)}초</span>
-        </div>
-        <div class="patience-bar"><div class="patience-fill" style="width:${pct}%; background:${col};"></div></div>
-      </div>
-    `;
-  }).join('');
+function renderHallCustomer() {
+  if (!currentCustomer) return;
+  const menu = MENUS.find(x => x.id === currentCustomer.menuId);
+  let price = menu.price + (state.ingredientGrade - 1) * 1500;
+  if (state.activeEvent && state.activeEvent.id === 'rival_open') price = Math.round(price * 0.8);
+  if (state.activeEvent && state.activeEvent.id === 'sns_viral') price = Math.round(price * 1.3);
+
+  const bubble = document.getElementById('custBubble');
+  bubble.className = 'speech-bubble' + (currentCustomer.isVip ? ' vip' : '');
+  document.getElementById('custName').textContent = currentCustomer.name + (currentCustomer.isVip ? ' (VIP 팁↑)' : '');
+  document.getElementById('custPrice').textContent = `${price.toLocaleString()}원`;
+  document.getElementById('custOrderTitle').textContent = `${menu.icon} ${menu.name}`;
+  document.getElementById('custQuote').textContent = currentCustomer.quote;
+  document.getElementById('custAvatar').innerHTML = makeCustomerSVG(currentCustomer.isVip, currentCustomer.seed);
+  updateCustomerPatienceUI();
 }
 
-function renderMenuGrid() {
-  const grid = document.getElementById('menuGrid');
-  const orderedSet = new Set(orders.map(o => o.menuId));
-  grid.innerHTML = MENUS.map(m => {
-    const unlocked = state.unlockedMenus.includes(m.id);
-    const st = state.stock[m.id] || 0;
-    const isActive = cook.menuId === m.id;
-    const isOrdered = orderedSet.has(m.id);
-    return `
-      <button class="menu-btn ${isActive ? 'active' : ''} ${isOrdered ? 'ordered-highlight' : ''}"
-        ${(!unlocked || st <= 0) ? 'disabled' : ''}
-        onclick="selectMenu('${m.id}')">
-        <div class="menu-name">${m.icon} ${m.name}</div>
-        <div class="menu-meta">
-          <span>${unlocked ? (m.price / 1000) + '천원' : '🔒 잠김'}</span>
-          <span style="color:${st > 0 ? 'var(--gold)' : 'var(--red)'};">재고 ${st}</span>
-        </div>
-      </button>
-    `;
-  }).join('');
+function updateCustomerPatienceUI() {
+  if (!currentCustomer) return;
+  const pct = Math.max(0, (currentCustomer.patience / currentCustomer.maxPatience) * 100);
+  const bar = document.getElementById('custPatienceBar');
+  bar.style.width = pct + '%';
+  bar.style.background = pct > 50 ? 'var(--green)' : pct > 25 ? 'var(--gold)' : 'var(--red)';
 }
 
-function startDayLoop() {
-  phase = 'open';
+function skipCustomer() {
+  AudioFX.tone(260, 0.08, 'triangle', 0.08);
+  toast('다음 손님을 맞이합니다.');
+  spawnCustomer();
+}
+
+function acceptOrder() {
+  if (!currentCustomer) return;
+  AudioFX.tone(580, 0.09, 'sine', 0.12);
+  startCookingForOrder(currentCustomer.menuId);
+}
+
+/* ============================================================================
+   6. DAY LOOP & CLOSING SETTLEMENT
+   ============================================================================ */
+function startDay() {
   timeLeft = 180;
-  orders = [];
   state.dayStats = {
-    revenue: 0, tips: 0, served: 0, failedUnordered: 0,
+    revenue: 0,
+    tips: 0,
+    served: 0,
     rent: (state.activeEvent && state.activeEvent.id === 'rent_double') ? 40000 : 20000
   };
-  document.getElementById('openScreen').style.display = 'grid';
-  document.getElementById('prepScreen').style.display = 'none';
-  clearGriddle(true);
-  spawnOrder();
+  renderHallDecor();
+  spawnCustomer();
+  showScreen('hall');
   updateHUD();
-  renderMenuGrid();
 
-  if (dayTimerInterval) clearInterval(dayTimerInterval);
-  dayTimerInterval = setInterval(() => {
-    if (phase !== 'open') return;
+  if (dayTimer) clearInterval(dayTimer);
+  dayTimer = setInterval(() => {
+    if (phase === 'prep') return;
     timeLeft--;
-    lastSpawnTime++;
-    const spawnRate = (state.activeEvent && state.activeEvent.id === 'sns_viral') ? 9 : 14;
-    if (lastSpawnTime >= spawnRate) {
-      lastSpawnTime = 0;
-      spawnOrder();
-    }
-    for (let i = orders.length - 1; i >= 0; i--) {
-      orders[i].patience -= 1;
-      if (orders[i].patience <= 0) {
-        toast(`😢 ${orders[i].customer}님이 기다리다 떠났습니다.`);
-        orders.splice(i, 1);
+    if (phase === 'hall' && currentCustomer) {
+      currentCustomer.patience--;
+      updateCustomerPatienceUI();
+      if (currentCustomer.patience <= 0) {
+        toast(`😢 ${currentCustomer.name}님이 기다리다 떠났습니다.`);
+        spawnCustomer();
       }
     }
-    renderOrders();
-    renderMenuGrid();
     updateHUD();
-    if (timeLeft <= 0) {
-      endDay();
-    }
+    if (timeLeft <= 0) finishDay();
   }, 1000);
 }
 
-function endDay() {
-  phase = 'prep';
-  clearInterval(dayTimerInterval);
-  AudioEngine.stopSizzle();
-  clearGriddle(true);
+function finishDay() {
+  clearInterval(dayTimer);
+  AudioFX.stopSizzle();
+  closeModal('recipeModal');
+  closeModal('reportModal');
 
   const rent = state.dayStats.rent;
   state.money -= rent;
   saveGame();
 
-  document.getElementById('openScreen').style.display = 'none';
-  document.getElementById('prepScreen').style.display = 'flex';
-  document.getElementById('prepTitle').textContent = `🌙 ${state.day}일차 영업 마감 정산 & 정비`;
-
-  const net = state.dayStats.revenue + state.dayStats.tips - rent;
-  document.getElementById('settlementBox').innerHTML = `
-    <div class="stat-tile"><div class="stat-label">서빙 완료</div><div class="stat-val">${state.dayStats.served}그릇</div></div>
-    <div class="stat-tile"><div class="stat-label">음식 매출</div><div class="stat-val" style="color:var(--green);">+${state.dayStats.revenue.toLocaleString()}원</div></div>
-    <div class="stat-tile"><div class="stat-label">손님 팁</div><div class="stat-val" style="color:var(--gold);">+${state.dayStats.tips.toLocaleString()}원</div></div>
-    <div class="stat-tile"><div class="stat-label">가게 월세 ${rent > 20000 ? '(이벤트 2배!)' : '(고정)'}</div><div class="stat-val" style="color:var(--red);">-${rent.toLocaleString()}원</div></div>
-    <div class="stat-tile"><div class="stat-label">오늘 순수익</div><div class="stat-val" style="color:${net >= 0 ? 'var(--green)' : 'var(--red)'};">${net >= 0 ? '+' : ''}${net.toLocaleString()}원</div></div>
-  `;
+  showScreen('prep');
   updateHUD();
-  renderPrepTab('furniture');
+  document.getElementById('prepTitle').textContent = `🌙 ${state.day}일차 마감 정산`;
+  const net = state.dayStats.revenue + state.dayStats.tips - rent;
+  document.getElementById('settlementGrid').innerHTML = `
+    <div class="settle-card"><span>음식 매출</span><b style="color:var(--green);">+${state.dayStats.revenue.toLocaleString()}</b></div>
+    <div class="settle-card"><span>손님 팁</span><b style="color:var(--gold);">+${state.dayStats.tips.toLocaleString()}</b></div>
+    <div class="settle-card"><span>월세 ${rent > 20000 ? '(2배)' : ''}</span><b style="color:var(--red);">-${rent.toLocaleString()}</b></div>
+    <div class="settle-card"><span>순수익</span><b style="color:${net >= 0 ? 'var(--green)' : 'var(--red)'};">${net >= 0 ? '+' : ''}${net.toLocaleString()}</b></div>
+  `;
+  switchPrepTab('decor');
 }
 
 function startNextDay() {
   state.day++;
-  saveGame();
-  triggerEventIfNeeded();
-  startDayLoop();
+  if (state.day % 3 === 0) {
+    state.activeEvent = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+    saveGame();
+    startDay();
+    openEventModal();
+  } else {
+    state.activeEvent = null;
+    saveGame();
+    startDay();
+  }
 }
 
-/* =========================================================================
-   5. COOKING ENGINE (No Doneness Bar! Pure Visual/Smoke/Audio + 6 Recipes)
-   ========================================================================= */
+/* ============================================================================
+   7. FREE-TOOL GRIDDLE COOKING ENGINE & HIGH-DETAIL FOOD GRAPHICS
+   ============================================================================ */
 const canvas = document.getElementById('griddleCanvas');
 const ctx = canvas.getContext('2d');
-let cw = 800, ch = 500;
+let cw = 360, ch = 360;
 
 function resizeCanvas() {
   const rect = canvas.parentElement.getBoundingClientRect();
-  cw = Math.max(320, Math.floor(rect.width));
-  ch = Math.max(240, Math.floor(rect.height));
-  canvas.width = cw;
-  canvas.height = ch;
+  if (rect.width < 10 || rect.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cw = Math.floor(rect.width);
+  ch = Math.floor(rect.height);
+  canvas.width = cw * dpr;
+  canvas.height = ch * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 window.addEventListener('resize', resizeCanvas);
 
-let cook = {};
-let isPointerDown = false;
-let pointerStart = null;
-let particles = [];
+const FIRE_LEVELS = [
+  { id: 'low', label: '🔥 약불', rate: 0.0008, color: '#60a5fa' },
+  { id: 'med', label: '🔥 중불', rate: 0.0014, color: '#facc15' },
+  { id: 'high', label: '🔥 강불', rate: 0.0023, color: '#ff6b2b' }
+];
 
-function resetCookState(menuId = null) {
+let cook = null;
+let selectedTool = null;
+let fireIdx = 1;
+let isDragging = false;
+let dragStart = null;
+let lastPt = null;
+let smokeParticles = [];
+
+function initCookState(menuId) {
   cook = {
     menuId,
-    step: 0,
-    heat: 0,         // 0 ~ 1.6 (ideal ~ 0.72 - 1.05, > 1.25 burnt)
-    backHeat: 0,     // for okonomiyaki back side
+    heat: 0,
+    backHeat: 0,
     flipped: false,
     flipCount: 0,
     flipAnim: 0,
     lidClosed: false,
+    lidTimer: 0,
     flambeAnim: 0,
-    oilPts: [],
-    batterPts: [],   // used for egg_roll AND okonomiyaki (preserved shape!)
-    saucePts: [],
-    toppings: [],    // {type, x, y, rot, heat}
-    rollStage: 0,    // 0..3 for egg roll (right -> left corner)
+    flambeDone: false,
+    rollStage: 0, // 0..3 for egg_roll
     basteCount: 0,
+    stirCount: 0,
+    oilPts: [],
+    batterPts: [], // egg_roll & okonomiyaki (preserved shape!)
     ricePts: [],
-    cheeseMelt: 0
+    saucePts: [],
+    toppings: [],  // { type, x, y, rot, size }
+    usedTools: new Set(),
+    actionOrder: []
   };
-  particles = [];
+  smokeParticles = [];
+  fireIdx = 1;
+  updateFireUI();
 }
 
-function clearGriddle(silent = false) {
-  resetCookState(null);
-  AudioEngine.stopSizzle();
-  document.getElementById('currentDishTitle').textContent = '메뉴를 선택해 조리를 시작하세요';
-  document.getElementById('stepBadge').textContent = '대기';
-  document.getElementById('stepGuideText').textContent = '왼쪽에서 손님이 주문한 메뉴를 클릭하면 철판이 달궈집니다.';
-  document.getElementById('flipCountBadge').textContent = '뒤집기/웍질: 0회';
-  document.getElementById('btnFlip').disabled = true;
-  document.getElementById('btnAction').disabled = true;
-  document.getElementById('btnServe').disabled = true;
-  if (!silent) toast('철판을 깨끗하게 비웠습니다.');
-  renderMenuGrid();
-}
-
-function selectMenu(menuId) {
-  if (phase !== 'open') return;
-  if (!state.unlockedMenus.includes(menuId)) return;
-  if ((state.stock[menuId] || 0) <= 0) {
-    toast('재료 재고가 부족합니다! 마감 후 발주하세요.');
-    return;
+function recordToolUse(toolId) {
+  if (!cook.usedTools.has(toolId)) {
+    cook.usedTools.add(toolId);
+    cook.actionOrder.push(toolId);
+    renderTray();
   }
-  state.stock[menuId]--;
-  saveGame();
-  resetCookState(menuId);
-  const m = MENUS.find(x => x.id === menuId);
-  document.getElementById('currentDishTitle').textContent = `${m.icon} ${m.name}`;
-  document.getElementById('btnFlip').disabled = false;
-  document.getElementById('btnAction').disabled = false;
-  document.getElementById('btnServe').disabled = false;
-  AudioEngine.startSizzle();
-  updateStepUI();
-  renderMenuGrid();
 }
 
-function updateStepUI() {
-  if (!cook.menuId) return;
-  const m = MENUS.find(x => x.id === cook.menuId);
-  const st = Math.min(cook.step, m.steps.length - 1);
-  document.getElementById('stepBadge').textContent = `STEP ${st + 1}/${m.steps.length}`;
-  document.getElementById('stepGuideText').textContent = `${m.steps[st]} — 익힘 게이지 없이 색·연기·소리로 감을 잡으세요!`;
-  document.getElementById('flipCountBadge').textContent = `뒤집기/웍질: ${cook.flipCount}회`;
+function startCookingForOrder(menuId) {
+  initCookState(menuId);
+  const menu = MENUS.find(x => x.id === menuId);
+  selectedTool = menu.tools[0].id;
+  document.getElementById('cookDishName').textContent = `${menu.icon} ${menu.name}`;
+  showScreen('cook');
+  renderTray();
+  updateSelectedToolUI();
+  AudioFX.startSizzle();
+}
 
-  const btnAct = document.getElementById('btnAction');
-  if (cook.menuId === 'pork_kimchi' && st === 2) {
-    btnAct.textContent = cook.lidClosed ? '🔓 뚜껑 열기 & 강불 볶기' : '🥘 스테인리스 뚜껑 덮기';
-  } else if (cook.menuId === 'cube_steak' && st === 3) {
-    btnAct.textContent = '🔥 푸른 와인 플람베!';
-  } else if (cook.menuId === 'buldak_rice' && st === 3) {
-    btnAct.textContent = '🧀 치즈 뚜껑 녹이기';
-  } else if (st < m.steps.length - 1) {
-    btnAct.textContent = `➡️ 다음 공정 (${m.steps[st + 1].split('(')[0]})`;
-  } else {
-    btnAct.textContent = '✨ 마무리 단계';
+function resetCurrentCook() {
+  if (!cook) return;
+  const id = cook.menuId;
+  initCookState(id);
+  renderTray();
+  toast('철판을 초기화했습니다. 처음부터 다시 조리하세요!');
+}
+
+function renderTray() {
+  if (!cook) return;
+  const menu = MENUS.find(x => x.id === cook.menuId);
+  const grid = document.getElementById('trayGrid');
+  grid.style.gridTemplateColumns = menu.tools.length <= 4 ? 'repeat(4, 1fr)' : 'repeat(3, 1fr)';
+  grid.innerHTML = menu.tools.map(t => {
+    const sel = selectedTool === t.id ? 'selected' : '';
+    const used = cook.usedTools.has(t.id) ? 'used' : '';
+    return `
+      <button class="tray-item ${sel} ${used}" onclick="selectTool('${t.id}')">
+        <span class="tray-emoji">${t.emoji}</span>
+        <span class="tray-label">${t.label}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectTool(toolId) {
+  selectedTool = toolId;
+  AudioFX.tone(480, 0.04, 'sine', 0.06);
+  renderTray();
+  updateSelectedToolUI();
+}
+
+function updateSelectedToolUI() {
+  if (!cook) return;
+  const menu = MENUS.find(x => x.id === cook.menuId);
+  const t = menu.tools.find(x => x.id === selectedTool);
+  if (t) {
+    document.getElementById('cookToolHint').textContent = t.hint;
+    document.getElementById('activeToolPill').textContent = `${t.emoji} ${t.label}`;
   }
+}
+
+function cycleFireLevel() {
+  fireIdx = (fireIdx + 1) % FIRE_LEVELS.length;
+  updateFireUI();
+  AudioFX.tone(300 + fireIdx * 110, 0.06, 'triangle', 0.08);
+}
+function updateFireUI() {
+  const f = FIRE_LEVELS[fireIdx];
+  document.getElementById('btnFireLevel').textContent = f.label;
+  document.getElementById('heatPill').textContent = `화력: ${f.label}`;
+  document.getElementById('heatPill').style.color = f.color;
 }
 
 function actionFlip() {
-  if (!cook.menuId) return;
+  if (!cook) return;
   cook.flipCount++;
-  cook.flipAnim = 1.0;
-  AudioEngine.playFlip();
+  cook.flipAnim = 1;
+  AudioFX.flip();
 
   if (cook.menuId === 'okonomiyaki') {
-    // Flip batter & toppings horizontally while preserving exact drawn shape!
     cook.flipped = !cook.flipped;
+    // Flip exact drawn batterPts & toppings horizontally!
     if (cook.batterPts.length > 0) {
       let minX = Infinity, maxX = -Infinity;
       cook.batterPts.forEach(p => { if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x; });
@@ -1196,476 +1580,553 @@ function actionFlip() {
       cook.toppings.forEach(t => { t.x = midX - (t.x - midX); });
     }
   } else {
-    // Wok toss / flip jitter for other dishes
     cook.toppings.forEach(t => {
-      t.x = Math.max(cw * 0.18, Math.min(cw * 0.82, t.x + (Math.random() - 0.5) * 34));
-      t.y = Math.max(ch * 0.2, Math.min(ch * 0.8, t.y + (Math.random() - 0.5) * 26));
-      t.rot += (Math.random() - 0.5) * 1.2;
+      t.x = Math.max(cw * 0.14, Math.min(cw * 0.86, t.x + (Math.random() - 0.5) * 32));
+      t.y = Math.max(ch * 0.14, Math.min(ch * 0.86, t.y + (Math.random() - 0.5) * 28));
+      t.rot += (Math.random() - 0.5) * 1.4;
     });
   }
-  updateStepUI();
 }
 
-function actionSpecial() {
-  if (!cook.menuId) return;
-  const m = MENUS.find(x => x.id === cook.menuId);
-
-  if (cook.menuId === 'pork_kimchi' && cook.step === 2) {
-    if (!cook.lidClosed) {
-      cook.lidClosed = true;
-      // Gather all ingredients neatly inside the stainless lid center!
-      const cx = cw * 0.5, cy = ch * 0.5;
-      cook.toppings.forEach(t => {
-        const ang = Math.random() * Math.PI * 2;
-        const rad = Math.random() * Math.min(cw, ch) * 0.19;
-        t.x = cx + Math.cos(ang) * rad;
-        t.y = cy + Math.sin(ang) * rad;
-      });
-      AudioEngine.playFlip();
-      toast('🥘 스테인리스 뚜껑을 덮어 재료들을 촉촉하게 쪄냅니다!');
-      updateStepUI();
-      return;
-    } else {
-      cook.lidClosed = false;
-      cook.step = 3;
-      AudioEngine.playFlip();
-      updateStepUI();
-      return;
-    }
-  }
-
-  if (cook.menuId === 'cube_steak' && cook.step === 3) {
-    cook.flambeAnim = 1.0;
-    AudioEngine.playFlame();
-    toast('🔥 푸른 와인 플람베! 불향이 입혀졌습니다!');
-    return;
-  }
-
-  if (cook.menuId === 'buldak_rice' && cook.step === 3) {
-    cook.cheeseMelt = Math.min(1, cook.cheeseMelt + 0.45);
-    AudioEngine.playFlip();
-    toast('🧀 모짜렐라 치즈가 사르르 녹아내립니다!');
-    return;
-  }
-
-  if (cook.step < m.steps.length - 1) {
-    cook.step++;
-    AudioEngine.playTone(520, 0.08, 'sine', 0.1);
-    updateStepUI();
-  }
-}
-
-/* Pointer Interactions on Canvas */
-function getCanvasPos(e) {
+/* Touch & Mouse Canvas Interaction */
+function getPos(e) {
   const rect = canvas.getBoundingClientRect();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  const pt = e.touches ? e.touches[0] : e;
   return {
-    x: (clientX - rect.left) * (cw / rect.width),
-    y: (clientY - rect.top) * (ch / rect.height)
+    x: Math.max(12, Math.min(cw - 12, pt.clientX - rect.left)),
+    y: Math.max(12, Math.min(ch - 12, pt.clientY - rect.top))
   };
 }
 
-canvas.addEventListener('pointerdown', (e) => {
-  if (!cook.menuId) return;
-  isPointerDown = true;
-  const pos = getCanvasPos(e);
-  pointerStart = pos;
-  handleCanvasInteract(pos, true);
-});
-canvas.addEventListener('pointermove', (e) => {
-  if (!isPointerDown || !cook.menuId) return;
-  const pos = getCanvasPos(e);
-  handleCanvasInteract(pos, false);
-});
-window.addEventListener('pointerup', () => {
-  if (isPointerDown && cook.menuId === 'egg_roll' && cook.step === 3 && pointerStart) {
-    // Check right-to-left drag for rolling
-    if (cook.rollStage < 3) {
-      cook.rollStage++;
-      AudioEngine.playFlip();
-      if (cook.rollStage >= 3) {
-        cook.step = 4;
-        updateStepUI();
+function onPointerDown(e) {
+  if (phase !== 'cook' || !cook || !selectedTool) return;
+  e.preventDefault();
+  isDragging = true;
+  const pos = getPos(e);
+  dragStart = pos;
+  lastPt = pos;
+  applyToolAt(pos, true);
+}
+function onPointerMove(e) {
+  if (!isDragging || phase !== 'cook' || !cook || !selectedTool) return;
+  e.preventDefault();
+  const pos = getPos(e);
+  const dist = Math.hypot(pos.x - lastPt.x, pos.y - lastPt.y);
+  if (dist >= 6) {
+    applyToolAt(pos, false);
+    lastPt = pos;
+  }
+}
+function onPointerUp(e) {
+  if (!isDragging) return;
+  if (cook && selectedTool === 'roll_spatula' && dragStart && lastPt) {
+    // Right-to-left drag rolls the egg!
+    if (dragStart.x - lastPt.x > 35 && cook.batterPts.length >= 6) {
+      if (cook.rollStage < 3) {
+        cook.rollStage++;
+        recordToolUse('roll_spatula');
+        AudioFX.flip();
+        toast(cook.rollStage < 3 ? `🥚 계란말이 ${cook.rollStage}단 말기 완료!` : '✨ 도톰한 명란 치즈 계란말이 완성!');
       }
+    } else if (cook.batterPts.length < 6) {
+      toast('먼저 계란물을 충분히 부어주세요!');
+    } else {
+      toast('오른쪽에서 왼쪽으로 길게 드래그해 말아주세요!');
     }
   }
-  isPointerDown = false;
-  pointerStart = null;
-});
+  isDragging = false;
+  dragStart = null;
+  lastPt = null;
+}
 
-function handleCanvasInteract(pos, isClick) {
-  const id = cook.menuId;
-  const st = cook.step;
+canvas.addEventListener('mousedown', onPointerDown);
+window.addEventListener('mousemove', onPointerMove);
+window.addEventListener('mouseup', onPointerUp);
+canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+canvas.addEventListener('touchmove', onPointerMove, { passive: false });
+window.addEventListener('touchend', onPointerUp);
 
-  if (id === 'egg_roll') {
-    if (st === 0) cook.oilPts.push({ x: pos.x, y: pos.y });
-    else if (st === 1) cook.batterPts.push({ x: pos.x, y: pos.y, r: 22 });
-    else if (st === 2 && isClick) {
-      cook.toppings.push({ type: Math.random() > 0.45 ? 'mentaiko' : 'cheese', x: pos.x, y: pos.y, rot: Math.random() * 6 });
-      AudioEngine.playTone(620, 0.05, 'triangle', 0.08);
-    } else if (st === 4) {
-      cook.saucePts.push({ x: pos.x, y: pos.y });
+function applyToolAt(pos, isTap) {
+  const t = selectedTool;
+
+  // Toggle Lid
+  if (t === 'lid') {
+    if (!isTap) return;
+    cook.lidClosed = !cook.lidClosed;
+    recordToolUse('lid');
+    AudioFX.flip();
+    if (cook.lidClosed) {
+      // Neatly gather all ingredients inside the stainless lid!
+      const cx = cw * 0.5, cy = ch * 0.5;
+      const maxR = Math.min(cw, ch) * 0.24;
+      cook.toppings.forEach(item => {
+        const ang = Math.random() * Math.PI * 2;
+        const r = Math.random() * maxR;
+        item.x = cx + Math.cos(ang) * r;
+        item.y = cy + Math.sin(ang) * r;
+      });
+      toast('🥘 스테인리스 뚜껑을 덮었습니다! (다시 터치하면 열립니다)');
+    } else {
+      toast('💨 뚜껑을 열었습니다! 맛있는 김이 모락모락!');
     }
-  } else if (id === 'pork_kimchi') {
-    if (st === 0 && isClick) {
-      cook.toppings.push({ type: 'pork', x: pos.x, y: pos.y, rot: (Math.random() - 0.5) * 0.8 });
-      AudioEngine.playTone(300, 0.06, 'sine', 0.09);
-    } else if (st === 1 && isClick) {
-      cook.toppings.push({ type: Math.random() > 0.3 ? 'kimchi' : 'scallion', x: pos.x, y: pos.y, rot: Math.random() * 6 });
-      AudioEngine.playTone(460, 0.05, 'triangle', 0.08);
-    }
-  } else if (id === 'okonomiyaki') {
-    if (st === 0) {
-      // Save exact player-drawn batter points!
-      cook.batterPts.push({ x: pos.x, y: pos.y, r: 26 });
-    } else if (st === 1 && isClick) {
-      const types = ['shrimp', 'squid', 'bacon'];
-      cook.toppings.push({ type: types[Math.floor(Math.random() * types.length)], x: pos.x, y: pos.y, rot: Math.random() * 6 });
-      AudioEngine.playTone(540, 0.05, 'sine', 0.08);
-    } else if (st === 3) {
-      cook.saucePts.push({ x: pos.x, y: pos.y });
-    }
-  } else if (id === 'cube_steak') {
-    if (st === 0 && isClick) {
-      cook.toppings.push({ type: Math.random() > 0.35 ? 'garlic' : 'butter', x: pos.x, y: pos.y, rot: Math.random() * 6 });
-    } else if (st === 1 && isClick) {
-      cook.toppings.push({ type: 'steak', x: pos.x, y: pos.y, rot: (Math.random() - 0.5) * 0.5 });
-      AudioEngine.playTone(250, 0.07, 'triangle', 0.1);
-    } else if (st === 2) {
+    return;
+  }
+
+  if (cook.lidClosed) {
+    toast('뚜껑을 먼저 열어주세요!');
+    return;
+  }
+
+  // Wine Flambe
+  if (t === 'flambe') {
+    if (!isTap) return;
+    cook.flambeAnim = 1.0;
+    cook.flambeDone = true;
+    recordToolUse('flambe');
+    AudioFX.flame();
+    toast('🔥 화려한 푸른 와인 플람베! 불향이 입혀졌습니다!');
+    return;
+  }
+
+  // Oil / Butter sheen
+  if (t === 'oil' || t === 'butter') {
+    cook.oilPts.push({ x: pos.x, y: pos.y, r: 24, isButter: t === 'butter' });
+    recordToolUse(t);
+    if (isTap) AudioFX.tone(720, 0.04, 'sine', 0.05);
+    return;
+  }
+
+  // Egg Batter or Okonomiyaki Batter (drawn shape preserved!)
+  if (t === 'egg_batter' || t === 'oko_batter') {
+    cook.batterPts.push({ x: pos.x, y: pos.y, r: t === 'oko_batter' ? 25 : 22 });
+    recordToolUse(t);
+    return;
+  }
+
+  // Rice spreading
+  if (t === 'rice') {
+    cook.ricePts.push({ x: pos.x, y: pos.y, r: 19 });
+    recordToolUse('rice');
+    return;
+  }
+
+  // Sauces
+  if (t === 'mayo_sauce' || t === 'oko_sauce' || t === 'yaki_sauce') {
+    cook.saucePts.push({ x: pos.x, y: pos.y, style: t });
+    recordToolUse(t);
+    return;
+  }
+
+  // Stir / Baste
+  if (t === 'stir' || t === 'baste') {
+    if (t === 'stir') {
+      cook.stirCount++;
+      cook.toppings.forEach(item => {
+        const d = Math.hypot(item.x - pos.x, item.y - pos.y);
+        if (d < 58) {
+          item.x = Math.max(24, Math.min(cw - 24, item.x + (Math.random() - 0.5) * 16));
+          item.y = Math.max(24, Math.min(ch - 24, item.y + (Math.random() - 0.5) * 16));
+          item.rot += (Math.random() - 0.5) * 0.5;
+        }
+      });
+    } else {
       cook.basteCount++;
-      cook.oilPts.push({ x: pos.x, y: pos.y });
+      cook.oilPts.push({ x: pos.x, y: pos.y, r: 18, isButter: true });
     }
-  } else if (id === 'buldak_rice') {
-    if (st === 0 && isClick) {
-      cook.toppings.push({ type: 'buldak', x: pos.x, y: pos.y, rot: Math.random() * 6 });
-    } else if (st === 1) {
-      cook.ricePts.push({ x: pos.x, y: pos.y });
-    }
-  } else if (id === 'truffle_yakisoba') {
-    if (st === 0 && isClick) {
-      cook.toppings.push({ type: 'noodle', x: pos.x, y: pos.y, rot: Math.random() * 6 });
-    } else if (st === 1 && isClick) {
-      cook.toppings.push({ type: Math.random() > 0.45 ? 'beef' : 'sprout', x: pos.x, y: pos.y, rot: Math.random() * 6 });
-    } else if (st === 3 && isClick) {
-      cook.toppings.push({ type: Math.random() > 0.3 ? 'fried_egg' : 'truffle', x: pos.x, y: pos.y, rot: 0 });
-    }
+    recordToolUse(t);
+    return;
+  }
+
+  // Tap-to-place Toppings
+  if (!isTap) return;
+  const tapMap = {
+    mentaiko: ['mentaiko'],
+    cheese: ['cheese'],
+    pork: ['pork'],
+    kimchi: ['kimchi'],
+    scallion: ['scallion'],
+    seafood: ['shrimp', 'squid', 'bacon'],
+    garlic: ['garlic'],
+    steak: ['steak'],
+    buldak: ['buldak'],
+    noodle: ['noodle'],
+    hanwoo: ['beef', 'sprout'],
+    egg_truffle: ['fried_egg', 'truffle']
+  };
+  if (tapMap[t]) {
+    const arr = tapMap[t];
+    const type = arr[cook.toppings.length % arr.length];
+    cook.toppings.push({ type, x: pos.x, y: pos.y, rot: (Math.random() - 0.5) * 1.6 });
+    recordToolUse(t);
+    AudioFX.tone(420 + Math.random() * 140, 0.05, 'triangle', 0.08);
   }
 }
 
-/* =========================================================================
-   6. HIGH-DETAIL FOOD RENDERING (Kimchi, Pork Belly, Steak, Seafood, etc.)
-   ========================================================================= */
-function lerpColor(a, b, t) {
-  const clamped = Math.max(0, Math.min(1, t));
-  const ar = parseInt(a.slice(1,3), 16), ag = parseInt(a.slice(3,5), 16), ab = parseInt(a.slice(5,7), 16);
-  const br = parseInt(b.slice(1,3), 16), bg = parseInt(b.slice(3,5), 16), bb = parseInt(b.slice(5,7), 16);
-  const r = Math.round(ar + (br - ar) * clamped);
-  const g = Math.round(ag + (bg - ag) * clamped);
-  const bl = Math.round(ab + (bb - ab) * clamped);
-  return `rgb(${r},${g},${bl})`;
+/* ==================== HIGH-DETAIL PROCEDURAL FOOD DRAWING ==================== */
+function lerpHex(a, b, t) {
+  const k = Math.max(0, Math.min(1, t));
+  const ar = parseInt(a.slice(1, 3), 16), ag = parseInt(a.slice(3, 5), 16), ab = parseInt(a.slice(5, 7), 16);
+  const br = parseInt(b.slice(1, 3), 16), bg = parseInt(b.slice(3, 5), 16), bb = parseInt(b.slice(5, 7), 16);
+  return `rgb(${Math.round(ar + (br - ar) * k)},${Math.round(ag + (bg - ag) * k)},${Math.round(ab + (bb - ab) * k)})`;
 }
 
-function drawRealisticKimchi(c, x, y, rot, heat) {
+function drawMentaiko(c, x, y, rot) {
   c.save();
   c.translate(x, y);
   c.rotate(rot);
-  // Crisp white-cream cabbage stem base
-  const stemCol = lerpColor('#f8f1df', '#d97736', Math.min(1, heat * 0.7));
-  const leafCol = lerpColor('#d32f2f', '#7f1d1d', Math.min(1, heat * 0.8));
+  // Vivid coral-pink plump mentaiko roe sac (clearly distinct from yellow egg!)
+  c.fillStyle = '#FA5252';
+  c.beginPath();
+  c.ellipse(0, 0, 14, 7.5, 0, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = '#C92A2A';
+  c.lineWidth = 1.4;
+  c.stroke();
+  // Roe grain dots
+  c.fillStyle = '#FFC9C9';
+  for (let gx = -9; gx <= 9; gx += 4.5) {
+    c.beginPath(); c.arc(gx, -2, 1.3, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(gx + 1.5, 2.2, 1.2, 0, Math.PI * 2); c.fill();
+  }
+  // Glossy membrane highlight
+  c.fillStyle = 'rgba(255,255,255,0.45)';
+  c.beginPath(); c.ellipse(-3, -3, 6, 1.6, -0.15, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+
+function drawCheeseStrands(c, x, y, rot, melt) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(rot);
+  // Creamy ivory mozzarella strands
+  c.strokeStyle = '#FFF9DB';
+  c.lineWidth = 4 + melt * 3.5;
+  c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(-12, -4); c.quadraticCurveTo(0, -8, 12, -2);
+  c.moveTo(-10, 4); c.quadraticCurveTo(2, 0, 11, 6);
+  c.stroke();
+  c.restore();
+}
+
+function drawKimchi(c, x, y, rot, heat) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(rot);
+  const stemCol = lerpHex('#FFF8E7', '#D97736', Math.min(1, heat * 0.65));
+  const leafCol = lerpHex('#E03131', '#7F1D1D', Math.min(1, heat * 0.75));
+  // Ruffled Napa cabbage leaf
   c.beginPath();
   c.moveTo(-16, -7);
-  c.quadraticCurveTo(0, -11, 16, -6);
-  c.lineTo(18, 7);
-  c.quadraticCurveTo(0, 11, -15, 6);
+  c.quadraticCurveTo(-2, -12, 16, -6);
+  c.quadraticCurveTo(20, 0, 16, 7);
+  c.quadraticCurveTo(-1, 11, -15, 6);
   c.closePath();
   c.fillStyle = leafCol;
   c.fill();
-  // White stem portion on left side
+  // Crisp pale-white stem portion
   c.beginPath();
   c.moveTo(-16, -6);
-  c.quadraticCurveTo(-5, -7, -2, -5);
+  c.quadraticCurveTo(-6, -7, -2, -5);
   c.lineTo(-1, 6);
   c.quadraticCurveTo(-7, 7, -15, 5);
   c.closePath();
   c.fillStyle = stemCol;
   c.fill();
-  // Crinkled cabbage ribs
-  c.strokeStyle = 'rgba(255,235,205,0.45)';
+  // Fibrous cabbage veins
+  c.strokeStyle = 'rgba(255,245,220,0.5)';
   c.lineWidth = 1.2;
   c.beginPath();
   c.moveTo(-12, -2); c.lineTo(12, -1);
   c.moveTo(-11, 3); c.lineTo(11, 4);
   c.stroke();
   // Chili flake speckles
-  c.fillStyle = '#991b1b';
-  for (let i = -10; i <= 12; i += 6) {
-    c.beginPath(); c.arc(i, (i % 3) * 2, 1.3, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#991B1B';
+  for (let i = -8; i <= 12; i += 5) {
+    c.beginPath(); c.arc(i, (i % 3) * 1.8, 1.3, 0, Math.PI * 2); c.fill();
   }
   c.restore();
 }
 
-function drawRealisticPorkBelly(c, x, y, rot, heat) {
+function drawPorkBelly(c, x, y, rot, heat) {
   c.save();
   c.translate(x, y);
   c.rotate(rot);
-  const meatCol = heat < 1.0
-    ? lerpColor('#e57373', '#9c522b', heat)
-    : lerpColor('#9c522b', '#2b1810', (heat - 1.0) * 2);
-  const fatCol = heat < 1.0
-    ? lerpColor('#fff5f0', '#e8c18b', heat)
-    : lerpColor('#e8c18b', '#4a2c18', (heat - 1.0) * 2);
+  const meatCol = heat < 1.0 ? lerpHex('#F08080', '#9C522B', heat) : lerpHex('#9C522B', '#2B160C', (heat - 1) * 1.8);
+  const fatCol = heat < 1.0 ? lerpHex('#FFF5F0', '#E8C18B', heat) : lerpHex('#E8C18B', '#4A2C18', (heat - 1) * 1.8);
 
-  // Wavy pork belly slice silhouette
   c.beginPath();
   c.roundRect(-24, -10, 48, 20, 6);
   c.fillStyle = meatCol;
   c.fill();
-
-  // Layered fat stripes
+  // Layered white/golden fat stripes
   c.fillStyle = fatCol;
   c.fillRect(-22, -7, 44, 4);
   c.fillRect(-22, 2, 44, 4);
-
-  // Maillard sear grill marks when cooked
-  if (heat > 0.45) {
-    c.strokeStyle = `rgba(45, 20, 8, ${Math.min(0.75, (heat - 0.4) * 1.1)})`;
+  // Grill sear marks
+  if (heat > 0.4) {
+    c.strokeStyle = `rgba(40, 16, 6, ${Math.min(0.75, (heat - 0.35) * 1.1)})`;
     c.lineWidth = 2.2;
     for (let gx = -16; gx <= 16; gx += 10) {
-      c.beginPath();
-      c.moveTo(gx - 3, -9);
-      c.lineTo(gx + 3, 9);
-      c.stroke();
+      c.beginPath(); c.moveTo(gx - 3, -9); c.lineTo(gx + 3, 9); c.stroke();
     }
   }
-  // Glossy oil sheen
   c.fillStyle = 'rgba(255,255,255,0.22)';
-  c.beginPath(); c.ellipse(-6, -4, 10, 2.2, 0, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(-5, -4, 10, 2, 0, 0, Math.PI * 2); c.fill();
   c.restore();
 }
 
-function drawRealisticCubeSteak(c, x, y, rot, heat) {
+function drawCubeSteak(c, x, y, rot, heat) {
   c.save();
   c.translate(x, y);
   c.rotate(rot);
-  const topCol = heat < 1.0
-    ? lerpColor('#b93b3b', '#5c2c16', heat)
-    : lerpColor('#5c2c16', '#1c100a', (heat - 1.0) * 2);
-  const sideCol = lerpColor('#802424', '#381a0d', Math.min(1, heat));
-
-  // 3D thickness side
+  const topCol = heat < 1.0 ? lerpHex('#C92A2A', '#5C2C16', heat) : lerpHex('#5C2C16', '#1A0D07', (heat - 1) * 1.8);
+  const sideCol = lerpHex('#861B1B', '#33170A', Math.min(1, heat));
+  // 3D thick side
   c.fillStyle = sideCol;
-  c.beginPath();
-  c.roundRect(-16, -10, 32, 28, 6);
-  c.fill();
-
-  // Top surface
+  c.beginPath(); c.roundRect(-15, -9, 30, 26, 6); c.fill();
+  // Top face
   c.fillStyle = topCol;
-  c.beginPath();
-  c.roundRect(-16, -15, 32, 25, 6);
-  c.fill();
-
-  // Marbling veins (fade as seared)
-  if (heat < 0.7) {
-    c.strokeStyle = `rgba(255,235,230,${0.65 - heat * 0.7})`;
-    c.lineWidth = 1.3;
+  c.beginPath(); c.roundRect(-15, -14, 30, 23, 6); c.fill();
+  // White marbling veins when raw/medium
+  if (heat < 0.72) {
+    c.strokeStyle = `rgba(255,235,230,${0.7 - heat * 0.8})`;
+    c.lineWidth = 1.4;
     c.beginPath();
-    c.moveTo(-10, -8); c.quadraticCurveTo(0, -2, 10, -6);
-    c.moveTo(-8, 2); c.quadraticCurveTo(2, -1, 9, 4);
+    c.moveTo(-10, -7); c.quadraticCurveTo(0, -1, 10, -6);
+    c.moveTo(-8, 2); c.quadraticCurveTo(2, -2, 9, 4);
     c.stroke();
   }
-  // Diamond crosshatch grill marks
-  if (heat > 0.4) {
-    c.strokeStyle = `rgba(30,12,5,${Math.min(0.8, (heat - 0.35) * 1.1)})`;
+  // Diamond sear marks
+  if (heat > 0.38) {
+    c.strokeStyle = `rgba(28,10,4,${Math.min(0.85, (heat - 0.32) * 1.15)})`;
     c.lineWidth = 2;
     c.beginPath();
-    c.moveTo(-10, -12); c.lineTo(8, 6);
-    c.moveTo(10, -12); c.lineTo(-8, 6);
+    c.moveTo(-10, -11); c.lineTo(8, 6);
+    c.moveTo(10, -11); c.lineTo(-8, 6);
     c.stroke();
   }
-  // Butter sheen
-  c.fillStyle = 'rgba(255, 244, 190, 0.25)';
-  c.beginPath(); c.ellipse(-4, -8, 8, 3, -0.3, 0, Math.PI * 2); c.fill();
   c.restore();
 }
 
-function drawTopping(c, t, heat) {
-  if (t.type === 'kimchi') return drawRealisticKimchi(c, t.x, t.y, t.rot, heat);
-  if (t.type === 'pork') return drawRealisticPorkBelly(c, t.x, t.y, t.rot, heat);
-  if (t.type === 'steak') return drawRealisticCubeSteak(c, t.x, t.y, t.rot, heat);
+function drawTopping(c, item, heat) {
+  if (item.type === 'mentaiko') return drawMentaiko(c, item.x, item.y, item.rot);
+  if (item.type === 'cheese') return drawCheeseStrands(c, item.x, item.y, item.rot, Math.min(1, heat * 0.8));
+  if (item.type === 'kimchi') return drawKimchi(c, item.x, item.y, item.rot, heat);
+  if (item.type === 'pork') return drawPorkBelly(c, item.x, item.y, item.rot, heat);
+  if (item.type === 'steak') return drawCubeSteak(c, item.x, item.y, item.rot, heat);
 
   c.save();
-  c.translate(t.x, t.y);
-  c.rotate(t.rot || 0);
-  if (t.type === 'scallion') {
-    c.fillStyle = '#4ade80';
-    c.beginPath(); c.arc(0, 0, 6, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#dcfce7';
-    c.beginPath(); c.arc(0, 0, 2.5, 0, Math.PI * 2); c.fill();
-  } else if (t.type === 'mentaiko') {
-    c.fillStyle = '#fb7185';
-    c.beginPath(); c.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#fecdd3';
-    for (let i = -6; i <= 6; i += 4) { c.beginPath(); c.arc(i, 0, 1.4, 0, Math.PI * 2); c.fill(); }
-  } else if (t.type === 'cheese') {
-    c.fillStyle = '#fde047';
-    c.beginPath(); c.roundRect(-10, -6, 20, 12, 4); c.fill();
-  } else if (t.type === 'shrimp') {
-    c.strokeStyle = lerpColor('#fda4af', '#f97316', Math.min(1, heat));
+  c.translate(item.x, item.y);
+  c.rotate(item.rot || 0);
+  if (item.type === 'scallion') {
+    c.fillStyle = '#40C057'; c.beginPath(); c.arc(0, 0, 6.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#EBFBEE'; c.beginPath(); c.arc(0, 0, 2.5, 0, Math.PI * 2); c.fill();
+  } else if (item.type === 'shrimp') {
+    c.strokeStyle = lerpHex('#FFA8A8', '#F76707', Math.min(1, heat));
     c.lineWidth = 7; c.lineCap = 'round';
-    c.beginPath(); c.arc(0, 0, 9, 0.2, Math.PI * 1.4); c.stroke();
-    c.strokeStyle = '#fff'; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(0, 0, 9, 0.2, Math.PI * 1.45); c.stroke();
+    c.strokeStyle = '#FFF'; c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(-6, -4); c.lineTo(-2, -1); c.moveTo(2, -7); c.lineTo(3, -3); c.stroke();
-  } else if (t.type === 'squid') {
-    c.strokeStyle = '#f8fafc'; c.lineWidth = 4;
+  } else if (item.type === 'squid') {
+    c.strokeStyle = '#F8FAFC'; c.lineWidth = 4;
     c.beginPath(); c.arc(0, 0, 8, 0, Math.PI * 2); c.stroke();
-  } else if (t.type === 'bacon') {
-    c.fillStyle = lerpColor('#ef4444', '#7f1d1d', Math.min(1, heat));
-    c.fillRect(-12, -4, 24, 8);
-    c.fillStyle = '#fde68a'; c.fillRect(-12, -1, 24, 2.5);
-  } else if (t.type === 'garlic') {
-    c.fillStyle = lerpColor('#fef9c3', '#d97706', Math.min(1, heat));
+  } else if (item.type === 'bacon') {
+    c.fillStyle = lerpHex('#FA5252', '#7F1D1D', Math.min(1, heat));
+    c.fillRect(-13, -4, 26, 8);
+    c.fillStyle = '#FFE8CC'; c.fillRect(-13, -1, 26, 2.5);
+  } else if (item.type === 'garlic') {
+    c.fillStyle = lerpHex('#FFF9DB', '#D97706', Math.min(1, heat));
     c.beginPath(); c.ellipse(0, 0, 8, 5, 0, 0, Math.PI * 2); c.fill();
-  } else if (t.type === 'butter') {
-    c.fillStyle = 'rgba(253, 224, 71, 0.75)';
-    c.beginPath(); c.roundRect(-10, -8, 20, 16, 4); c.fill();
-  } else if (t.type === 'buldak') {
-    c.fillStyle = '#b91c1c';
-    c.beginPath(); c.roundRect(-11, -8, 22, 16, 5); c.fill();
-    c.fillStyle = '#fca5a5'; c.beginPath(); c.arc(3, -2, 2, 0, Math.PI * 2); c.fill();
-  } else if (t.type === 'noodle') {
-    c.strokeStyle = lerpColor('#facc15', '#92400e', Math.min(1, heat));
+  } else if (item.type === 'buldak') {
+    c.fillStyle = '#B91C1C'; c.beginPath(); c.roundRect(-11, -8, 22, 16, 5); c.fill();
+    c.fillStyle = '#FCA5A5'; c.beginPath(); c.arc(3, -2, 2, 0, Math.PI * 2); c.fill();
+  } else if (item.type === 'noodle') {
+    c.strokeStyle = lerpHex('#FCC419', '#92400E', Math.min(1, heat));
     c.lineWidth = 4; c.lineCap = 'round';
     c.beginPath();
     c.moveTo(-18, -6); c.bezierCurveTo(-8, -14, 8, 12, 18, -4);
     c.moveTo(-16, 6); c.bezierCurveTo(-4, -6, 6, 14, 16, 4);
     c.stroke();
-  } else if (t.type === 'beef') {
-    c.fillStyle = lerpColor('#dc2626', '#5c2d16', Math.min(1, heat));
+  } else if (item.type === 'beef') {
+    c.fillStyle = lerpHex('#DC2626', '#5C2D16', Math.min(1, heat));
     c.beginPath(); c.ellipse(0, 0, 14, 7, 0, 0, Math.PI * 2); c.fill();
-  } else if (t.type === 'sprout') {
-    c.strokeStyle = '#f5f5f4'; c.lineWidth = 2.5;
+  } else if (item.type === 'sprout') {
+    c.strokeStyle = '#F5F5F4'; c.lineWidth = 2.5;
     c.beginPath(); c.moveTo(-10, 2); c.quadraticCurveTo(0, -6, 10, 2); c.stroke();
-    c.fillStyle = '#fde047'; c.beginPath(); c.arc(10, 2, 2.5, 0, Math.PI * 2); c.fill();
-  } else if (t.type === 'fried_egg') {
-    c.fillStyle = '#fff';
-    c.beginPath(); c.ellipse(0, 0, 22, 18, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#f59e0b';
-    c.beginPath(); c.arc(2, -1, 9, 0, Math.PI * 2); c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.45)';
-    c.beginPath(); c.arc(-1, -4, 3, 0, Math.PI * 2); c.fill();
-  } else if (t.type === 'truffle') {
-    c.fillStyle = '#292524';
-    c.beginPath(); c.ellipse(0, 0, 7, 5, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#FDE047'; c.beginPath(); c.arc(10, 2, 2.5, 0, Math.PI * 2); c.fill();
+  } else if (item.type === 'fried_egg') {
+    c.fillStyle = '#FFF'; c.beginPath(); c.ellipse(0, 0, 20, 16, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#F59E0B'; c.beginPath(); c.arc(2, -1, 8.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.5)'; c.beginPath(); c.arc(-1, -4, 2.8, 0, Math.PI * 2); c.fill();
+  } else if (item.type === 'truffle') {
+    c.fillStyle = '#292524'; c.beginPath(); c.ellipse(0, 0, 7, 5, 0, 0, Math.PI * 2); c.fill();
   }
   c.restore();
 }
 
-/* Main Animation Loop */
-function renderLoop() {
-  requestAnimationFrame(renderLoop);
-  if (phase !== 'open') return;
+function renderGriddleLoop(ts) {
+  requestAnimationFrame(renderGriddleLoop);
+  if (phase !== 'cook' || !cook) return;
 
-  // Update cooking heat & particles
-  if (cook.menuId) {
-    const rate = 0.0014;
+  // 1. Update Heat & Audio
+  const hasFood = cook.batterPts.length > 0 || cook.toppings.length > 0 || cook.ricePts.length > 0;
+  if (hasFood) {
+    const rate = FIRE_LEVELS[fireIdx].rate * (cook.lidClosed ? 1.25 : 1);
     if (cook.menuId === 'okonomiyaki' && cook.flipped) {
       cook.backHeat = Math.min(1.6, cook.backHeat + rate);
     } else {
       cook.heat = Math.min(1.6, cook.heat + rate);
     }
-    const activeHeat = (cook.menuId === 'okonomiyaki' && cook.flipped) ? cook.backHeat : cook.heat;
-    AudioEngine.setSizzleIntensity(activeHeat);
+    if (cook.lidClosed) cook.lidTimer += 0.016;
+  }
+  const activeHeat = (cook.menuId === 'okonomiyaki' && cook.flipped) ? cook.backHeat : cook.heat;
+  AudioFX.setSizzle(hasFood ? Math.max(0.2, activeHeat) : (cook.oilPts.length > 0 ? 0.15 : 0.02));
 
-    // Spawn smoke particles based on heat (White steam -> Gray -> Black burnt smoke)
-    if (Math.random() < 0.28) {
-      let smokeCol = 'rgba(255,255,255,0.35)';
-      if (activeHeat > 1.2) smokeCol = 'rgba(25,25,25,0.68)';
-      else if (activeHeat > 0.95) smokeCol = 'rgba(140,140,140,0.45)';
-      particles.push({
-        x: cw * (0.25 + Math.random() * 0.5),
-        y: ch * (0.3 + Math.random() * 0.4),
-        vy: -0.7 - Math.random() * 0.8,
-        r: 8 + Math.random() * 12,
-        life: 1,
-        color: smokeCol
-      });
-    }
-    if (cook.flipAnim > 0) cook.flipAnim = Math.max(0, cook.flipAnim - 0.06);
-    if (cook.flambeAnim > 0) cook.flambeAnim = Math.max(0, cook.flambeAnim - 0.025);
+  if (cook.flipAnim > 0) cook.flipAnim = Math.max(0, cook.flipAnim - 0.07);
+  if (cook.flambeAnim > 0) cook.flambeAnim = Math.max(0, cook.flambeAnim - 0.025);
+
+  // Spawn Smoke based on Heat (White Steam -> Gray -> Black Burnt Smoke)
+  if (hasFood && Math.random() < 0.25) {
+    let col = 'rgba(255,255,255,0.34)';
+    if (activeHeat > 1.2) col = 'rgba(24,24,24,0.7)';
+    else if (activeHeat > 0.96) col = 'rgba(145,145,145,0.46)';
+    smokeParticles.push({
+      x: cw * (0.2 + Math.random() * 0.6),
+      y: ch * (0.25 + Math.random() * 0.5),
+      vy: -0.6 - Math.random() * 0.7,
+      r: 7 + Math.random() * 11,
+      life: 1,
+      col
+    });
   }
 
-  // Draw Griddle Surface
-  const grad = ctx.createRadialGradient(cw/2, ch/2, 40, cw/2, ch/2, cw * 0.65);
-  grad.addColorStop(0, '#302c2a');
-  grad.addColorStop(1, '#181615');
-  ctx.fillStyle = grad;
+  // 2. Draw Dark Brushed Iron Griddle
+  const bg = ctx.createRadialGradient(cw / 2, ch / 2, 24, cw / 2, ch / 2, Math.max(cw, ch) * 0.7);
+  bg.addColorStop(0, '#332e2b');
+  bg.addColorStop(1, '#161413');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, cw, ch);
 
-  // Subtle brushed steel lines
-  ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.028)';
   ctx.lineWidth = 1;
-  for (let y = 12; y < ch; y += 16) {
+  for (let y = 10; y < ch; y += 14) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
   }
 
-  if (!cook.menuId) return;
-
   ctx.save();
   if (cook.flipAnim > 0) {
-    const scale = 1 + Math.sin(cook.flipAnim * Math.PI) * 0.14;
+    const sc = 1 + Math.sin(cook.flipAnim * Math.PI) * 0.13;
     ctx.translate(cw / 2, ch / 2);
-    ctx.scale(scale, scale);
+    ctx.scale(sc, sc);
     ctx.translate(-cw / 2, -ch / 2);
   }
 
-  // Oil / butter sheen
+  // 3. Draw OIL / BUTTER (Distinct translucent glossy sheen + sizzling bubble rings!)
   if (cook.oilPts.length > 0) {
-    ctx.fillStyle = 'rgba(253, 224, 71, 0.14)';
-    cook.oilPts.forEach(p => {
-      ctx.beginPath(); ctx.arc(p.x, p.y, 26, 0, Math.PI * 2); ctx.fill();
+    cook.oilPts.forEach((p, idx) => {
+      // Translucent sheen
+      ctx.fillStyle = p.isButter ? 'rgba(253, 224, 71, 0.24)' : 'rgba(255, 252, 235, 0.13)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      // Crisp white specular highlight streak
+      if (idx % 2 === 0) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(p.x - 4, p.y - 4, p.r * 0.45, Math.PI * 1.1, Math.PI * 1.65);
+        ctx.stroke();
+      }
+      // Subtle animated sizzle bubble ring
+      if (idx % 4 === 0) {
+        const br = 2 + ((ts * 0.01 + idx) % 4);
+        ctx.strokeStyle = 'rgba(255, 250, 220, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(p.x + 5, p.y + 3, br, 0, Math.PI * 2); ctx.stroke();
+      }
     });
   }
 
-  // Egg Roll Batter or Rolled Form
+  // 4. EGG ROLL: Distinct Opaque Yellow Batter + Progressive 3-Stage Roll
   if (cook.menuId === 'egg_roll') {
-    const eggCol = cook.heat < 1.0
-      ? lerpColor('#fef08a', '#eab308', cook.heat)
-      : lerpColor('#eab308', '#78350f', (cook.heat - 1.0) * 2);
-    if (cook.rollStage < 3) {
-      ctx.fillStyle = eggCol;
+    const eggFill = cook.heat < 1.0
+      ? lerpHex('#FFD43B', '#F59F00', cook.heat)
+      : lerpHex('#F59F00', '#7C2D12', (cook.heat - 1.0) * 1.9);
+    const edgeBrown = cook.heat > 0.55 ? lerpHex('#F59F00', '#78350F', (cook.heat - 0.55) * 1.4) : '#FCC419';
+
+    if (cook.rollStage < 3 && cook.batterPts.length > 0) {
+      // Progressive horizontal compression as player rolls stage 1 -> 2
+      const compress = cook.rollStage === 0 ? 1 : cook.rollStage === 1 ? 0.68 : 0.42;
+      const anchorX = cw * 0.14;
+
+      // Drop shadow & brown cooked rim
+      ctx.fillStyle = edgeBrown;
       cook.batterPts.forEach(p => {
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        const px = anchorX + (p.x - anchorX) * compress;
+        ctx.beginPath(); ctx.arc(px, p.y + 2, p.r + 2.5, 0, Math.PI * 2); ctx.fill();
       });
-      cook.toppings.forEach(t => drawTopping(ctx, t, cook.heat));
-    } else {
-      // Completed thick egg roll neatly on the left corner
-      const rx = cw * 0.18, ry = ch * 0.22, rw = cw * 0.22, rh = ch * 0.56;
-      ctx.fillStyle = eggCol;
-      ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, 24); ctx.fill();
-      ctx.strokeStyle = 'rgba(146, 64, 14, 0.5)';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      // Roll crease lines
+      // Vivid opaque golden egg sheet
+      ctx.fillStyle = eggFill;
+      cook.batterPts.forEach(p => {
+        const px = anchorX + (p.x - anchorX) * compress;
+        ctx.beginPath(); ctx.arc(px, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      });
+      // Subtle egg-white marbled highlights
+      ctx.fillStyle = 'rgba(255, 255, 240, 0.26)';
+      for (let i = 0; i < cook.batterPts.length; i += 5) {
+        const p = cook.batterPts[i];
+        const px = anchorX + (p.x - anchorX) * compress;
+        ctx.beginPath(); ctx.ellipse(px, p.y, 9, 4, 0.3, 0, Math.PI * 2); ctx.fill();
+      }
+      // Toppings on egg sheet
+      cook.toppings.forEach(item => {
+        const tx = anchorX + (item.x - anchorX) * compress;
+        drawTopping(ctx, { ...item, x: tx }, cook.heat);
+      });
+    } else if (cook.rollStage >= 3) {
+      // Completed Plump Rolled Egg on Left Corner with Visible Mentaiko/Cheese Cross-Section!
+      const rx = cw * 0.14, ry = ch * 0.2, rw = cw * 0.28, rh = ch * 0.6;
+      // Soft shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.roundRect(rx + 4, ry + 6, rw, rh, 22); ctx.fill();
+      // Main golden roll body
+      ctx.fillStyle = eggFill;
+      ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, 22); ctx.fill();
+      ctx.strokeStyle = edgeBrown; ctx.lineWidth = 3; ctx.stroke();
+      // Fold crease lines
+      ctx.strokeStyle = 'rgba(146, 64, 14, 0.38)';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(rx + rw * 0.35, ry + 12); ctx.lineTo(rx + rw * 0.35, ry + rh - 12);
-      ctx.moveTo(rx + rw * 0.7, ry + 12); ctx.lineTo(rx + rw * 0.7, ry + rh - 12);
+      ctx.moveTo(rx + rw * 0.34, ry + 14); ctx.lineTo(rx + rw * 0.34, ry + rh - 14);
+      ctx.moveTo(rx + rw * 0.67, ry + 14); ctx.lineTo(rx + rw * 0.67, ry + rh - 14);
       ctx.stroke();
+      // Top & bottom cross-section showing mentaiko (coral) & cheese (ivory) spiral!
+      const hasMent = cook.toppings.some(x => x.type === 'mentaiko');
+      const hasChz = cook.toppings.some(x => x.type === 'cheese');
+      [ry + 12, ry + rh - 12].forEach(cy => {
+        ctx.fillStyle = '#FFE066';
+        ctx.beginPath(); ctx.ellipse(rx + rw / 2, cy, rw * 0.38, 9, 0, 0, Math.PI * 2); ctx.fill();
+        if (hasMent) {
+          ctx.fillStyle = '#FA5252';
+          ctx.beginPath(); ctx.ellipse(rx + rw / 2, cy, rw * 0.2, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        if (hasChz) {
+          ctx.fillStyle = '#FFF9DB';
+          ctx.beginPath(); ctx.arc(rx + rw / 2 + 6, cy, 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+      });
     }
   }
 
-  // Okonomiyaki: Preserve exact player-drawn batter polygon/strokes through ALL steps!
+  // 5. OKONOMIYAKI: Preserve Exact Player-Drawn Batter Shape Through Flip!
   if (cook.menuId === 'okonomiyaki' && cook.batterPts.length > 0) {
     const sideHeat = cook.flipped ? cook.backHeat : cook.heat;
-    const batterCol = sideHeat < 1.0
-      ? lerpColor('#f5e6c8', '#b45309', sideHeat)
-      : lerpColor('#b45309', '#291509', (sideHeat - 1.0) * 2);
-    ctx.fillStyle = batterCol;
+    const bCol = sideHeat < 1.0 ? lerpHex('#F5E6C8', '#B45309', sideHeat) : lerpHex('#B45309', '#291509', (sideHeat - 1) * 1.9);
+    ctx.fillStyle = bCol;
     cook.batterPts.forEach(p => {
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
     });
-    // Shredded cabbage texture lines inside batter
-    ctx.strokeStyle = 'rgba(220, 252, 231, 0.35)';
+    // Shredded cabbage texture inside batter
+    ctx.strokeStyle = 'rgba(220, 252, 231, 0.36)';
     ctx.lineWidth = 2;
     for (let i = 0; i < cook.batterPts.length; i += 4) {
       const p = cook.batterPts[i];
@@ -1673,61 +2134,68 @@ function renderLoop() {
     }
   }
 
-  // Buldak Fried Rice layer
+  // 6. BULDAK FRIED RICE Layer
   if (cook.menuId === 'buldak_rice' && cook.ricePts.length > 0) {
-    const riceCol = lerpColor('#ef4444', '#7f1d1d', Math.min(1, cook.heat * 0.8));
+    const rCol = lerpHex('#E03131', '#7F1D1D', Math.min(1, cook.heat * 0.8));
     cook.ricePts.forEach(p => {
-      ctx.fillStyle = riceCol;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,245,235,0.5)';
+      ctx.fillStyle = rCol;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,245,235,0.55)';
       ctx.beginPath(); ctx.ellipse(p.x - 4, p.y - 2, 3, 1.5, 0.4, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(p.x + 5, p.y + 3, 3, 1.5, -0.3, 0, Math.PI * 2); ctx.fill();
     });
-    if (cook.cheeseMelt > 0) {
-      ctx.fillStyle = `rgba(254, 240, 138, ${cook.cheeseMelt * 0.82})`;
-      ctx.beginPath(); ctx.ellipse(cw/2, ch/2, cw * 0.26, ch * 0.24, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 7. Non-Egg-Roll Toppings
+  if (cook.menuId !== 'egg_roll') {
+    cook.toppings.forEach(item => drawTopping(ctx, item, cook.heat));
+  }
+
+  // 8. Sauces (Mayo / Okonomiyaki / Yakisoba)
+  if (cook.saucePts.length > 1) {
+    const style = cook.saucePts[0].style;
+    if (style === 'mayo_sauce') {
+      ctx.strokeStyle = '#FFF9DB'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      cook.saucePts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.stroke();
+      ctx.strokeStyle = '#E03131'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      cook.saucePts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x + 4, p.y + 4) : ctx.lineTo(p.x + 4, p.y + 4));
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = '#451A03'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath();
+      cook.saucePts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.stroke();
+      if (style === 'oko_sauce') {
+        // Mayo & dancing katsuobushi flakes
+        ctx.strokeStyle = '#FEF3C7'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        cook.saucePts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x + 4, p.y + 4) : ctx.lineTo(p.x + 4, p.y + 4));
+        ctx.stroke();
+      }
     }
   }
 
-  // Draw Toppings for non-rolled dishes
-  if (cook.menuId !== 'egg_roll') {
-    cook.toppings.forEach(t => drawTopping(ctx, t, cook.heat));
-  }
-
-  // Sauce & Katsuobushi deco
-  if (cook.saucePts.length > 1) {
-    ctx.strokeStyle = '#451a03';
-    ctx.lineWidth = 7; ctx.lineCap = 'round';
-    ctx.beginPath();
-    cook.saucePts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-    ctx.stroke();
-
-    ctx.strokeStyle = '#fef3c7';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    cook.saucePts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x + 4, p.y + 4) : ctx.lineTo(p.x + 4, p.y + 4));
-    ctx.stroke();
-  }
-
-  // Stainless Lid for Pork Kimchi
+  // 9. Stainless Lid Overlay
   if (cook.lidClosed) {
-    const cx = cw / 2, cy = ch / 2, r = Math.min(cw, ch) * 0.34;
-    const lg = ctx.createRadialGradient(cx - 25, cy - 25, 10, cx, cy, r);
-    lg.addColorStop(0, '#e5e7eb');
-    lg.addColorStop(0.7, '#9ca3af');
-    lg.addColorStop(1, '#4b5563');
+    const cx = cw / 2, cy = ch / 2, r = Math.min(cw, ch) * 0.36;
+    const lg = ctx.createRadialGradient(cx - 22, cy - 22, 10, cx, cy, r);
+    lg.addColorStop(0, '#F1F5F9');
+    lg.addColorStop(0.65, '#94A3B8');
+    lg.addColorStop(1, '#475569');
     ctx.fillStyle = lg;
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#d1d5db'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.fillStyle = '#1f2937';
-    ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Blue Wine Flambe Effect
+  // 10. Blue Wine Flambe Effect
   if (cook.flambeAnim > 0) {
-    const fg = ctx.createRadialGradient(cw/2, ch/2, 20, cw/2, ch/2, cw * 0.38);
-    fg.addColorStop(0, `rgba(96, 165, 250, ${cook.flambeAnim * 0.85})`);
-    fg.addColorStop(0.6, `rgba(59, 130, 246, ${cook.flambeAnim * 0.45})`);
+    const fg = ctx.createRadialGradient(cw / 2, ch / 2, 16, cw / 2, ch / 2, cw * 0.45);
+    fg.addColorStop(0, `rgba(147, 197, 253, ${cook.flambeAnim * 0.9})`);
+    fg.addColorStop(0.55, `rgba(59, 130, 246, ${cook.flambeAnim * 0.5})`);
     fg.addColorStop(1, 'rgba(30, 58, 138, 0)');
     ctx.fillStyle = fg;
     ctx.fillRect(0, 0, cw, ch);
@@ -1735,261 +2203,275 @@ function renderLoop() {
 
   ctx.restore();
 
-  // Smoke particles
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
+  // 11. Smoke Particles
+  for (let i = smokeParticles.length - 1; i >= 0; i--) {
+    const p = smokeParticles[i];
     p.y += p.vy;
-    p.r += 0.35;
-    p.life -= 0.02;
-    if (p.life <= 0) { particles.splice(i, 1); continue; }
-    ctx.fillStyle = p.color;
+    p.r += 0.32;
+    p.life -= 0.022;
+    if (p.life <= 0) { smokeParticles.splice(i, 1); continue; }
     ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.col;
     ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 1;
   }
 }
 
-/* =========================================================================
-   7. SERVING & PRECISION GRADING (Unordered Menu = 0 KRW!)
-   ========================================================================= */
-function serveDish() {
-  if (!cook.menuId) return;
+/* ============================================================================
+   8. PRECISION SERVING GRADING (Evaluates Missing Ingredients, Order, Heat, Shape)
+   ============================================================================ */
+function serveCurrentDish() {
+  if (!cook || !currentCustomer) return;
   const menu = MENUS.find(x => x.id === cook.menuId);
 
-  // Requirement 1: Check if this menu is actually ordered by any waiting customer!
-  const orderIdx = orders.findIndex(o => o.menuId === cook.menuId);
-  if (orderIdx === -1) {
-    AudioEngine.playServe(false);
-    state.dayStats.failedUnordered++;
-    saveGame();
-    document.getElementById('reportTitle').textContent = '⚠️ 주문하지 않은 메뉴입니다!';
-    document.getElementById('reportBody').innerHTML = `
-      <div style="background:#3b1818; border:1px solid var(--red); padding:14px; border-radius:10px; line-height:1.5;">
-        <b>${menu.icon} ${menu.name}</b>은(는) 현재 대기 중인 손님들의 주문 목록에 없습니다!<br>
-        수익과 팁이 <b>0원</b>으로 처리되었습니다. (재료만 소모됨)
-      </div>
-    `;
-    document.getElementById('reportModal').classList.add('open');
-    clearGriddle(true);
-    return;
+  // 1. Heat / Doneness Balance
+  let heatDiff = Math.abs(0.86 - cook.heat);
+  if (cook.menuId === 'okonomiyaki') {
+    heatDiff = (Math.abs(0.82 - cook.heat) + Math.abs(0.82 - cook.backHeat)) / 2;
+  }
+  const heatScore = Math.max(15, Math.round(100 - heatDiff * 115));
+
+  // 2. Ingredients & Sequence Score
+  const ideal = menu.idealOrder;
+  const usedCount = ideal.filter(id => cook.usedTools.has(id)).length;
+  let orderMatches = 0;
+  let lastIdx = -1;
+  ideal.forEach(id => {
+    const idx = cook.actionOrder.indexOf(id);
+    if (idx > lastIdx) { orderMatches++; lastIdx = idx; }
+  });
+  const missing = ideal.filter(id => !cook.usedTools.has(id));
+  const ingScore = Math.round((usedCount / ideal.length) * 70 + (orderMatches / ideal.length) * 30);
+
+  // 3. Shape / Distribution Score
+  let shapeScore = 60;
+  if (cook.menuId === 'okonomiyaki' && cook.batterPts.length > 5) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    cook.batterPts.forEach(p => {
+      if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+    });
+    const ratio = Math.min(maxX - minX, maxY - minY) / Math.max(1, Math.max(maxX - minX, maxY - minY));
+    shapeScore = Math.min(100, Math.round(ratio * 75 + Math.min(25, cook.toppings.length * 4)));
+  } else if (cook.menuId === 'egg_roll') {
+    shapeScore = Math.min(100, 30 + cook.rollStage * 22 + Math.min(14, cook.toppings.length * 3));
+  } else {
+    shapeScore = Math.min(100, 45 + (cook.toppings.length + cook.ricePts.length * 0.25) * 5);
   }
 
-  const order = orders.splice(orderIdx, 1)[0];
-  // Calculate 4 precision criteria
-  const heatScore = Math.max(20, Math.round(100 - Math.abs(0.88 - cook.heat) * 110));
-  const prepScore = Math.min(100, 45 + (cook.toppings.length + cook.batterPts.length * 0.2 + cook.ricePts.length * 0.2) * 5);
-  const techScore = Math.min(100, 55 + cook.flipCount * 12 + (cook.flambeAnim > 0 ? 20 : 0) + (cook.rollStage * 12));
-  const decoScore = Math.min(100, 50 + (cook.saucePts.length > 5 ? 45 : cook.saucePts.length * 6) + (cook.cheeseMelt * 45));
-  const avg = Math.round((heatScore + prepScore + techScore + decoScore) / 4);
+  // 4. Deco / Technique Finish Score
+  let finishScore = 50;
+  finishScore += Math.min(25, cook.flipCount * 10);
+  if (cook.saucePts.length > 4) finishScore += 25;
+  if (cook.flambeDone || cook.lidTimer > 1 || cook.rollStage >= 3) finishScore += 25;
+  finishScore = Math.min(100, finishScore);
 
-  // Price & Event Modifiers
-  let price = menu.price + (state.ingredientGrade - 1) * 1500;
-  if (state.activeEvent) {
-    if (state.activeEvent.id === 'rival_open') price = Math.round(price * 0.8);
-    if (state.activeEvent.id === 'sns_viral') price = Math.round(price * 1.3);
-  }
-  let tip = Math.round((avg / 100) * 3500 * (order.isVip ? 2.2 : 1) * (1 + getTotalAppeal() * 0.005));
-  if (state.activeEvent) {
-    if (state.activeEvent.id === 'vip_group') tip = Math.round(tip * 1.5);
-    if (state.activeEvent.id === 'rainy_pocha') tip += 2000;
-  }
+  const totalScore = Math.round((heatScore + ingScore + shapeScore + finishScore) / 4);
 
-  state.money += (price + tip);
-  state.dayStats.revenue += price;
+  // Revenue & Tip Calculation
+  let basePrice = menu.price + (state.ingredientGrade - 1) * 1500;
+  if (state.activeEvent && state.activeEvent.id === 'rival_open') basePrice = Math.round(basePrice * 0.8);
+  if (state.activeEvent && state.activeEvent.id === 'sns_viral') basePrice = Math.round(basePrice * 1.3);
+  const earnedPrice = Math.round(basePrice * (0.4 + (totalScore / 100) * 0.6));
+
+  let tip = Math.round((totalScore / 100) * 3600 * (currentCustomer.isVip ? 2.1 : 1) * (1 + getTotalAppeal() * 0.005));
+  if (state.activeEvent && state.activeEvent.id === 'vip_group') tip = Math.round(tip * 1.5);
+  if (state.activeEvent && state.activeEvent.id === 'rainy_pocha') tip += 2500;
+
+  state.money += earnedPrice + tip;
+  state.dayStats.revenue += earnedPrice;
   state.dayStats.tips += tip;
   state.dayStats.served++;
   saveGame();
-  AudioEngine.playServe(avg >= 65);
+  updateHUD();
+  AudioFX.serve(totalScore >= 65);
 
-  const feedback = avg >= 88 ? '완벽한 불맛과 비주얼! 단골 예약입니다!'
-    : avg >= 70 ? '맛있게 잘 구워졌네요! 만족스러운 한 접시입니다.'
-    : '조금 아쉽지만 먹을 만합니다. 익힘과 데코에 더 신경 써주세요!';
+  let feedback = totalScore >= 86 ? '완벽한 불맛과 비주얼! 단골 예약입니다!'
+    : totalScore >= 68 ? '맛있게 잘 구워졌네요! 만족스러운 한 접시입니다.'
+    : '재료나 조리 순서를 레시피북에서 한 번 확인해보세요!';
+  if (missing.length > 0) {
+    const missNames = missing.map(id => menu.tools.find(t => t.id === id)?.label).join(', ');
+    feedback = `아쉬워요! [${missNames}] 공정이 빠졌습니다.`;
+  }
 
-  document.getElementById('reportTitle').textContent = `🍽️ ${menu.name} 채점 리포트 (${avg}점)`;
+  document.getElementById('reportTitle').textContent = `🍽️ ${menu.name} (${totalScore}점)`;
   document.getElementById('reportBody').innerHTML = `
-    <div class="score-row"><span>🔥 익힘 밸런스 (감각 조리)</span><b>${heatScore}점</b></div>
-    <div class="score-row"><span>🥗 재료/반죽 구성</span><b>${Math.round(prepScore)}점</b></div>
-    <div class="score-row"><span>🍳 뒤집기·웍질 기술</span><b>${Math.round(techScore)}점</b></div>
-    <div class="score-row"><span>✨ 마무리 소스/데코</span><b>${Math.round(decoScore)}점</b></div>
-    <div style="background:#171310; padding:10px 12px; border-radius:10px; font-size:0.86rem; color:var(--gold);">
-      💬 "${feedback}" — ${order.customer}
+    ${makeScoreRow('🔥 익힘 밸런스', heatScore)}
+    ${makeScoreRow('🥗 재료 및 조리 순서', ingScore)}
+    ${makeScoreRow('📐 모양 및 분포', shapeScore)}
+    ${makeScoreRow('✨ 마무리 기술/데코', finishScore)}
+    <div style="background:#171310; padding:9px 11px; border-radius:10px; font-size:0.82rem; color:var(--gold); line-height:1.4;">
+      💬 "${feedback}" — ${currentCustomer.name}
     </div>
-    <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.98rem; padding:4px 2px;">
-      <span>음식 수익: +${price.toLocaleString()}원</span>
-      <span style="color:var(--gold);">팁: +${tip.toLocaleString()}원</span>
+    <div style="display:flex; justify-content:space-between; font-weight:900; font-size:0.92rem; padding:2px 4px;">
+      <span style="color:var(--green);">매출 +${earnedPrice.toLocaleString()}원</span>
+      <span style="color:var(--gold);">팁 +${tip.toLocaleString()}원</span>
     </div>
   `;
   document.getElementById('reportModal').classList.add('open');
-  clearGriddle(true);
-  renderOrders();
+}
+
+function makeScoreRow(label, val) {
+  return `
+    <div class="score-row">
+      <div style="display:flex; justify-content:space-between;"><span>${label}</span><b>${val}점</b></div>
+      <div class="score-bar-bg"><div class="score-bar-fill" style="width:${val}%;"></div></div>
+    </div>
+  `;
+}
+
+function closeReportAndReturnHall() {
+  closeModal('reportModal');
+  spawnCustomer();
+  showScreen('hall');
   updateHUD();
 }
 
-/* =========================================================================
-   8. PREP SCREEN (30 SVG Furniture, Recipes, Stock, Staff) & SHOP TOUR
-   ========================================================================= */
-let currentPrepTab = 'furniture';
-function switchPrepTab(tab, btn) {
-  currentPrepTab = tab;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderPrepTab(tab);
+/* ============================================================================
+   9. RECIPE BOOK MODAL
+   ============================================================================ */
+function openRecipeModal(targetMenuId) {
+  const activeId = targetMenuId || (cook ? cook.menuId : state.unlockedMenus[0]);
+  const tabs = document.getElementById('recipeModalTabs');
+  tabs.innerHTML = MENUS.filter(m => state.unlockedMenus.includes(m.id)).map(m => `
+    <button class="recipe-tab-btn ${m.id === activeId ? 'active' : ''}" onclick="openRecipeModal('${m.id}')">${m.icon} ${m.name}</button>
+  `).join('');
+
+  const menu = MENUS.find(x => x.id === activeId);
+  document.getElementById('recipeModalBody').innerHTML = `
+    <div style="font-size:0.82rem; color:var(--gold); font-weight:800;">💡 셰프 꿀팁: ${menu.tip}</div>
+    ${menu.recipeSteps.map((s, i) => `
+      <div class="recipe-step-item">
+        <span class="recipe-num">${i + 1}</span>
+        <span>${s}</span>
+      </div>
+    `).join('')}
+  `;
+  document.getElementById('recipeModal').classList.add('open');
 }
 
-function renderPrepTab(tab) {
-  const box = document.getElementById('prepTabContent');
-  if (tab === 'furniture') {
-    box.innerHTML = `<div class="card-grid">` + FURNITURE.map(f => {
+/* ============================================================================
+   10. CLOSING PREP: 30 FURNITURE DECOR, RECIPE SHOP & SHOP TOUR
+   ============================================================================ */
+function switchPrepTab(tab) {
+  document.getElementById('tabDecor').classList.toggle('active', tab === 'decor');
+  document.getElementById('tabRecipe').classList.toggle('active', tab === 'recipe');
+  const box = document.getElementById('prepContent');
+
+  if (tab === 'decor') {
+    const disc = (state.activeEvent && state.activeEvent.id === 'discount_decor') ? 0.7 : 1;
+    box.innerHTML = `<div class="shop-grid">` + FURNITURE.map(f => {
       const owned = state.ownedFurniture.includes(f.id);
       const placed = state.placedFurniture.includes(f.id);
+      const price = Math.round(f.price * disc);
       return `
         <div class="shop-card ${placed ? 'placed' : owned ? 'owned' : ''}">
-          <div class="svg-thumb">${makeFurnitureSVG(f.theme, parseInt(f.id.split('_')[1]))}</div>
+          <div class="svg-preview">${makeFurnSVG(f.theme, parseInt(f.id.split('_')[1]))}</div>
           <div>
-            <div style="font-size:0.72rem; color:var(--text-dim);">${f.themeName}</div>
-            <div style="font-weight:800; font-size:0.9rem;">${f.name}</div>
-            <div style="font-size:0.78rem; color:var(--gold);">✨ 매력도 +${f.appeal}</div>
+            <div style="font-size:0.68rem; color:var(--text-dim);">${f.themeName} 테마</div>
+            <div style="font-size:0.82rem; font-weight:800;">${f.name}</div>
+            <div style="font-size:0.72rem; color:var(--gold);">✨ 매력 +${f.appeal}</div>
           </div>
           ${owned
-            ? `<button class="btn btn-sm ${placed ? 'btn-gold' : 'btn-green'}" onclick="togglePlaceFurniture('${f.id}')">${placed ? '✅ 배치됨 (회수)' : '🏠 매장에 배치하기'}</button>`
-            : `<button class="btn btn-sm btn-primary" onclick="buyFurniture('${f.id}')">구매 ${f.price.toLocaleString()}원</button>`
+            ? `<button class="btn btn-sm ${placed ? 'btn-gold' : 'btn-green'}" onclick="toggleFurn('${f.id}')">${placed ? '배치됨(회수)' : '매장 배치'}</button>`
+            : `<button class="btn btn-sm btn-primary" onclick="buyFurn('${f.id}', ${price})">${price.toLocaleString()}원</button>`
           }
         </div>
       `;
     }).join('') + `</div>`;
-  } else if (tab === 'recipes') {
-    box.innerHTML = `<div class="card-grid">` + MENUS.map(m => {
-      const unlocked = state.unlockedMenus.includes(m.id);
-      return `
-        <div class="shop-card ${unlocked ? 'owned' : ''}">
-          <div style="font-size:2rem;">${m.icon}</div>
-          <div style="font-weight:800;">${m.name}</div>
-          <div style="font-size:0.8rem; color:var(--text-dim);">판매가 ${m.price.toLocaleString()}원</div>
-          ${unlocked
-            ? `<button class="btn btn-sm" disabled>✅ 해금 완료</button>`
-            : `<button class="btn btn-sm btn-primary" onclick="unlockRecipe('${m.id}')">해금 ${m.unlockCost.toLocaleString()}원</button>`
-          }
-        </div>
-      `;
-    }).join('') + `</div>`;
-  } else if (tab === 'ingredients') {
-    const discount = (state.activeEvent && state.activeEvent.id === 'wholesale_drop') ? 0.5 : 1;
+  } else {
+    const gradeCost = state.ingredientGrade * 22000;
     box.innerHTML = `
-      <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; background:#171310; padding:12px; border-radius:10px;">
-        <div><b>🥩 식자재 등급: Lv.${state.ingredientGrade}</b> (등급당 전 메뉴 단가 +1,500원)</div>
-        <button class="btn btn-sm btn-gold" onclick="upgradeGrade()" ${state.ingredientGrade >= 5 ? 'disabled' : ''}>
-          ${state.ingredientGrade >= 5 ? '최고 등급' : `등급 업 (${(state.ingredientGrade * 25000).toLocaleString()}원)`}
-        </button>
+      <div class="shop-card" style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <b style="font-size:0.88rem;">🥩 식자재 등급 Lv.${state.ingredientGrade}</b>
+            <div style="font-size:0.74rem; color:var(--text-dim);">등급당 전 메뉴 단가 +1,500원</div>
+          </div>
+          <button class="btn btn-sm btn-gold" onclick="upgradeGrade(${gradeCost})" ${state.ingredientGrade >= 5 ? 'disabled' : ''}>
+            ${state.ingredientGrade >= 5 ? 'MAX' : gradeCost.toLocaleString() + '원'}
+          </button>
+        </div>
       </div>
-      <div class="card-grid">` + MENUS.filter(m => state.unlockedMenus.includes(m.id)).map(m => {
-        const cost5 = Math.round(m.stockCost * 5 * discount);
+      <div class="shop-grid">` + MENUS.map(m => {
+        const unlocked = state.unlockedMenus.includes(m.id);
         return `
-          <div class="shop-card">
-            <div style="font-weight:800;">${m.icon} ${m.name}</div>
-            <div style="font-size:0.85rem; color:var(--gold);">현재 재고: ${state.stock[m.id] || 0}인분</div>
-            <button class="btn btn-sm btn-green" onclick="buyStock('${m.id}', 5, ${cost5})">5인분 발주 (${cost5.toLocaleString()}원)</button>
+          <div class="shop-card ${unlocked ? 'owned' : ''}">
+            <div style="font-size:1.8rem;">${m.icon}</div>
+            <div style="font-size:0.82rem; font-weight:800;">${m.name}</div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">기본가 ${m.price.toLocaleString()}원</div>
+            ${unlocked
+              ? `<button class="btn btn-sm" disabled>✅ 해금됨</button>`
+              : `<button class="btn btn-sm btn-primary" onclick="unlockMenu('${m.id}')">해금 ${m.unlockCost.toLocaleString()}원</button>`
+            }
           </div>
         `;
       }).join('') + `</div>`;
-  } else if (tab === 'staff') {
-    const cost = (state.staffCount + 1) * 30000;
-    box.innerHTML = `
-      <div class="shop-card" style="max-width:420px;">
-        <div style="font-weight:900; font-size:1.05rem;">👩‍🍳 홀 서빙 알바생 (${state.staffCount} / 3명)</div>
-        <div style="font-size:0.85rem; color:var(--text-dim); line-height:1.5;">
-          알바생을 고용하면 손님들의 대기 인내심이 +10초씩 늘어나 주문 관리가 훨씬 수월해집니다.
-        </div>
-        <button class="btn btn-primary" onclick="hireStaff(${cost})" ${state.staffCount >= 3 ? 'disabled' : ''}>
-          ${state.staffCount >= 3 ? '최대 인원 고용 완료' : `알바 고용하기 (${cost.toLocaleString()}원)`}
-        </button>
-      </div>
-    `;
   }
 }
 
-function buyFurniture(id) {
-  const f = FURNITURE.find(x => x.id === id);
-  if (state.money < f.price) return toast('보유 자금이 부족합니다!');
-  state.money -= f.price;
+function buyFurn(id, price) {
+  if (state.money < price) return toast('자금이 부족합니다!');
+  state.money -= price;
   state.ownedFurniture.push(id);
   state.placedFurniture.push(id);
-  saveGame(); updateHUD(); renderPrepTab('furniture');
-  toast(`🪑 ${f.name}을(를) 구매하고 배치했습니다!`);
+  saveGame(); updateHUD(); switchPrepTab('decor');
+  toast('🪑 가구를 구매하고 배치했습니다!');
 }
-function togglePlaceFurniture(id) {
+function toggleFurn(id) {
   const idx = state.placedFurniture.indexOf(id);
   if (idx >= 0) state.placedFurniture.splice(idx, 1);
   else state.placedFurniture.push(id);
-  saveGame(); updateHUD(); renderPrepTab('furniture');
+  saveGame(); updateHUD(); switchPrepTab('decor');
 }
-function unlockRecipe(id) {
+function unlockMenu(id) {
   const m = MENUS.find(x => x.id === id);
-  if (state.money < m.unlockCost) return toast('보유 자금이 부족합니다!');
+  if (state.money < m.unlockCost) return toast('자금이 부족합니다!');
   state.money -= m.unlockCost;
   state.unlockedMenus.push(id);
-  state.stock[id] = 5;
-  saveGame(); updateHUD(); renderPrepTab('recipes');
-  toast(`📖 ${m.name} 레시피 해금 완료! (기본 재고 5인분 지급)`);
+  saveGame(); updateHUD(); switchPrepTab('recipe');
+  toast(`📖 ${m.name} 레시피 해금 완료!`);
 }
-function buyStock(id, qty, cost) {
-  if (state.money < cost) return toast('보유 자금이 부족합니다!');
-  state.money -= cost;
-  state.stock[id] = (state.stock[id] || 0) + qty;
-  saveGame(); updateHUD(); renderPrepTab('ingredients');
-  toast(`🚚 재료 ${qty}인분 발주 완료!`);
-}
-function upgradeGrade() {
-  const cost = state.ingredientGrade * 25000;
-  if (state.money < cost) return toast('보유 자금이 부족합니다!');
+function upgradeGrade(cost) {
+  if (state.money < cost) return toast('자금이 부족합니다!');
   state.money -= cost;
   state.ingredientGrade++;
-  saveGame(); updateHUD(); renderPrepTab('ingredients');
+  saveGame(); updateHUD(); switchPrepTab('recipe');
   toast(`✨ 식자재 등급 Lv.${state.ingredientGrade} 달성!`);
 }
-function hireStaff(cost) {
-  if (state.money < cost) return toast('보유 자금이 부족합니다!');
-  state.money -= cost;
-  state.staffCount++;
-  saveGame(); updateHUD(); renderPrepTab('staff');
-  toast('👩‍🍳 든든한 알바생을 고용했습니다!');
-}
 
-/* Requirement 6: Shop Tour Mode */
 function openShopTour() {
-  const layer = document.getElementById('tourItemsLayer');
-  const appeal = getTotalAppeal();
-  document.getElementById('tourStatsText').textContent = `배치 가구 ${state.placedFurniture.length}개 | 총 매력도 ${appeal}`;
+  const layer = document.getElementById('tourFurnLayer');
+  document.getElementById('tourInfoText').textContent = `가구 ${state.placedFurniture.length}개 | 매력 ${getTotalAppeal()}`;
   if (state.placedFurniture.length === 0) {
     layer.innerHTML = '';
-    document.getElementById('tourComment').textContent = '아직 배치된 가구가 없습니다. 상점에서 가구를 구매해 가게를 꾸며보세요!';
+    document.getElementById('tourCaption').textContent = '아직 배치된 가구가 없어요. 가게 꾸미기에서 가구를 배치해보세요!';
   } else {
     layer.innerHTML = state.placedFurniture.map((id, i) => {
       const f = FURNITURE.find(x => x.id === id);
-      const left = 6 + ((i * 17) % 84);
-      const top = 16 + ((i * 23) % 58);
-      return `<div class="tour-item" style="left:${left}%; top:${top}%;" onclick="showTourComment('${f.comment.replace(/'/g, '')}')">
-        ${makeFurnitureSVG(f.theme, parseInt(f.id.split('_')[1]))}
-      </div>`;
+      const left = 6 + ((i * 21) % 78);
+      const top = 14 + ((i * 19) % 52);
+      return `<div class="tour-furn" style="left:${left}%; top:${top}%;" onclick="showTourTip('${f.comment.replace(/'/g, '')}')">${makeFurnSVG(f.theme, parseInt(f.id.split('_')[1]))}</div>`;
     }).join('');
-    document.getElementById('tourComment').textContent = '배치된 가구를 클릭해 손님들의 반응을 확인해보세요!';
+    document.getElementById('tourCaption').textContent = '배치된 가구를 터치해 손님 반응을 확인해보세요!';
   }
   document.getElementById('tourModal').classList.add('open');
 }
-function showTourComment(msg) {
-  document.getElementById('tourComment').textContent = `💬 "${msg}"`;
-  AudioEngine.playTone(660, 0.08, 'sine', 0.08);
+function showTourTip(txt) {
+  document.getElementById('tourCaption').textContent = `💬 "${txt}"`;
+  AudioFX.tone(640, 0.06, 'sine', 0.07);
 }
 
-/* =========================================================================
-   9. SD CHARACTER TUTORIAL (5 Slides + Custom SVG Chef)
-   ========================================================================= */
+/* ============================================================================
+   11. SD CHARACTER TUTORIAL (5 Mobile-Focused Slides)
+   ============================================================================ */
 const SD_CHEF_SVG = `
 <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="60" cy="24" rx="28" ry="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="2"/>
-  <rect x="36" y="28" width="48" height="16" rx="4" fill="#ffffff" stroke="#d6d3d1" stroke-width="2"/>
+  <ellipse cx="60" cy="24" rx="28" ry="15" fill="#fff" stroke="#d6d3d1" stroke-width="2"/>
+  <rect x="36" y="28" width="48" height="15" rx="4" fill="#fff" stroke="#d6d3d1" stroke-width="2"/>
   <circle cx="60" cy="64" r="28" fill="#fde2c4" stroke="#d9a066" stroke-width="2"/>
-  <circle cx="49" cy="62" r="4" fill="#1f1b18"/>
-  <circle cx="71" cy="62" r="4" fill="#1f1b18"/>
+  <circle cx="49" cy="62" r="4" fill="#1c1917"/>
+  <circle cx="71" cy="62" r="4" fill="#1c1917"/>
   <circle cx="47.5" cy="60.5" r="1.3" fill="#fff"/>
   <circle cx="69.5" cy="60.5" r="1.3" fill="#fff"/>
   <ellipse cx="42" cy="70" rx="5" ry="3" fill="#fb7185" opacity="0.55"/>
@@ -1999,55 +2481,49 @@ const SD_CHEF_SVG = `
   <path d="M52 93 L60 106 L68 93" fill="#ff6b2b"/>
 </svg>`;
 
-const TUTORIAL_SLIDES = [
-  { title: '1. 철판상회에 오신 걸 환영해요!', body: '왼쪽 <b>손님 주문 대기열</b>을 보고 메뉴를 선택해 조리하세요.<br>⚠️ <b>주의!</b> 손님이 주문하지 않은 메뉴를 만들어 서빙하면 <b>수익과 팁이 0원</b> 처리되니 꼭 주문을 확인하세요!' },
-  { title: '2. 익힘 게이지 없는 진짜 감각 조리!', body: '이 게임엔 인위적인 익힘 게이지가 없어요! 음식의 <b>노릇한 색 변화, 연기 색(하얀 김→회색→검은 연기), 지글지글 소리</b>로 감을 잡아 <b>[🔥 철판 뒤집기]</b>를 자유롭게 눌러주세요.' },
-  { title: '3. 3분 영업 & 매일 월세 20,000원', body: '하루 영업은 3분(03:00→00:00) 동안 진행됩니다. 마감 정산 시 <b>가게 월세 20,000원</b>이 자동 차감되니 부지런히 서빙하고, 마감 후 재료 발주와 레시피 해금을 진행하세요!' },
-  { title: '4. 30종 가구 인테리어 & 내 가게 둘러보기', body: '6개 테마 30종의 가구를 구매해 배치하면 <b>매력도</b>가 올라 VIP 손님과 팁이 늘어납니다. 오픈 전 <b>[🏠 내 가게 둘러보기]</b>로 직접 꾸민 매장을 감상해보세요!' },
-  { title: '5. 3일마다 찾아오는 랜덤 이벤트!', body: '3일, 6일, 9일… 3일마다 <b>월세 2배, SNS 입소문 가격 인상, 옆집 경쟁사 등장</b> 등 다채로운 이벤트가 발생합니다. 상단 이벤트 배지를 확인하며 전략적으로 경영해보세요!' }
+const TUT_SLIDES = [
+  { title: '1. 주문 수락 → 바로 철판 조리!', body: '카운터에 손님이 오면 말풍선 주문을 확인하고 <b>[✅ 주문 수락 & 조리]</b>를 눌러주세요. 곧바로 철판 조리 화면으로 이동합니다!' },
+  { title: '2. 재료와 도구를 직접 골라 조리하세요!', body: '강제 다음 버튼이 없어요! 하단 트레이에서 <b>식용유, 계란물, 명란, 뒤집개</b> 등을 직접 터치해 집고 철판 위를 터치하거나 드래그해 자유롭게 요리하세요.' },
+  { title: '3. 순서가 헷갈릴 땐 [📖 레시피]!', body: '조리 화면 오른쪽 위의 <b>[📖 레시피]</b> 버튼을 누르면 언제든 정석 조리 순서와 꿀팁을 볼 수 있어요. 재료가 빠지거나 순서가 틀리면 서빙 점수에 반영됩니다.' },
+  { title: '4. 익힘 게이지 없는 감각 조리!', body: '음식의 <b>노릇한 색 변화, 연기 색(하얀 김→검은 연기), 지글지글 소리</b>로 익힘을 판단하세요. 화력 조절과 <b>[🔄 뒤집기/웍질]</b>을 자유롭게 활용하세요!' },
+  { title: '5. 월세 2만원 & 3일마다 랜덤 이벤트!', body: '3분 영업이 끝나면 <b>매일 월세 20,000원</b>이 정산됩니다. 마감 후 30종 가구로 가게를 꾸미고 둘러보세요. 3일마다 찾아오는 특별 이벤트도 기대해주세요!' }
 ];
-let tutIndex = 0;
+let tutIdx = 0;
 
 function openTutorial(idx = 0) {
-  tutIndex = idx;
-  document.getElementById('sdAvatarBox').innerHTML = SD_CHEF_SVG;
-  renderTutorialSlide();
+  tutIdx = idx;
+  document.getElementById('sdAvatar').innerHTML = SD_CHEF_SVG;
+  renderTut();
   document.getElementById('tutorialModal').classList.add('open');
 }
-function renderTutorialSlide() {
-  const s = TUTORIAL_SLIDES[tutIndex];
-  document.getElementById('tutSlideTitle').textContent = s.title;
-  document.getElementById('tutSlideBody').innerHTML = s.body;
-  document.getElementById('tutStepNum').textContent = `${tutIndex + 1} / ${TUTORIAL_SLIDES.length}`;
-  document.getElementById('tutPrevBtn').disabled = tutIndex === 0;
-  document.getElementById('tutNextBtn').textContent = tutIndex === TUTORIAL_SLIDES.length - 1 ? '영업 시작!' : '다음';
+function renderTut() {
+  const s = TUT_SLIDES[tutIdx];
+  document.getElementById('tutTitle').textContent = s.title;
+  document.getElementById('tutBody').innerHTML = s.body;
+  document.getElementById('tutCounter').textContent = `${tutIdx + 1} / ${TUT_SLIDES.length}`;
+  document.getElementById('tutPrev').disabled = tutIdx === 0;
+  document.getElementById('tutNext').textContent = tutIdx === TUT_SLIDES.length - 1 ? '영업 시작!' : '다음';
 }
 function moveTutorial(dir) {
-  if (tutIndex + dir >= TUTORIAL_SLIDES.length) return closeTutorial();
-  tutIndex = Math.max(0, tutIndex + dir);
-  renderTutorialSlide();
+  if (tutIdx + dir >= TUT_SLIDES.length) return closeTutorial();
+  tutIdx = Math.max(0, tutIdx + dir);
+  renderTut();
 }
 function closeTutorial() {
   state.tutorialSeen = true;
   saveGame();
   closeModal('tutorialModal');
 }
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
 
-/* =========================================================================
-   10. BOOTSTRAP
-   ========================================================================= */
-window.onload = function() {
+/* ============================================================================
+   12. BOOTSTRAP
+   ============================================================================ */
+window.onload = function () {
   loadGame();
   resizeCanvas();
-  resetCookState(null);
-  startDayLoop();
-  requestAnimationFrame(renderLoop);
-  if (!state.tutorialSeen) {
-    openTutorial(0);
-  }
+  startDay();
+  requestAnimationFrame(renderGriddleLoop);
+  if (!state.tutorialSeen) openTutorial(0);
 };
 </script>
 </body>
