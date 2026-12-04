@@ -675,7 +675,7 @@
   .anim-bubble { animation: bubbleRise 2.4s ease-in infinite; }
   .anim-fall { animation: ambientFall 7s linear infinite; }
   .anim-twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.2s ease-in-out infinite; }
-.preview-box{background:#32261e}.preview-box:has(#mgmt-preview-svg){height:clamp(260px,52vh,455px);background:radial-gradient(ellipse at center,#805f43,#31271f)}.tray-ico img{max-width:100%;filter:drop-shadow(0 2px 1px #55341838)}.item-thumb{background:linear-gradient(145deg,#fff6e8,#e5d5ba)} [hidden]{display:none!important}#arrival-panel{position:relative;color:#fff6df;padding:60px 22px 24px;background:linear-gradient(transparent,#1a1714ed 56%);text-align:center}#arrival-panel h1{font:600 clamp(20px,5vw,30px) Georgia,serif;letter-spacing:.04em;margin:0}#arrival-panel p{font-size:13px;margin:9px 0 14px;color:#e6daca}#prep-actions{display:flex;justify-content:center;gap:9px}#prep-actions button{border:1px solid #c4ab80;background:#302921;color:#fff6de;padding:11px 17px;border-radius:8px;font-weight:700}#prep-actions #open-before{background:#f1d49c;color:#31271c}.estate-nav{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 9px}.preview-box.tall{height:clamp(280px,52vh,480px)}.hud-row{flex-wrap:wrap} #prep-actions{flex-wrap:wrap}#prep-actions button{padding:10px 12px}#tut-body ol{text-align:left;margin:12px auto 0;padding-left:22px;max-width:320px}#tut-body li{margin:6px 0}.estate-choices{display:flex;overflow:auto;gap:7px;padding:5px 0 9px}.estate-choices button{flex:0 0 75px;border:1px solid #665747;background:#29241f;color:#e6d7b8;border-radius:7px;padding:0 0 4px;overflow:hidden;font-size:11px}.estate-choices button[aria-pressed=true]{border:2px solid #edc97e;color:white}.estate-choices img{display:block;width:100%;height:46px;object-fit:cover;margin-bottom:4px}.item-thumb{width:54px;height:54px;flex:none}.item-thumb svg{width:52px;height:52px}.placement-note{font-size:12px;color:#ddcaac;margin:6px 0}.preview-box:has(#mgmt-preview-svg),.preview-box.tall{height:auto;aspect-ratio:1;max-height:56vh;display:grid;place-items:center}.preview-box svg{min-height:0} </style>
+.preview-box{background:#32261e}.preview-box:has(#mgmt-preview-svg){height:clamp(260px,52vh,455px);background:radial-gradient(ellipse at center,#805f43,#31271f)}.tray-ico img{max-width:100%;filter:drop-shadow(0 2px 1px #55341838)}.item-thumb{background:linear-gradient(145deg,#fff6e8,#e5d5ba)} [hidden]{display:none!important}#arrival-panel{position:relative;color:#fff6df;padding:60px 22px 24px;background:linear-gradient(transparent,#1a1714ed 56%);text-align:center}#arrival-panel h1{font:600 clamp(20px,5vw,30px) Georgia,serif;letter-spacing:.04em;margin:0}#arrival-panel p{font-size:13px;margin:9px 0 14px;color:#e6daca}#prep-actions{display:flex;justify-content:center;gap:9px}#prep-actions button{border:1px solid #c4ab80;background:#302921;color:#fff6de;padding:11px 17px;border-radius:8px;font-weight:700}#prep-actions #open-before{background:#f1d49c;color:#31271c}.estate-nav{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 9px}.preview-box.tall{height:clamp(280px,52vh,480px)}.hud-row{flex-wrap:wrap} #prep-actions{flex-wrap:wrap}#prep-actions button{padding:10px 12px}#tut-body ol{text-align:left;margin:12px auto 0;padding-left:22px;max-width:320px}#tut-body li{margin:6px 0}.estate-choices{display:flex;overflow:auto;gap:7px;padding:5px 0 9px}.estate-choices button{flex:0 0 75px;border:1px solid #665747;background:#29241f;color:#e6d7b8;border-radius:7px;padding:0 0 4px;overflow:hidden;font-size:11px}.estate-choices button[aria-pressed=true]{border:2px solid #edc97e;color:white}.estate-choices img{display:block;width:100%;height:46px;object-fit:cover;margin-bottom:4px}.item-thumb{width:54px;height:54px;flex:none}.item-thumb svg{width:52px;height:52px}.placement-note{font-size:12px;color:#ddcaac;margin:6px 0}.preview-box:has(#mgmt-preview-svg),.preview-box.tall{height:auto;aspect-ratio:1;max-height:56vh;display:grid;place-items:center}.preview-box svg{min-height:0} .estate-choices{flex-wrap:wrap;overflow:visible}.estate-choices button{flex:0 1 auto;padding:7px 10px;white-space:nowrap}.estate-choices button[aria-pressed=true]{background:#f0d3a0;color:#38291c}#mgmt-preview-svg[data-editing]{touch-action:none;user-select:none}#mgmt-preview-svg [data-drag-key]{cursor:grab}#screen-cook.finishing .tray-grid,#screen-cook.finishing .cook-actions-row,#screen-cook.finishing #btn-recipe-guide{pointer-events:none;opacity:.6}</style>
 </head>
 <body>
 <div id="phone-shell">
@@ -733,7 +733,7 @@
         <div class="cook-dish-title" id="cook-title">명란 치즈 계란말이</div>
         <div class="hud-group">
           <button class="hud-btn" id="btn-recipe-guide">📖 레시피</button>
-          <button class="hud-btn danger" id="btn-trash">🗑 폐기</button>
+
         </div>
       </div>
       <div class="cook-req-line" id="cook-req-line">📌 기본 정석대로!</div>
@@ -743,7 +743,7 @@
           <button class="flame-btn" data-flame="2">중불</button>
           <button class="flame-btn" data-flame="3">강불</button>
         </div>
-        <button class="hud-btn green" id="btn-serve" style="padding:6px 14px;font-size:12.5px;">🔔 서빙하기</button>
+        <button class="hud-btn green" id="btn-serve" style="padding:6px 14px;font-size:12.5px;">재료 섞기</button>
       </div>
     </div>
 
@@ -1162,9 +1162,9 @@
   const TUTORIAL_SLIDES = [
     {title:'철판 오마카세의 하루',desc:'<b>목표는 5분 동안 손님에게 음식을 팔고, 월세를 내고도 수익을 남기는 것</b>이에요. 개점 전에는 시간이 흐르지 않아요.<ol><li>가게 둘러보기에서 테마를 고르고 객실과 앞뜰을 꾸며요.</li><li>가게 오픈하기를 누르고 손님이 오면 주문을 받아요.</li><li>철판에서 요리해 손님 평가와 팁을 받아요.</li><li>마감 정산 후 수익으로 가구와 새 레시피를 사요.</li></ol>'},
     {title:'첫 주문을 받으면',desc:'메뉴와 손님의 요청을 읽고 <b>주문 수락</b>을 누르세요. 철판은 항상 약불로 시작해요. <b>레시피</b>에서 그 요리의 조리 순서와 도구를 언제든 확인할 수 있어요.'},
-    {title:'철판에서는 이렇게 조리해요',desc:'기름을 골라 철판을 쓸고, 재료를 선택해 원하는 곳을 한 번씩 누르세요. 집게나 주걱으로 한 조각을 뒤집어 익은 면을 확인해요. 메뉴에 따라 가위로 자르거나 밥을 누르고 면을 볶아요. 요청한 재료와 마무리를 확인한 뒤 <b>서빙하기</b>를 누르세요.'},
+    {title:'철판에서는 이렇게 조리해요',desc:'기름을 골라 철판을 쓸고, 재료를 선택해 원하는 곳을 한 번씩 누르세요. 집게나 주걱으로 한 조각을 뒤집어 익은 면을 확인해요. 메뉴에 따라 가위로 자르거나 밥을 누르고 면을 볶아요. 요청한 재료와 마무리를 확인한 뒤 <b>재료 섞기</b>를 누르면 두 주걱이 요리를 마무리하고 손님이 평가해요.'},
     {title:'손님을 늘리고 팁을 받는 법',desc:'가구를 놓으면 <b>쾌적도</b>가 올라 손님과 VIP가 자주 와요. 음식 평가가 높으면 <b>평판</b>이 오르고 팁을 더 받아요. 손님을 기다리는 동안에도 영업시간은 흐릅니다.'},
-    {title:'마감하고 다음 날 준비하기',desc:'영업이 끝나면 매출과 팁에서 <b>기본 월세 20,000원</b>을 뺀 순수익을 확인해요. 가구상점에서 산 장식은 <b>가게 꾸미기 → 객실 또는 앞뜰 → 자리 → 가구</b> 순서로 놓으세요. 레시피를 연구하면 새 메뉴 주문도 들어와요.'}
+    {title:'마감하고 다음 날 준비하기',desc:'영업이 끝나면 매출과 팁에서 <b>기본 월세 20,000원</b>을 뺀 순수익을 확인해요. 가구상점에서 산 장식은 <b>가게 꾸미기 → 객실 또는 앞뜰 → 가구 배치 → 그림을 드래그</b> 순서로 놓으세요. 레시피를 연구하면 새 메뉴 주문도 들어와요.'}
   ];
 
   /* =========================================================================
@@ -1188,7 +1188,7 @@
       activeMood: 'sunset',
       ownedParticles: ['none'],
       ambientParticle: 'none',
-      placed: { ceil_l: 'jp_lantern', cnt_l: 'cat_maneki',flr_l2:'bistro_chair',flr_r2:'bistro_table' },
+      positions:{}, placed: { ceil_l: 'jp_lantern', cnt_l: 'cat_maneki',flr_l2:'bistro_chair',flr_r2:'bistro_table' },
       guideEdition:0, tutorialSeen: false
     };
   }
@@ -1234,7 +1234,7 @@
         reputation:Number.isFinite(parsed.reputation)?Math.max(0,Math.min(100,parsed.reputation)):50,
         facade:Object.hasOwn(estates,parsed.facade)?parsed.facade:'forest',
         shift:parsed.shift&&Number.isFinite(parsed.shift.deadline)?parsed.shift:null,
-        placed: {},
+        positions:{}, placed: {},
         guideEdition:parsed.guideEdition||0, tutorialSeen: Boolean(parsed.tutorialSeen)
       };
       if (s.unlockedRecipes.length === 0) s.unlockedRecipes = def.unlockedRecipes.slice();
@@ -1250,6 +1250,10 @@
             s.placed[k] = parsed.placed[k];
           }
         });
+      }
+      for(const key of Object.keys(s.placed)){
+        const p=parsed.positions?.[key];
+        if(Number.isFinite(p?.x)&&Number.isFinite(p?.y))s.positions[key]={x:Math.min(382,Math.max(18,p.x)),y:Math.min(383,Math.max(22,p.y))};
       }
       return s;
     } catch (e) {
@@ -1418,7 +1422,7 @@
     const dataAttr = clickable ? `data-tour-fid="${item.id}" style="cursor:pointer;"` : '';
     if(estateArt[item.id]||item.art){
       const compact=['jp_daruma','cat_maneki','kr_moonjar','caf_cake','kr_celadon','bot_frame','roy_clock','cat_clock','cat_neon','neo_open','neo_beer'].includes(item.id);
-      const size=scale===0.92?(compact?53:Math.min(99,55+y*.115)):46;
+      const size=scale===0.92?(compact?53:Math.min(99,82)):46;
       return `<g transform="translate(${x} ${y}) scale(${scale})" ${dataAttr}><image href="${estateArt[item.id]||artFiles[item.art]}" x="${-size/2}" y="${scale===0.92?-size*.86:-size*.53}" width="${size}" height="${size}" preserveAspectRatio="xMidYMax meet"/></g>`;
     }
     let s = '';
@@ -1505,20 +1509,7 @@
       });
     }
 
-    let itemsHtml = '';
-    DECOR_SLOTS.forEach(sl => {
-      const fid = state.placed[sl.id];
-      const item = FURNITURE.find(f => f.id === fid);
-      if (showSlots) {
-        const isSel = session.selectedSlot === sl.id;
-        itemsHtml += `<circle cx="${sl.x}" cy="${sl.y}" r="${isSel ? 17 : 11}" fill="${isSel ? 'rgba(246,196,69,0.35)' : 'rgba(255,255,255,0.12)'}" stroke="${isSel ? '#ffd166' : 'rgba(255,255,255,0.35)'}" stroke-width="${isSel ? 2.5 : 1.2}" stroke-dasharray="${isSel ? '' : '3 2'}"/>`;
-      }
-      if (showSlots)itemsHtml+=`<circle cx="${sl.x}" cy="${sl.y}" r="19" fill="transparent" data-slot="${sl.id}" style="cursor:pointer"/>`;
-      if (item) {
-        itemsHtml += `<g ${showSlots?'data-slot="'+sl.id+'" style="cursor:pointer"':''}>${buildFurnitureNode(item, sl.x, sl.y, 0.92, clickable)}</g>`;
-      }
-    });
-
+    const itemsHtml=furnitureLayer(DECOR_SLOTS,opts);
     svgEl.innerHTML = `
       <defs>
         <linearGradient id="sky_${uid}" x1="0" y1="0" x2="0" y2="1">
@@ -1569,6 +1560,17 @@
   /* =========================================================================
      6. CUSTOMER & DYNAMIC REQUEST GENERATION
      ========================================================================= */
+  function itemRequest(recipe,more){
+    const roles=ingredientRoles(recipe).filter(id=>id!=='eggfinish');
+    const tools=getTrayTools(recipe).filter(t=>roles.includes(t.id));
+    const item=tools[Math.floor(Math.random()*tools.length)];
+    return {id:more?'item_extra':'item_light',target:item.id,targetName:item.lbl,more,
+      label:item.lbl+(more?' 많이 넣어주세요 (3번 이상)':' 적게 넣어주세요 (1번만)'),
+      badgeClass:'',cookMode:'normal',qtyMode:'normal',omitRole:null};
+  }
+  function targetCount(req,pieces){
+    return Math.round(pieces.reduce((n,p)=>n+((p.slot||p.role)===req.target?portion(p):0),0));
+  }
   function buildCustomRequest(recipe) {
     const pool = [
       { id: 'normal', label: '✨ 기본 정석대로 맛있게 만들어주세요!', badgeClass: 'normal', cookMode: 'normal', qtyMode: 'normal', omitRole: null },
@@ -1588,18 +1590,51 @@
         omitName: (recipe.omitName)
       });
     }
+    pool.push(itemRequest(recipe,false),itemRequest(recipe,true));
     const choices=recipe.mainKind==='chicken'?pool.filter(q=>q.id!=='rare'):pool;return choices[Math.floor(Math.random()*choices.length)];
   }
 
   function renderEstate(el,outside,opts={}){
     el.setAttribute('viewBox','0 0 400 400');
     if(!outside){renderShopSVG(el,opts);return;}
-    el.innerHTML='<image href="'+estateArt[state.facade]+'" width="400" height="400"/>'+outdoorSlots.map(sl=>{
+    el.innerHTML='<image href="'+estateArt[state.facade]+'" width="400" height="400"/>'+furnitureLayer(outdoorSlots,opts);
+  }
+  function furnitureLayer(slots,opts){
+    const entries=slots.filter(sl=>state.placed[sl.id]).map(sl=>({sl,pos:state.positions[sl.id]||sl}));
+    return entries.sort((a,b)=>a.pos.y-b.pos.y).map(({sl,pos})=>{
       const f=FURNITURE.find(v=>v.id===state.placed[sl.id]);
-      return '<g '+(opts.showSlots?'data-slot="'+sl.id+'" style="cursor:pointer"':'')+'>'+
-        (f?buildFurnitureNode(f,sl.x,sl.y,.92,opts.clickable):'')+
-        (opts.showSlots?'<circle cx="'+sl.x+'" cy="'+sl.y+'" r="12" fill="'+(sl.id===session.selectedSlot?'#aa763a':'#30271d')+'" stroke="#ffe5ab"/><text x="'+sl.x+'" y="'+(sl.y+4)+'" text-anchor="middle" fill="white" font-size="13">+</text>':'')+'</g>';
+      const drag=opts.showSlots?'data-drag-key="'+sl.id+'"':'';
+      return '<g '+drag+' transform="translate('+pos.x+' '+pos.y+')">'+
+        buildFurnitureNode(f,0,0,.92,opts.clickable)+'</g>';
     }).join('');
+  }
+  function enableDragging(svg){
+    svg.setAttribute('data-editing','');
+    let drag=null;
+    function point(e){
+      const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+      return p.matrixTransform(svg.getScreenCTM().inverse());
+    }
+    svg.onpointerdown=e=>{
+      const node=e.target.closest('[data-drag-key]');
+      if(!node||drag||e.button!==0)return;
+      const key=node.dataset.dragKey,start=point(e);
+      const pos=state.positions[key]||areaSlots().find(sl=>sl.id===key);
+      drag={key,node,id:e.pointerId,dx:pos.x-start.x,dy:pos.y-start.y,box:node.getBBox()};
+      svg.setPointerCapture(e.pointerId);e.preventDefault();
+    };
+    svg.onpointermove=e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const p=point(e),b=drag.box;
+      const x=Math.round(Math.max(-b.x,Math.min(400-b.x-b.width,p.x+drag.dx)));
+      const y=Math.round(Math.max(-b.y,Math.min(400-b.y-b.height,p.y+drag.dy)));
+      state.positions[drag.key]={x,y};drag.node.setAttribute('transform','translate('+x+' '+y+')');
+    };
+    function end(e){
+      if(!drag||drag.id!==e.pointerId)return;
+      drag=null;saveState();renderMgmt();
+    }
+    svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=end;
   }
   function drawLobby(){
     document.getElementById('guests').hidden=true;
@@ -2312,6 +2347,7 @@
   }
 
   function startCooking(order) {
+    document.getElementById('screen-cook').classList.remove('finishing');
     cook = createCookState(order);
     document.getElementById('cook-title').textContent = `${order.recipe.mainIco} ${order.recipe.name}`;
     document.getElementById('cook-req-line').textContent = `📌 ${order.req.label}`;
@@ -2723,7 +2759,7 @@
   }
 
   function handleGriddleInput(nx, ny, isDown) {
-    if (!cook || cook.lidOn) return;
+    if (!cook || cook.finish || cook.lidOn) return;
     const now = performance.now();
     const [t,index]=cook.selectedTool.split('_');
     const component=components[cook.recipe.id]?.[t]?.[index];
@@ -2809,6 +2845,7 @@
             rot: longSizes[art]?(Math.random()-.5)*.33:Math.random()*Math.PI*2,vrot:0,
             cookBottom: 0, cookTop: 0, z: 0.25, vz: 0, color
           });
+          if(cook.req.target===cook.selectedTool)setCookHint(cook.req.targetName+' '+targetCount(cook.req,cook.pieces)+'회분 · 요청 '+(cook.req.more?'3회분 이상':'1회분'));
           AudioFX.pop();
         }
       }
@@ -2863,7 +2900,7 @@
 
   canvas.addEventListener('pointerdown', e => {
     AudioFX.init();
-    if (!cook) return;
+    if (!cook || cook.finish) return;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     const { nx, ny } = getCanvasNorm(e);
     cook.pointer.down = true;
@@ -2875,7 +2912,7 @@
   });
 
   canvas.addEventListener('pointermove', e => {
-    if (!cook || !cook.pointer.down) return;
+    if (!cook || cook.finish || !cook.pointer.down) return;
     const { nx, ny } = getCanvasNorm(e);
     handleGriddleInput(nx, ny, false);
     cook.pointer.lastX = nx;
@@ -2883,7 +2920,7 @@
   });
 
   function onPointerUp(e) {
-    if (!cook || !cook.pointer.down) return;
+    if (!cook || cook.finish || !cook.pointer.down) return;
     const ptr=cook.pointer;
     if(e.type!=='pointercancel'&&!cook.lidOn&&['stir','flip'].includes(cook.selectedTool)&&ptr.piece&&!ptr.dragged&&ptr.piece.kind!=='rice'){
       beginTurn(ptr.piece);cook.flipCount++;cook.stirCount++;AudioFX.flip();
@@ -3565,6 +3602,59 @@
   /* =========================================================================
      10. 4-CATEGORY DIAGNOSTIC SERVING EVALUATION (FIXED PRIORITY ORDER)
      ========================================================================= */
+  function beginFinish(){
+    if(!cook||cook.finish)return;
+    cook.finish={start:performance.now(),beat:-1};cook.pointer.down=false;
+    document.getElementById('screen-cook').classList.add('finishing');
+    setCookHint('두 주걱으로 재료를 모아 마무리합니다.');
+    AudioFX.setSizzle(.32,false,0);
+  }
+  function drawBlade(side,t,u){
+    const wave=t*25+(side>0?Math.PI:0),strike=(1+Math.cos(wave))*.5;
+    const reach=Math.min(1,t*5,Math.max(0,(2.65-t)*3));
+    if(reach<=0)return;
+    ctx.save();ctx.translate(cw*(.5+side*(.11+.44*(1-reach)+.08*(1-strike))),ch*(.53+.10*Math.sin(wave))-(1-strike)*18);
+    ctx.scale(side,1);ctx.rotate(-.80+.25*Math.sin(wave));
+    ctx.shadowColor='#15191c80';ctx.shadowBlur=5;ctx.shadowOffsetY=3;
+    const metal=ctx.createLinearGradient(-22,-14,13,10);
+    metal.addColorStop(0,'#596872');metal.addColorStop(.30,'#edf5f5');metal.addColorStop(.46,'#97acb1');metal.addColorStop(.83,'#cfdbdc');metal.addColorStop(1,'#62757a');
+    ctx.fillStyle=metal;ctx.beginPath();ctx.moveTo(-23,-14);ctx.lineTo(17,-13);ctx.lineTo(14,2);ctx.lineTo(4,13);ctx.lineTo(-4,13);ctx.lineTo(-19,2);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#fff8dc';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-22,-14);ctx.lineTo(16,-13);ctx.stroke();
+    ctx.fillRect(-3,12,7,18);ctx.fillStyle='#503629';ctx.beginPath();ctx.roundRect(-5,25,12,37,4);ctx.fill();ctx.fillStyle='#d6b886';ctx.fillRect(-1,29,3,2);
+    ctx.fillStyle='#d5a17a';ctx.beginPath();ctx.ellipse(5,50,12,18,-.17,0,Math.PI*2);ctx.fill();
+    for(let i=0;i<3;i++){ctx.fillStyle=['#e6b38e','#eabd9b','#d9a888'][i];ctx.beginPath();ctx.roundRect(-7,36+i*6,16,6,3);ctx.fill();}
+    ctx.fillStyle='#eee7da';ctx.beginPath();ctx.roundRect(-7,62,30,64,5);ctx.fill();ctx.restore();
+  }
+  function advanceFinish(ts){
+    const source=cook,fx=source.finish,t=Math.max(0,(ts-fx.start)/1000);
+    const u=Math.min(1,t/2.55),blend=u*u*(3-2*u);
+    const jig=Math.sin(u*Math.PI)*Math.sin(t*25),batch=source.pieces.length;
+    const gather=p=>({...p,nx:.5+(p.nx-.5)*(1-.60*blend),ny:.52+(p.ny-.52)*(1-.60*blend)});
+    const pieces=source.pieces.map((p,i)=>{
+      const angle=i*2.39996,rad=Math.sqrt((i+.5)/Math.max(1,batch));
+      const egg=p.kind==='eggfinish',x=.5+(egg?0:Math.cos(angle)*rad*.145),y=.52+(egg?0:Math.sin(angle)*rad*.115);
+      return {...p,nx:p.nx+(x-p.nx)*blend+jig*.017*Math.cos(angle),ny:p.ny+(y-p.ny)*blend,
+        z:(1-blend)*p.z+Math.abs(jig)*.23,rot:p.rot+Math.sin(angle)*blend*.8};
+    });
+    const bd=source.eggRollBounds;
+    cook={...source,lidOn:false,shake:0,pieces,particles:[],floats:[],snipFx:null,
+      batterStrokes:source.batterStrokes.map(gather),katsuo:source.katsuo.map(gather),
+      eggRollBounds:{minX:bd.minX+(.405-bd.minX)*blend,maxX:bd.maxX+(.80-bd.maxX)*blend,minY:bd.minY+(.30-bd.minY)*blend,maxY:bd.maxY+(.74-bd.maxY)*blend},
+      sauceStrokes:source.sauceStrokes.map(st=>({...st,pts:st.pts.map(gather)}))};
+    try{drawGriddle();}finally{cook=source;}
+    if(t<2.65){
+      drawBlade(-1,t,u);drawBlade(1,t,u);
+      const beat=Math.floor(t*8);
+      if(beat!==fx.beat){fx.beat=beat;AudioFX.beep(beat%2?1160:910,.044,'triangle',.065,340);}
+    }
+    if(t>=3.45){
+      const plate=canvas.toDataURL('image/png');
+      serveDish();
+      const receipt=document.getElementById('eval-body');
+      receipt.insertAdjacentHTML('afterbegin','<img alt="방금 완성한 철판 요리" src="'+plate+'" style="display:block;width:100%;max-height:155px;object-fit:contain;background:#282b2e;border-radius:10px;margin:0 auto 8px">');
+    }
+  }
+
   function serveDish() {
     if (!cook) return;
     AudioFX.setSizzle(0, false);
@@ -3754,6 +3844,11 @@
 
     if(style==='noodle' && !cook.wokCount && finScore===100){finScore=75;finMsg='웍을 한 번 흔들어 면과 고명을 섞어 주세요.';}
     if(style==='friedrice' && cook.pieces.some(p=>p.kind==='rice') && cook.pieces.filter(p=>p.kind==='rice').every(p=>(p.flat||0)<.15) && baseScore>70){baseScore=70;baseMsg='주걱으로 밥을 눌러 얇게 펴 주세요.';}
+    if(req.target){
+      const count=targetCount(req,cook.pieces),met=req.more?count>=3:count===1;
+      finScore=Math.min(finScore,met?100:35);
+      finMsg=(finScore===100||!met?'':finMsg+' · ')+req.targetName+' '+count+'회분 · '+(req.more?'3회분 이상':'1회분')+' 요청'+(met?' 충족':' 미충족');
+    }
     const totalScore = Math.round(cookScore * 0.35 + baseScore * 0.20 + topScore * 0.22 + finScore * 0.23);
     const stars = totalScore >= 88 ? 5 : totalScore >= 76 ? 4 : totalScore >= 62 ? 3 : totalScore >= 46 ? 2 : 1;
 
@@ -3898,7 +3993,7 @@
     const stats = getDecorStats();
     const outside=session.area==='outside';
     const nav='<div class="estate-nav">'+[['inside','실내 객실'],['outside','야외 앞뜰']].map(([k,n])=>'<button class="chip '+(session.area===k?'active':'')+'" data-area="'+k+'">'+n+'</button>').join('')+'</div>';
-    const facades='<div class="estate-choices" aria-label="가게 테마">'+Object.entries(estates).map(([k,n])=>'<button aria-pressed="'+(state.facade===k)+'" data-facade="'+k+'"><img alt="" src="'+estateArt[outside?k:k+'_room']+'">'+n+'</button>').join('')+'</div>';
+    const facades='<div class="estate-choices" aria-label="가게 테마">'+Object.entries(estates).map(([k,n])=>'<button aria-pressed="'+(state.facade===k)+'" data-facade="'+k+'">'+n+'</button>').join('')+'</div>';
     if (session.mgmtTab === 'interior') {
       const subTabs = [
         ['slots', '🪑 가구 배치'],
@@ -3910,35 +4005,28 @@
 
       let subContent = '';
       if (session.interiorSubTab === 'slots') {
-        const slotChips = areaSlots().map(sl => {
-          const has = !!state.placed[sl.id];
-          return `<button class="chip ${session.selectedSlot === sl.id ? 'active' : ''}" data-slot="${sl.id}">${sl.name}${has ? '●' : ''}</button>`;
-        }).join('');
+        const slots=areaSlots(),used=slots.filter(sl=>state.placed[sl.id]).length;
         const ownedCards = state.ownedFurniture.map(fid => {
           const f = FURNITURE.find(x => x.id === fid);
           if (!f) return '';
-          const placedHere = state.placed[session.selectedSlot] === f.id;
+
           const loc=Object.keys(state.placed).find(id=>state.placed[id]===f.id);
+          const placedHere=slots.some(sl=>sl.id===loc);
           const where=loc?(outdoorSlots.some(sl=>sl.id===loc)?'앞뜰':'객실'):'보관 중';
           return `<div class="item-card ${placedHere ? 'owned' : ''}">
             <div class="item-top">
               <div class="item-thumb"><svg viewBox="-26 -26 52 52" width="38" height="38">${buildFurnitureNode(f, 0, 2, 0.9, false)}</svg></div>
               <div><div class="item-name">${f.name}</div><div class="item-meta">[${f.theme}] 쾌적도 +${f.charm}</div></div>
             </div>
-            <button class="hud-btn ${placedHere ? 'green' : 'primary'}" data-place-fid="${f.id}" style="width:100%;">
-              ${placedHere ? '✅ 현재 자리 배치됨' : (loc?where+'에서 이 자리로 이동':'이 자리에 배치')}
+            <button class="hud-btn ${placedHere ? 'green' : 'primary'}" ${placedHere?'data-store-fid':'data-place-fid'}="${f.id}" style="width:100%;">
+              ${placedHere ? '보관하기' : (loc?where+'에서 가져오기':'이 공간에 놓기')}
             </button>
           </div>`;
         }).join('');
         subContent = `
           <div class="sec-title">
-            <span>${outside?'앞뜰':'객실'} 배치 위치 선택</span>
-            <div class="hud-group">
-              <button class="hud-btn" data-action="clear-slot" style="font-size:10px;padding:3px 7px;">🧹 비우기</button>
-              <button class="hud-btn primary" data-action="auto-place" style="font-size:10px;padding:3px 7px;">✨ 자동배치</button>
-            </div>
-          </div>
-          <div class="chip-row">${slotChips}</div>
+            <span>${outside?'앞뜰':'객실'} · ${used} / ${slots.length}개 배치</span></div>
+          <p class="placement-note">가구를 놓은 뒤 위 그림에서 원하는 곳으로 끌어주세요.</p>
           <div class="sec-title"><span>📦 보유 가구 배치 (${state.ownedFurniture.length}개)</span></div>
           <div class="card-grid">${ownedCards}</div>
         `;
@@ -3998,7 +4086,9 @@
         <div class="chip-row">${subTabs}</div>
         ${subContent}
       `;
-      renderEstate(document.getElementById('mgmt-preview-svg'),outside, { showSlots: session.interiorSubTab === 'slots', clickable: false });
+      const preview=document.getElementById('mgmt-preview-svg');
+      renderEstate(preview,outside,{showSlots:session.interiorSubTab==='slots',clickable:false});
+      if(session.interiorSubTab==='slots')enableDragging(preview);
     } else if (session.mgmtTab === 'furniture') {
       const themeChips = THEMES.map(th => `<button class="chip ${session.selectedTheme === th ? 'active' : ''}" data-theme="${th}">${th}</button>`).join('');
       const list = FURNITURE.filter(f => session.selectedTheme === '전체' || f.theme === session.selectedTheme);
@@ -4148,7 +4238,7 @@
 
   document.getElementById('flame-switch').addEventListener('click', e => {
     const btn = e.target.closest('[data-flame]');
-    if (!btn || !cook) return;
+    if (!btn || !cook || cook.finish) return;
     cook.heat = Number(btn.dataset.flame);
     updateFlameButtons();
     AudioFX.pop();
@@ -4156,16 +4246,10 @@
 
   document.getElementById('tray-grid').addEventListener('click', e => {
     const btn = e.target.closest('[data-tool]');
-    if (btn) selectTool(btn.dataset.tool);
+    if (btn && !cook?.finish) selectTool(btn.dataset.tool);
   });
 
-  document.getElementById('btn-trash').addEventListener('click', () => {
-    if (!cook) return;
-    startCooking(cook.order);
-    showToast('🗑 철판을 비우고 처음부터 다시 조리합니다.');
-  });
-
-  document.getElementById('btn-serve').addEventListener('click', serveDish);
+  document.getElementById('btn-serve').addEventListener('click', beginFinish);
 
   document.getElementById('btn-recipe-guide').addEventListener('click', () => {
     if (!cook) return;
@@ -4295,19 +4379,7 @@
     const actBtn = e.target.closest('[data-action]');
     if (actBtn) {
       if(actBtn.dataset.action==='edit-area'){session.mgmtTab='interior';session.interiorSubTab='slots';if(!areaSlots().some(sl=>sl.id===session.selectedSlot))session.selectedSlot=areaSlots()[0].id;renderMgmt();return;}
-      if (actBtn.dataset.action === 'clear-slot') {
-        delete state.placed[session.selectedSlot];
-        saveState(); updateHUD(); renderMgmt();
-        showToast('🧹 선택한 슬롯을 비웠습니다.');
-      } else if (actBtn.dataset.action === 'auto-place') {
-        if (state.ownedFurniture.length === 0) { showToast('보유한 가구가 없습니다!'); return; }
-        const slots=areaSlots(),local=new Set(slots.map(sl=>sl.id));
-        const used=new Set(Object.entries(state.placed).filter(([k])=>!local.has(k)).map(([,id])=>id));
-        const pool=state.ownedFurniture.filter(id=>!used.has(id));
-        slots.forEach((sl,i)=>{if(pool[i])state.placed[sl.id]=pool[i];else delete state.placed[sl.id];});
-        saveState(); updateHUD(); renderMgmt();
-        showToast('✨ 이 공간에 보유 가구를 배치했습니다!');
-      } else if (actBtn.dataset.action === 'reset-save') {
+      if (actBtn.dataset.action === 'reset-save') {
         try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
         state = createDefaultState();
         saveState(); updateHUD(); renderMgmt();
@@ -4316,15 +4388,16 @@
       return;
     }
 
-    const placeBtn = e.target.closest('[data-place-fid]');
-    if (placeBtn) {
-      for(const [slot,id] of Object.entries(state.placed))if(id===placeBtn.dataset.placeFid)delete state.placed[slot];
-      state.placed[session.selectedSlot] = placeBtn.dataset.placeFid;
-      AudioFX.pop();
-      saveState(); updateHUD(); renderMgmt();
-      return;
+    const storeBtn=e.target.closest('[data-store-fid]'),placeBtn=e.target.closest('[data-place-fid]');
+    if(storeBtn||placeBtn){
+      const id=storeBtn?.dataset.storeFid||placeBtn.dataset.placeFid;
+      if(!state.ownedFurniture.includes(id))return;
+      const dest=areaSlots().find(sl=>!state.placed[sl.id]);
+      if(placeBtn&&!dest){showToast('배치 한도에 도달했어요. 먼저 가구 하나를 보관하세요.');return;}
+      for(const [key,fid] of Object.entries(state.placed))if(fid===id){delete state.placed[key];delete state.positions[key];}
+      if(placeBtn){state.placed[dest.id]=id;state.positions[dest.id]={x:dest.x,y:Math.max(83,dest.y)};}
+      AudioFX.pop();saveState();updateHUD();renderMgmt();return;
     }
-
     const themeBtn = e.target.closest('[data-theme]');
     if (themeBtn) { session.selectedTheme = themeBtn.dataset.theme; renderMgmt(); return; }
 
@@ -4391,7 +4464,7 @@
       }else if(session.waiting && now>=session.arrivalAt)spawnNextCustomer();
     }
 
-    if (cook) {
+    if(cook?.finish){advanceFinish(ts);}else if (cook) {
       updateCooking(dt);
       drawGriddle();
     }
