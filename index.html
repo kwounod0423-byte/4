@@ -689,7 +689,13 @@
 }
 </style><style>#modal-cup .modal-box{max-height:100%}#cup-body{min-height:0;overflow-y:auto}#cup-actions{flex:none;flex-wrap:wrap}#cup-actions button{min-height:42px;touch-action:manipulation}</style><style>
 .preview-box:has(#mgmt-preview-svg){aspect-ratio:1.08;max-height:51vh;max-height:51dvh;margin-bottom:14px}
-</style><style>#dish-reveal{position:fixed;inset:0;z-index:2000;background:#211f1e;color:#fff1db;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}#dish-reveal[hidden]{display:none}#dish-reveal h2,#dish-reveal p{margin:0;text-align:center}#dish-image{width:min(82vw,56vh,440px);height:min(82vw,56vh,440px);object-fit:contain;border-radius:12px}#practice-recipe{width:100%;padding:10px}#practice-steps{padding-left:24px;line-height:1.65}</style></head>
+</style><style>#dish-reveal{position:fixed;inset:0;z-index:2000;background:#211f1e;color:#fff1db;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}#dish-reveal[hidden]{display:none}#dish-reveal h2,#dish-reveal p{margin:0;text-align:center}#dish-image{width:min(82vw,56vh,440px);height:min(82vw,56vh,440px);object-fit:contain;border-radius:12px}#practice-recipe{width:100%;padding:10px}#practice-steps{padding-left:24px;line-height:1.65}</style><style>
+.estate-controls{display:grid;gap:3px;flex:none}
+.estate-controls .estate-nav{margin:0;gap:4px}
+.estate-controls .estate-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;gap:3px}
+.estate-controls .estate-choices button{min-width:0;min-height:28px;padding:2px 1px;white-space:normal;word-break:keep-all;line-height:1.13}
+.mgmt-body:has(.estate-controls){gap:5px;padding-top:5px;padding-bottom:7px}
+</style></head>
 <body>
 <div id="phone-shell">
   <div id="toast"></div>
@@ -2333,9 +2339,9 @@
       noodle:[labels.main+' 올려 익히기','주걱을 끌어 면 가닥 풀기',labels.sub&&labels.sub+' 넣기',sauce,'웍질로 골고루 섞기',usesEgg(r)&&'반숙란 올리기'],
       friedrice:[r.id==='kimchi_rice'?'묵은지 한 잎을 굽고 뒤집어 황금빛 줄기 확인하기':labels.main+' 볶기',r.id==='kimchi_rice'&&'가위로 큰 조각을 골라 자르기 (김치 양의 80%가 잘게 다져지면 완료)','밥을 넣고 주걱으로 꾹 누른 뒤 밀어 펴기',cheese&&cheese+' 올리고 뚜껑을 덮어 녹이기',labels.top&&r.topKind!=='cheese'&&labels.top+' 올리기']
     };
-    return ['철판에 '+labels.oil+' 두르기',...steps[r.style]].filter(Boolean);
+    return ['철판에 '+labels.oil+' 두르기',...steps[r.style],'각 재료를 가위로 한 번 이상 자르기', ['eggroll','okonomiyaki'].includes(r.style)&&'속재료를 먼저 자르고 익은 반죽도 가위로 나누기'].filter(Boolean);
   }
-  function getTrayTools(recipe){const tray=baseTray(recipe);if(['pork_kimchi','daepae_sprout','kimchi_rice'].includes(recipe.id))tray.push({id:'shears',lbl:'주방 가위',sub:recipe.id==='kimchi_rice'?'김치 다지기':'재료 자르기',svg:'✂️'});return tray.flatMap(t=>{
+  function getTrayTools(recipe){const tray=baseTray(recipe);tray.push({id:'shears',lbl:'주방 가위',sub:recipe.id==='kimchi_rice'?'김치 다지기':'재료 자르기',svg:'✂️'});return tray.flatMap(t=>{
     if(t.id==='flambe'&&!usesFlambe(recipe)||t.id==='eggfinish'&&!usesEgg(recipe))return [];
     const group=components[recipe.id]?.[t.id];if(group)return group.map((c,i)=>({...t,id:t.id+'_'+i,lbl:c.name,speed:getKindSpeedTier(c.kind),svg:buildToolSVG(c.art)}));
 
@@ -2568,7 +2574,7 @@
     if(sprout && layer!==Math.abs(Math.floor(seed*3))%3)return;
     const fat=noodleWidth(),count=sprout?1:fat>4?7:10;
     ctx.save();ctx.translate(p.nx*cw,p.ny*ch-p.z*34);ctx.rotate(p.rot);
-    ctx.lineCap='round';ctx.lineJoin='round';
+    clipPiece(p);ctx.lineCap='round';ctx.lineJoin='round';
     for(let i=sprout?0:layer;i<count;i+=3){
       const phase=seed+i*2.39996;
       const path=new Path2D();
@@ -2607,10 +2613,21 @@
   }
   const garnishWidths={scallion:14,garlic:16,clove:18,chili:14,chive:22,mushroom:26,ginger:19,roe:8,caviar:7,nori:14,cheese:22,carrot:23,onion:28,parsley:18,perilla:22,eggfinish:54,tomahawk:76};
   function shapeSize(p){
+    const [w,h]=wholeSize(p);
+    return [w*((p.end??1)-(p.start??0)),h*((p.v1??1)-(p.v0??0))];
+  }
+  // Draw only the original slice belonging to each fragment, including procedural strands.
+  function clipPiece(p){
+    if(portion(p)>=1)return;
+    const [w,h]=wholeSize(p),[sw,sh]=shapeSize(p);
+    ctx.beginPath();ctx.rect(-sw/2,-sh/2,sw,sh);ctx.clip();
+    ctx.translate(w*(.5-((p.start??0)+(p.end??1))/2),h*(.5-((p.v0??0)+(p.v1??1))/2));
+  }
+  function wholeSize(p){
     if(p.kind==='noodle')return [42+45*(p.loose||0),30+10*(p.loose||0)];
     if(hasSprouts(p))return [34,11];
     if(longSizes[p.art]){
-      const [w,h]=longSizes[p.art];return [w*((p.end??1)-(p.start??0)),h*((p.v1??1)-(p.v0??0))];
+      return longSizes[p.art];
     }
     const w=garnishWidths[p.art||p.kind]??(p.kind==='rice'?40+(p.flat||0)*48:['galbi','steak'].includes(p.kind)?58:['top','top1','top2'].includes(p.role)?30:41);
     const img=foodImages[p.art||p.kind];return [w,p.kind==='rice'?30+(p.flat||0)*12:w*(img?.naturalHeight||28)/(img?.naturalWidth||41)];
@@ -2619,7 +2636,7 @@
     let fallback=null;
     // Reverse draw order selects only the top visible piece at an overlap.
     for(let i=cook.pieces.length-1;i>=0;i--){
-      const p=cook.pieces[i];if(cutting&&!['leaf','bellyStrip'].includes(p.art))continue;
+      const p=cook.pieces[i];if(cutting&&p.turn)continue;
       const dx=(nx-p.nx)*cw,dy=(ny-p.ny)*ch+p.z*34;
       const x=dx*Math.cos(p.rot)+dy*Math.sin(p.rot),y=dy*Math.cos(p.rot)-dx*Math.sin(p.rot);
       const [w,h]=shapeSize(p);
@@ -2629,6 +2646,22 @@
       }
     }
     return fallback;
+  }
+  function cutRatio(board){
+    const slots=ingredientRoles(board.recipe).filter(id=>!omitted(id,board.req||{}));
+    if(!slots.length)return 0;
+    let score=0;
+    for(const slot of slots){
+      let mass=0,cut=0;
+      for(const p of board.pieces){
+        if((p.slot||p.role)!==slot)continue;
+        const weight=portion(p);mass+=weight;
+        if(weight<1-1e-8)cut+=weight;
+      }
+      if(mass)score+=cut/mass;
+    }
+    const base=['eggroll','okonomiyaki'].includes(board.recipe.style);
+    return (score+(base&&board.baseCuts?.length?1:0))/(slots.length+Number(base));
   }
   function smallKimchi(p){
     const [w,h]=shapeSize(p);
@@ -2645,9 +2678,9 @@
     if(!hit||hit.p.turn)return;
     const p=hit.p,[w,h]=shapeSize(p),leaf=p.art==='leaf';
     const fried=leaf&&cook.recipe.id==='kimchi_rice';
-    const across=leaf&&h>w,span=across?h:w,min=leaf?5:14;
+    const across=h>w,span=across?h:w,min=leaf?5:Math.min(8,Math.max(.5,span*.20));
     if(cook.pieces.length>=180){setCookHint('철판에 조각이 가득 찼어요.');return;}
-    if(span<2*min+1){setCookHint(fried?kimchiPrep().message:'충분히 잘게 잘랐어요. 주걱으로 볶아 주세요.');return;}
+    if((portion(p)<=.125&&!leaf)||span<2*min+.1){setCookHint(fried?kimchiPrep().message:'충분히 잘게 잘랐어요. 주걱으로 볶아 주세요.');return;}
     const sign=p.reversed?-1:1;
     const loc=across?hit.y*sign:hit.x;
     const first=Math.max(min,Math.min(span-min,loc+span/2));
@@ -2657,7 +2690,7 @@
     function part(start,end,offset){return {...p,[key0]:start,[key1]:end,
       nx:p.nx+ux*offset/cw,ny:p.ny+uy*offset/ch,vx:ux*Math.sign(offset)*.022,vy:uy*Math.sign(offset)*.022};}
     cook.pieces.splice(cook.pieces.indexOf(p),1,part(lo,split,-(span-first)/2-1.5),part(split,hi,first/2+1.5));
-    if(fried)setCookHint(kimchiPrep().message);
+    setCookHint((fried?kimchiPrep().message+' · ':'')+'재료 손질 '+Math.round(100*cutRatio(cook))+'%');
     cook.snipFx={x:p.nx*cw+ux*(first-span/2),y:p.ny*ch+uy*(first-span/2),time:.26};
     AudioFX.flip();
   }
@@ -2940,7 +2973,21 @@
         }
       }
     } else if(t==='shears'&&isDown){
-      snip(pickPiece(nx,ny,true));
+      const hit=pickPiece(nx,ny,true);
+      const rolled=cook.recipe.style==='eggroll'&&cook.eggRolls===3;
+      if(hit&&!rolled){snip(hit);return;}
+      if(!cook.batterStrokes.length)return;
+      const b=cook.eggRollBounds;
+      const width=Math.max(.46,b.maxX-b.minX)*(1-.62*cook.eggRolls/3),height=Math.max(.44,b.maxY-b.minY);
+      const onBase=rolled?nx>=b.minX&&nx<=b.minX+width&&ny>=b.minY&&ny<=b.minY+height:
+        cook.batterStrokes.some(v=>Math.hypot(v.nx-nx,v.ny-ny)<v.r);
+      if(!onBase){if(hit)snip(hit);return;}
+      if(Math.max(cook.batterCookTop,cook.batterCookBottom)<18){setCookHint('반죽이 익어 모양이 잡히면 자를 수 있어요.');return;}
+      const cuts=cook.baseCuts??=[];
+      if(cuts.length<12&&!cuts.some(v=>Math.abs(v-ny)<.018)){
+        cuts.push(ny);cook.snipFx={x:nx*cw,y:ny*ch,time:.26};AudioFX.flip();
+        setCookHint('반죽 자르기 완료 · 재료 손질 '+Math.round(cutRatio(cook)*100)+'%');
+      }
     } else if(t==='stir'||t==='flip'){
       const ptr=cook.pointer;
       if(isDown){
@@ -3294,6 +3341,12 @@
       const t=cook.batterTurn,angle=Math.PI*t.elapsed/FLIP_SECONDS;
       ctx.translate(t.midX*cw,-26*Math.sin(angle));ctx.scale(Math.max(.045,Math.abs(Math.cos(angle))),1);ctx.translate(-t.midX*cw,0);
     }
+    ctx.save();
+    if(cook.baseCuts?.length){
+      ctx.beginPath();ctx.rect(0,0,cw,ch);
+      for(const y of cook.baseCuts)ctx.rect(0,y*ch-1.8,cw,3.6);
+      ctx.clip('evenodd');
+    }
     // 2. Batter / Egg Roll Sheet (Freehand coordinates preserved; ONLY cookTop visible!)
     if (cook.batterStrokes.length > 0) {
       const style = cook.recipe.style;
@@ -3381,6 +3434,7 @@
       }
     }
 
+    ctx.restore();
     // Alternate batches of stems and ribbons to weave the garnish through the noodles.
     for(let layer=0;layer<3;layer++){
       for(const p of cook.pieces)if(p.kind==='noodle')drawStrands(p,false,layer);
@@ -3409,6 +3463,7 @@
       const angle=p.turn?Math.PI*p.turn.elapsed/FLIP_SECONDS:0;
       ctx.scale(sc,sc*(p.reversed?-1:1)*Math.max(.045,Math.abs(Math.cos(angle))));
 
+      if(!longSizes[p.art])clipPiece(p);
       const img=foodImages[p.art||p.kind];
       if(longSizes[p.art]&&img?.naturalWidth){
         drawStrip(p,img);
@@ -3423,7 +3478,7 @@
         if(p.kind==='onion')ctx.globalAlpha=1-hot*.33;
         if(['shrimp','squid','abalone'].includes(p.kind))ctx.scale(1-.14*movement,1+.16*movement);
         if(['cabbage','sprout','scallion','noodle'].includes(p.kind))ctx.transform(1,0,.19*movement,1-.1*movement,0,0);
-        const size=shapeSize(p)[0];
+        const size=wholeSize(p)[0];
         const w=size*(1+softness*.27),h=w*img.naturalHeight/img.naturalWidth*(1-softness*.32);
         if(softness>.02){ctx.fillStyle=`rgba(255,237,174,${softness*.92})`;ctx.beginPath();ctx.ellipse(0,1,w*.52,h*.51,.05,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1-softness*.84;}
         ctx.drawImage(surfaceImage(img,vis,p.kind),-w/2,-h/2,w,h);
@@ -3632,12 +3687,11 @@
         ctx.strokeStyle='#904632';ctx.beginPath();ctx.ellipse(12,-sign*gap*.8,4,3,0,0,Math.PI*2);ctx.stroke();
       }ctx.restore();
     }
-    const egg=cook.pieces.find(p=>p.kind==='eggfinish');
-    if(egg){
+    for(const egg of cook.pieces.filter(p=>p.kind==='eggfinish')){
       const x=egg.nx*cw,y=egg.ny*ch-egg.z*34,img=foodImages.eggfinish;
       if(img?.naturalWidth){
-        const [w,h]=shapeSize(egg);
-        ctx.drawImage(img,x-w/2,y-h/2,w,h);
+        const [w,h]=wholeSize(egg);ctx.save();ctx.translate(x,y);ctx.rotate(egg.rot||0);clipPiece(egg);
+        ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
       }else{
         ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.ellipse(x,y,26,21,0,0,Math.PI*2);ctx.fill();
         ctx.fillStyle='#ffae20';ctx.beginPath();ctx.arc(x,y-1,11,0,Math.PI*2);ctx.fill();
@@ -3984,7 +4038,8 @@
       finMsg=(finScore===100||!met?'':finMsg+' · ')+req.targetName+' '+count+'회분 · '+(req.more?'3회분 이상':'1회분')+' 요청'+(met?' 충족':' 미충족');
     }
     const mix=cook.finish?Math.min(1,cook.finish.work/2):1;
-    const totalScore = Math.round((cookScore * 0.35 + baseScore * 0.20 + topScore * 0.22 + finScore * 0.23)*.95+5*mix);
+    const prep=cutRatio(cook);
+    const totalScore = Math.round(((cookScore * 0.35 + baseScore * 0.20 + topScore * 0.22 + finScore * 0.23)*.95+5*mix)*.8+20*prep);
     const stars = totalScore >= 88 ? 5 : totalScore >= 76 ? 4 : totalScore >= 62 ? 3 : totalScore >= 46 ? 2 : 1;
 
     // Strict Quality-Based Payout Multiplier (Huge gap between sloppy vs perfect!)
@@ -3992,7 +4047,7 @@
     const qualityMult = payMultByStar[stars] || 0.25;
 
     if(order.practice){
-      document.getElementById('practice-score').textContent=totalScore+'점 · '+cookMsg+' '+finMsg;
+      document.getElementById('practice-score').textContent=totalScore+'점 · 재료 손질 '+Math.round(20*prep)+'/20점 · '+cookMsg+' '+finMsg;
       cook=null;return;
     }
     const oldRep=state.reputation;
@@ -4025,6 +4080,7 @@
     // Render Evaluation Modal with Transparent Receipt Breakdown
     document.getElementById('eval-stars-head').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
     const rows = [
+      {title:'✂️ 재료 손질',score:Math.round(100*prep),msg:'총점에 '+Math.round(20*prep)+' / 20점 반영'},
       { title: '🔥 익힘 상태', score: cookScore, msg: cookMsg },
       { title: '🫙 기름 & 순서', score: baseScore, msg: baseMsg },
       { title: '🥗 토핑 & 분포', score: topScore, msg: topMsg },
@@ -4228,7 +4284,7 @@
       }
 
       body.innerHTML = `
-        ${nav}${facades}<div class="preview-box"><svg id="mgmt-preview-svg" viewBox="0 0 400 540" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;"></svg></div>
+        <div class="estate-controls">${nav}${facades}</div><div class="preview-box"><svg id="mgmt-preview-svg" viewBox="0 0 400 540" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;"></svg></div>
         <div class="sec-title"><span>✨ 쾌적도 ${stats.totalCharm} (세트 +${stats.setBonus})</span><span style="color:#8ff0b0;">VIP ${Math.round(stats.vipRate * 100)}% · 팁 x${stats.tipMult.toFixed(2)}</span></div>
         <div class="chip-row">${subTabs}</div>
         ${subContent}
@@ -4282,7 +4338,7 @@
     } else if (session.mgmtTab === 'tour') {
       body.innerHTML = `
         <div class="sec-title"><span>철판 오마카세 · 가게 둘러보기</span></div>
-        ${nav}${facades}<div class="preview-box tall"><svg id="tour-svg" viewBox="0 0 400 540" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;"></svg></div>
+        <div class="estate-controls">${nav}${facades}</div><div class="preview-box tall"><svg id="tour-svg" viewBox="0 0 400 540" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;"></svg></div>
         <div class="item-card" id="tour-info" style="text-align:center;font-size:12px;color:#ffe6bd;">
           배치된 가구를 누르면 설명과 쾌적도를 확인할 수 있어요!
         </div>
@@ -4345,7 +4401,7 @@
     return {day,i,name,recipe:RECIPES.find(r=>r.id===id),seconds,meatMin,meatMax,vegMin,vegMax,fee:day*10000};
   }
   function cupRules(c){
-    return '고기는 뒤집어 양면을 바짝, 채소는 나중에 넣어 아삭하게. '+c.recipe.sauceLabel+'와 지정 재료를 모두 사용하세요.';
+    return '재료마다 가위로 손질하세요(20점). 고기는 양면을 바짝, 채소는 아삭하게. '+c.recipe.sauceLabel+'와 지정 재료를 모두 사용하세요.';
   }
   function cupDialog(title,body,buttons){
     document.getElementById('cup-title').textContent=title;
@@ -4424,8 +4480,9 @@
     const hasSauce=board.sauceStrokes.length>0;
     const mix=Math.min(1,(board.finish?.work||0)/2);
     const rows=[
-      ['고기 양면 굽기',Math.round(36*heat(meat,c.meatMin,c.meatMax,true)),36],
-      ['아삭한 채소',Math.round(27*heat(vegetables,c.vegMin,c.vegMax,false)),27],
+      ['재료 손질',Math.round(20*cutRatio(board)),20],
+      ['고기 양면 굽기',Math.round(26*heat(meat,c.meatMin,c.meatMax,true)),26],
+      ['아삭한 채소',Math.round(17*heat(vegetables,c.vegMin,c.vegMax,false)),17],
       ['조리 시간 '+secs+' / '+c.seconds+'초',Math.round(15*range(secs,0,c.seconds,24)),15],
       ['지정 재료와 소스',(present?8:0)+(hasSauce?6:0),14],
       ['손 섞기',Math.round(8*mix),8]
